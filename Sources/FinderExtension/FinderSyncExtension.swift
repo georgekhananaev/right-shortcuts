@@ -56,6 +56,10 @@ final class FinderMenuController: NSObject {
     /// Maps menu item tags to actions for the menu that is currently open.
     private var actions: [Int: ActionTarget] = [:]
     private var menuLocation: MenuLocation = .items
+    /// What Finder reported when it asked for the open menu. A click acts on exactly these items,
+    /// even if Finder's selection has changed or hasn't caught up by the time of the click.
+    private var menuTargetPath: String?
+    private var menuSelectedPaths: [String] = []
 
     override init() {
         super.init()
@@ -74,12 +78,17 @@ final class FinderMenuController: NSObject {
 
     func menu(for menuKind: FIMenuKind, action: Selector) -> NSMenu? {
         reloadConfig(force: false)
-        let scenario = makeScenario(for: menuKind)
+        let controller = FIFinderSyncController.default()
+        let target = controller.targetedURL()
+        let selected = controller.selectedItemURLs() ?? []
+        let scenario = makeScenario(for: menuKind, target: target, selected: selected)
         let nodes = MenuResolver.menu(for: config, scenario: scenario)
         Log.finder.debug("Menu for \(scenario.location.rawValue, privacy: .public) with \(scenario.items.count) selected: \(nodes.count) entries")
         guard !nodes.isEmpty else { return nil }
 
         menuLocation = scenario.location
+        menuTargetPath = target?.path
+        menuSelectedPaths = selected.map(\.path)
         let result = MenuFactory.makeMenu(from: nodes, showIcons: config.showIcons, action: action)
         actions = result.actions
         return result.menu
@@ -90,12 +99,11 @@ final class FinderMenuController: NSObject {
             Log.finder.error("Clicked an item with unknown tag \(tag ?? -1)")
             return
         }
-        let controller = FIFinderSyncController.default()
         let request = ActionRequest(
             target: target,
             location: menuLocation,
-            targetPath: controller.targetedURL()?.path,
-            selectedPaths: controller.selectedItemURLs()?.map(\.path) ?? []
+            targetPath: menuTargetPath,
+            selectedPaths: menuSelectedPaths
         )
         // Asking for permission needs the app in front, so find out now whether it will have to.
         let activate = config.needsActivation(request, access: access) { Self.describe(URL(fileURLWithPath: $0)).isDirectory }
@@ -105,10 +113,8 @@ final class FinderMenuController: NSObject {
 
     // MARK: - Scenario
 
-    private func makeScenario(for menuKind: FIMenuKind) -> MenuScenario {
-        let controller = FIFinderSyncController.default()
-        let target = controller.targetedURL()
-        var selected = controller.selectedItemURLs() ?? []
+    private func makeScenario(for menuKind: FIMenuKind, target: URL?, selected: [URL]) -> MenuScenario {
+        var selected = selected
 
         let location: MenuLocation
         switch menuKind {
