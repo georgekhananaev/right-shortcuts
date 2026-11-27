@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Uzantıları virgülle ayırın; örneğin png, jpg, heic. Tüm dosyalar için göstermek istiyorsanız boş bırakın.";
 "Your Right Shortcuts actions" = "Right Shortcuts eylemleriniz";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts artık başlangıç diskinin tamamında çalışmıyor. Dosyalarınızla çalışmaya devam etmek için “Klasörler”i açın ve “Ana Klasöre İzin Ver”i seçin.";
+"Will be saved as “%@”." = "“%@” olarak kaydedilecek.";
+"Names that start with a dot are hidden in Finder." = "Nokta ile başlayan adlar Finder’da gizlidir.";

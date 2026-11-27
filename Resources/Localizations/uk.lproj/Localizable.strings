@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Розділяйте розширення комами, наприклад: png, jpg, heic. Залиште поле порожнім, щоб показувати для будь-якого файлу.";
 "Your Right Shortcuts actions" = "Ваші дії Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts більше не працює з усім завантажувальним диском одразу. Щоб і далі працювати з файлами, відкрийте «Папки» й оберіть «Дозволити домашню папку».";
+"Will be saved as “%@”." = "Буде збережено як «%@».";
+"Names that start with a dot are hidden in Finder." = "Назви, що починаються з крапки, приховано у Finder.";

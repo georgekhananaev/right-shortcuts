@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file.";
 "Your Right Shortcuts actions" = "Your Right Shortcuts actions";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder.";
+"Will be saved as “%@”." = "Will be saved as “%@”.";
+"Names that start with a dot are hidden in Finder." = "Names that start with a dot are hidden in Finder.";

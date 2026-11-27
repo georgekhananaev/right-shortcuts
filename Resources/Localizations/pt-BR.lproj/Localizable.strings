@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Separe as extensões com vírgulas, como png, jpg, heic. Deixe em branco para mostrar para qualquer arquivo.";
 "Your Right Shortcuts actions" = "Suas ações do Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "O Right Shortcuts não funciona mais com o disco de inicialização inteiro. Para continuar trabalhando com seus arquivos, abra “Pastas” e escolha “Permitir Pasta Pessoal”.";
+"Will be saved as “%@”." = "Será salvo como “%@”.";
+"Names that start with a dot are hidden in Finder." = "Nomes que começam com ponto ficam ocultos no Finder.";

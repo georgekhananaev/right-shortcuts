@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "用逗號分隔副檔名，例如png, jpg, heic。留空則對所有檔案顯示。";
 "Your Right Shortcuts actions" = "你的Right Shortcuts動作";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts不再用於整個啟動磁碟。若要繼續處理你的檔案，請打開「檔案夾」並選擇「允許個人專屬檔案夾」。";
+"Will be saved as “%@”." = "將儲存為「%@」。";
+"Names that start with a dot are hidden in Finder." = "以句點開頭的名稱在 Finder 中會隱藏。";

@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Pripone ločite z vejicami, na primer png, jpg, heic. Če polje pustite prazno, se element prikaže za vse datoteke.";
 "Your Right Shortcuts actions" = "Vaša dejanja Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts ne deluje več s celotnim zagonskim diskom. Če želite še naprej delati s svojimi datotekami, odprite »Mape« in izberite »Dovoli domačo mapo«.";
+"Will be saved as “%@”." = "Shranjeno bo kot »%@«.";
+"Names that start with a dot are hidden in Finder." = "Imena, ki se začnejo s piko, so v Finderju skrita.";

@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Avgränsa filnamnstilläggen med kommatecken, till exempel png, jpg, heic. Lämna fältet tomt för att visa för alla filer.";
 "Your Right Shortcuts actions" = "Dina åtgärder i Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts fungerar inte längre med hela startskivan. Om du vill fortsätta arbeta med dina filer öppnar du ”Mappar” och väljer ”Tillåt hemmappen”.";
+"Will be saved as “%@”." = "Sparas som ”%@”.";
+"Names that start with a dot are hidden in Finder." = "Namn som börjar med en punkt är gömda i Finder.";

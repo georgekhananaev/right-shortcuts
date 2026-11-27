@@ -268,6 +268,31 @@ struct FileTemplateTests {
     }
 }
 
+@Suite("New file names")
+struct NewFileNameTests {
+    @Test func aRemovedExtensionIsAddedBack() {
+        #expect(FileNaming.newFileName(typed: "Report", templateExtension: "docx") == "Report.docx")
+        #expect(FileNaming.newFileName(typed: "  notes  ", templateExtension: "md") == "notes.md")
+    }
+
+    @Test func aTypedExtensionIsKept() {
+        #expect(FileNaming.newFileName(typed: "Report.docx", templateExtension: "docx") == "Report.docx")
+        #expect(FileNaming.newFileName(typed: "notes.txt", templateExtension: "md") == "notes.txt")
+    }
+
+    @Test func dotfilesAndExtensionlessTemplatesStayAsTyped() {
+        #expect(FileNaming.newFileName(typed: ".env", templateExtension: "txt") == ".env")
+        #expect(FileNaming.newFileName(typed: "Makefile", templateExtension: "") == "Makefile")
+        #expect(FileNaming.newFileName(typed: "   ", templateExtension: "txt") == "")
+    }
+
+    @Test func namesStartingWithADotAreHidden() {
+        #expect(FileNaming.isHiddenName(".hidden"))
+        #expect(FileNaming.isHiddenName("  .env"))
+        #expect(!FileNaming.isHiddenName("notes.md"))
+    }
+}
+
 @Suite("Startup disk")
 struct StartupDiskTests {
     @Test func bothNamesOfTheStartupDiskAreRecognised() {

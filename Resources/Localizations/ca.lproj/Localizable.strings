@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Separa les extensions amb comes, per exemple png, jpg, heic. Deixa-ho en blanc perquè es mostri per a qualsevol fitxer.";
 "Your Right Shortcuts actions" = "Les teves accions del Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "El Right Shortcuts ja no treballa amb tot el disc d’arrencada. Per continuar treballant amb els teus fitxers, obre “Carpetes” i selecciona “Permet la carpeta d’inici”.";
+"Will be saved as “%@”." = "Es desarà com a “%@”.";
+"Names that start with a dot are hidden in Finder." = "Els noms que comencen amb un punt queden ocults al Finder.";

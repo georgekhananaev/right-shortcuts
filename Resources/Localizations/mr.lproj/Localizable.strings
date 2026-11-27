@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "एक्स्टेंशन्स स्वल्पविरामाने वेगळी करा, उदा. png, jpg, heic. प्रत्येक फाइलसाठी दाखवायचे असल्यास रिकामे ठेवा.";
 "Your Right Shortcuts actions" = "तुमच्या Right Shortcuts कृती";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts आता संपूर्ण स्टार्टअप डिस्कवर काम करत नाही. तुमच्या फाइल्सवर काम सुरू ठेवण्यासाठी “फोल्डर्स” उघडा आणि “होम फोल्डरला परवानगी द्या” निवडा.";
+"Will be saved as “%@”." = "“%@” या नावाने सेव्ह होईल.";
+"Names that start with a dot are hidden in Finder." = "बिंदूने सुरू होणारी नावे Finder मध्ये लपलेली असतात.";

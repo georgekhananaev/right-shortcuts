@@ -132,6 +132,21 @@ public enum FileNaming {
         pathExtension.isEmpty ? base : "\(base).\(pathExtension)"
     }
 
+    /// The name a new file gets from what was typed: trimmed, and with the template's extension
+    /// added back when it was removed, so "Report" for a Word document becomes "Report.docx"
+    /// and still opens in Word. Names starting with a dot (".env") are kept as typed.
+    public static func newFileName(typed: String, templateExtension: String) -> String {
+        let trimmed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !templateExtension.isEmpty, !trimmed.isEmpty, !trimmed.hasPrefix("."),
+              (trimmed as NSString).pathExtension.isEmpty else { return trimmed }
+        return fileName(base: trimmed, pathExtension: templateExtension)
+    }
+
+    /// True for names Finder hides, the ones starting with a dot.
+    public static func isHiddenName(_ name: String) -> Bool {
+        name.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix(".")
+    }
+
     /// The name to try on the given attempt: "name", then "name 2", "name 3" …
     /// Files keep their extension: "report 2.pdf".
     public static func candidateName(_ name: String, isDirectory: Bool, attempt: Int) -> String {

@@ -86,11 +86,26 @@ private struct NamePromptView: View {
     @State var name: String
     let onFinish: (String?) -> Void
 
+    /// The name the file will really get, with the template's extension added back if it was removed.
+    private var finalName: String {
+        FileNaming.newFileName(typed: name, templateExtension: template.fileExtension)
+    }
+
     private var problem: String? {
         if let problem = FileNaming.problem(with: name) { return problem }
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        if FileNaming.itemExists(directory.appendingPathComponent(trimmed)) {
-            return String(localized: "There’s already an item named “\(trimmed)” here.")
+        if FileNaming.itemExists(directory.appendingPathComponent(finalName)) {
+            return String(localized: "There’s already an item named “\(finalName)” here.")
+        }
+        return nil
+    }
+
+    /// Something worth knowing that doesn't stop the file being created.
+    private var note: String? {
+        if FileNaming.isHiddenName(finalName) {
+            return String(localized: "Names that start with a dot are hidden in Finder.")
+        }
+        if finalName != name.trimmingCharacters(in: .whitespacesAndNewlines) {
+            return String(localized: "Will be saved as “\(finalName)”.")
         }
         return nil
     }
@@ -113,10 +128,10 @@ private struct NamePromptView: View {
             VStack(alignment: .leading, spacing: 6) {
                 FileNameField(text: $name, onSubmit: submit, onCancel: { onFinish(nil) })
                     .frame(height: 24)
-                Text(problem ?? " ")
+                Text(problem ?? note ?? " ")
                     .font(.caption)
-                    .foregroundStyle(.red)
-                    .opacity(problem == nil ? 0 : 1)
+                    .foregroundStyle(problem == nil ? Color.secondary : Color.red)
+                    .opacity(problem == nil && note == nil ? 0 : 1)
             }
 
             HStack {
@@ -135,7 +150,7 @@ private struct NamePromptView: View {
 
     private func submit() {
         guard problem == nil else { return }
-        onFinish(name.trimmingCharacters(in: .whitespacesAndNewlines))
+        onFinish(finalName)
     }
 }
 

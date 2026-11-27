@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "יש להפריד בין סיומות בפסיקים, למשל png, jpg, heic. כדי להציג עבור כל קובץ, יש להשאיר את השדה ריק.";
 "Your Right Shortcuts actions" = "הפעולות שלך ב-Right Shortcuts";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts כבר לא עובד עם כונן ההפעלה כולו. כדי להמשיך לעבוד עם הקבצים שלך, יש לפתוח את ״תיקיות״ ולבחור ״מתן גישה לתיקיית הבית״.";
+"Will be saved as “%@”." = "יישמר בשם ״%@״.";
+"Names that start with a dot are hidden in Finder." = "שמות שמתחילים בנקודה מוסתרים ב-Finder.";

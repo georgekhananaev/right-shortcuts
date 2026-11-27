@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "A kiterjesztéseket vesszővel válassza el, például: png, jpg, heic. Hagyja üresen, ha minden fájlnál meg szeretné jeleníteni.";
 "Your Right Shortcuts actions" = "Saját Right Shortcuts-műveletek";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "A Right Shortcuts már nem használható a teljes indítólemezre. Ha továbbra is a fájljaival szeretne dolgozni, nyissa meg a „Mappák” részt, és válassza a „Saját mappa engedélyezése” lehetőséget.";
+"Will be saved as “%@”." = "Mentés ezen a néven: „%@”.";
+"Names that start with a dot are hidden in Finder." = "A ponttal kezdődő nevek rejtve vannak a Finderben.";

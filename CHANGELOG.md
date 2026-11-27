@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - Right Shortcuts comes in 50 languages and follows the language of your Mac, with right-to-left layout for Arabic, Hebrew and Urdu.
 - A Rate Right Shortcuts link in About, and now and then Apple's rating window once the app has done its work for you a while (Mac App Store edition only).
 - The App Store page and its screenshots are in all 50 languages (Mac App Store edition).
+- The name prompt says when a name starting with a dot will be hidden in Finder.
 ### Changed
 - File access asks for your home folder at most. The app no longer offers the whole startup disk and doesn't accept it if picked; allow an external drive by itself.
 - When the selected items sit in different places, the app asks once for the folder that holds them all inside your home folder, or once for each place outside it.
@@ -18,3 +19,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - Icons in Finder's right-click menu stay readable in Dark Mode instead of showing dark on a dark menu.
 - A menu action always works on the items you right-clicked, even if Finder's selection changes or lags behind before you click.
 - Longer messages, such as notices at startup, stay on screen long enough to read.
+- Deleting the extension when naming a new file no longer leaves a file that opens nowhere: “Report” for a Word document becomes “Report.docx”.

@@ -25,7 +25,7 @@ Everything else is the same in both.
 
 ## Features
 
-- **New File** from templates: text, Markdown, rich text, Word, Excel, PowerPoint, JSON, shell script, Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML, CSV, or any file you add. It asks for a name first (with the name selected, like Finder's rename) and can open the file afterwards. You can edit what text templates start with.
+- **New File** from templates: text, Markdown, rich text, Word, Excel, PowerPoint, JSON, shell script, Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML, CSV, or any file you add. It asks for a name first (with the name selected, like Finder's rename, and the extension kept if you delete it) and can open the file afterwards. You can edit what text templates start with.
 - **Open in your tools**: Terminal, iTerm, Warp, Ghostty, VS Code, Cursor, Zed, Xcode, JetBrains IDEs or any app. Terminals get the folder; editors get the selected items. You can override this per app.
 - **Copy**: full path, name, path with `~`, shell-quoted path, enclosing folder, file URL, or the text inside a file.
 - **Copy To, Move To, Go To** your quick folders, or pick a folder. Existing files are never overwritten; clashing names get a number. Large copies show a progress bar and can be stopped; a stopped or failed copy leaves nothing half-done behind.

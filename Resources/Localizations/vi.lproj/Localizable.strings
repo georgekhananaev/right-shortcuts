@@ -330,3 +330,5 @@
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "Phân tách các phần mở rộng bằng dấu phẩy, ví dụ: png, jpg, heic. Để trống để hiển thị cho mọi tệp.";
 "Your Right Shortcuts actions" = "Các tác vụ Right Shortcuts của bạn";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts không còn hoạt động với toàn bộ ổ đĩa khởi động. Để tiếp tục làm việc với các tệp của bạn, hãy mở “Thư mục” và chọn “Cho phép thư mục nhà”.";
+"Will be saved as “%@”." = "Sẽ được lưu thành “%@”.";
+"Names that start with a dot are hidden in Finder." = "Các tên bắt đầu bằng dấu chấm sẽ bị ẩn trong Finder.";
