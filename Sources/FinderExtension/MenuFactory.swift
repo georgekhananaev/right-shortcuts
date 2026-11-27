@@ -44,16 +44,57 @@ enum MenuFactory {
         return menu
     }
 
+    /// Points per side of a menu icon.
+    private static let iconSide: CGFloat = 16
+
     private static func icon(for node: MenuNode) -> NSImage? {
-        let image: NSImage?
         if let appPath = node.appPath {
-            image = NSWorkspace.shared.icon(forFile: appPath)
-        } else if let symbol = node.symbol {
-            image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-        } else {
-            image = nil
+            let image = NSWorkspace.shared.icon(forFile: appPath)
+            image.size = NSSize(width: iconSide, height: iconSide)
+            return image
         }
-        image?.size = NSSize(width: 16, height: 16)
+        guard let name = node.symbol,
+              let symbol = NSImage(systemSymbolName: name, accessibilityDescription: nil) else { return nil }
+        return glyph(symbol, color: menuTextColor())
+    }
+
+    /// The menu's text colour in the current appearance, as a fixed colour. The menu is built
+    /// anew for every right-click, so a switch between Light and Dark shows on the next one.
+    private static func menuTextColor() -> NSColor {
+        var color = NSColor.labelColor
+        NSApplication.shared.effectiveAppearance.performAsCurrentDrawingAppearance {
+            color = NSColor.labelColor.usingColorSpace(.sRGB) ?? color
+        }
+        return color
+    }
+
+    /// Finder shows the menu in its own process and drops the template flag that would let a
+    /// symbol take the menu's text colour, so symbols stayed dark on a dark menu. Each symbol is
+    /// drawn here instead, in `color`, into plain bitmaps (1x and 2x) that Finder shows as they are.
+    private static func glyph(_ symbol: NSImage, color: NSColor) -> NSImage {
+        let side = iconSide
+        let scale = min(side / symbol.size.width, side / symbol.size.height)
+        let size = NSSize(width: symbol.size.width * scale, height: symbol.size.height * scale)
+        let frame = NSRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height)
+
+        let image = NSImage(size: NSSize(width: side, height: side))
+        for pixelsPerPoint in [1, 2] as [CGFloat] {
+            let pixels = Int(side * pixelsPerPoint)
+            guard let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels,
+                                                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
+                  let context = NSGraphicsContext(bitmapImageRep: bitmap) else { continue }
+            let target = NSRect(x: frame.minX * pixelsPerPoint, y: frame.minY * pixelsPerPoint,
+                                width: frame.width * pixelsPerPoint, height: frame.height * pixelsPerPoint)
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = context
+            symbol.draw(in: target)
+            color.set()
+            target.fill(using: .sourceAtop)
+            NSGraphicsContext.restoreGraphicsState()
+            bitmap.size = image.size
+            image.addRepresentation(bitmap)
+        }
         return image
     }
 }
