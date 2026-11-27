@@ -12,7 +12,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - File access asks for your home folder at most. The app no longer offers the whole startup disk and doesn't accept it if picked; allow an external drive by itself.
 - When the selected items sit in different places, the app asks once for the folder that holds them all inside your home folder, or once for each place outside it.
 - Custom commands are now only in the download from GitHub. The Mac App Store edition leaves them out and keeps a copy of settings that held commands next to the settings file.
+- A permission for the whole startup disk saved by version 1.0.0 is removed when the app starts, and the app says so once. Allow your home folder instead.
 ### Fixed
 - Settings and the menu bar no longer say the Finder extension is off while its menu works, which macOS sometimes reported after a reinstall.
 - Icons in Finder's right-click menu stay readable in Dark Mode instead of showing dark on a dark menu.
 - A menu action always works on the items you right-clicked, even if Finder's selection changes or lags behind before you click.
+- Longer messages, such as notices at startup, stay on screen long enough to read.

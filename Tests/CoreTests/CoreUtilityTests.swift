@@ -267,3 +267,18 @@ struct FileTemplateTests {
         #expect(template.defaultFileName == "Letter.pages")
     }
 }
+
+@Suite("Startup disk")
+struct StartupDiskTests {
+    @Test func bothNamesOfTheStartupDiskAreRecognised() {
+        #expect(PathMatching.isStartupDisk("/"))
+        #expect(PathMatching.isStartupDisk("/System/Volumes/Data"))
+        #expect(PathMatching.isStartupDisk("/System/Volumes/Data/"))
+    }
+
+    @Test func foldersOnItAreNot() {
+        #expect(!PathMatching.isStartupDisk("/Users/me"))
+        #expect(!PathMatching.isStartupDisk("/Volumes/Backup"))
+        #expect(!PathMatching.isStartupDisk("/System/Volumes/Data/Users"))
+    }
+}

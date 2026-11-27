@@ -27,6 +27,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Log.app.error("\(notice, privacy: .public)")
             ToastCenter.shared.show(notice, symbol: "exclamationmark.triangle.fill", style: .failure)
         }
+        if access.droppedStartupDisk {
+            let notice = String(localized: "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder.")
+            Log.app.info("\(notice, privacy: .public)")
+            ToastCenter.shared.show(notice, symbol: "exclamationmark.triangle.fill", style: .failure)
+        }
         model.onMenuBarIconChange = { [weak self] in self?.statusBar.updateVisibility() }
         statusBar.updateVisibility()
 

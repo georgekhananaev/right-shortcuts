@@ -118,7 +118,7 @@ A short welcome flow takes you to the Finder extension switch, asks for access t
 
 Right Shortcuts runs in the macOS App Sandbox, so it asks before it can work on your files:
 
-- **File access.** Allow your home folder once and every action works in Desktop, Documents, Downloads and your other folders. You can allow single folders instead, add an external drive, and change all of this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Only copying a path or a name never needs it. The app never asks for the startup disk as a whole and doesn't accept it if you pick it.
+- **File access.** Allow your home folder once and every action works in Desktop, Documents, Downloads and your other folders. You can allow single folders instead, add an external drive, and change all of this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Only copying a path or a name never needs it. The app never asks for the startup disk as a whole and doesn't accept it if you pick it; a whole-disk permission saved by version 1.0.0 is dropped, and the app says so once.
 - **Command helper** (download from GitHub only). Custom commands run through a small script that macOS keeps in `~/Library/Application Scripts/com.georgekhananaev.RightShortcuts`. Only you can put a script there, so the app shows that folder and asks before installing it. The script is plain text; open it to see exactly what it does.
 
 ### iCloud Drive and other cloud folders
@@ -220,7 +220,7 @@ Notes for App Review, worth pasting into the review notes field:
 - The app installs nothing outside itself. It has no helper tool and runs no scripts.
 - Open at login is off until the user switches it on.
 
-Version 1.0.0 was rejected under Guideline 2.4.5 for two things that 1.1.0 removed from this edition: an "Allow Every Folder" button that asked for the whole disk, and the helper script for custom commands. `Tests/CoreTests/BundleRequirementsTests.swift` and `LocalizationTests.swift` keep both from coming back.
+Version 1.0.0 was rejected under Guideline 2.4.5 for two things that 1.1.0 removed from this edition: an "Allow Every Folder" button that asked for the whole disk, and the helper script for custom commands. `Tests/CoreTests/BundleRequirementsTests.swift` and `LocalizationTests.swift` keep both from coming back, and `FolderGrants` drops a whole-disk permission that 1.0.0 saved.
 
 The store page's texts for every language are in `docs/app-store/listing`, one file per App Store language. The pictures are made by two scripts:
 

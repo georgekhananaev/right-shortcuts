@@ -25,7 +25,7 @@ The only way to get it on the Desktop and in Documents is to turn off **Desktop 
 
 The app can work only in folders you allowed. Open **Folders** ▸ **Where Right Shortcuts can work** and choose **Allow Home Folder…** or **Allow a Folder…**. For an external drive, allow the drive itself. A folder on a drive that is unplugged is marked “not connected” and works again once you plug the drive in.
 
-Right Shortcuts doesn't take access to the startup disk as a whole. If you choose “Macintosh HD” in the window, it asks you to pick your home folder or another folder instead.
+Right Shortcuts doesn't take access to the startup disk as a whole. If you choose “Macintosh HD” in the window, it asks you to pick your home folder or another folder instead. If you allowed the whole startup disk in version 1.0.0, that permission no longer applies: choose **Allow Home Folder…** once.
 
 ### Where are custom commands?
 

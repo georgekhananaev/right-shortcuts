@@ -189,4 +189,32 @@ struct FolderGrantsTests {
         #expect(later.unavailableFolders.isEmpty)
         #expect(later.covers(drive + "/file.txt"))
     }
+
+    /// Apple rejected version 1.0.0 for asking for the whole disk (Guideline 2.4.5(v)). A permission
+    /// saved back then must not keep working in later versions.
+    @Test func aSavedWholeDiskPermissionIsDroppedOnLoad() throws {
+        defer { cleanUp() }
+        let projects = try box.folder("Projects")
+        let grants = FolderGrants(defaults: defaults)
+        try grants.add(URL(fileURLWithPath: projects, isDirectory: true))
+        var saved = try #require(defaults.array(forKey: "folderGrants") as? [[String: Any]])
+        saved += [["path": "/", "bookmark": Data([1, 2, 3])], ["path": "/System/Volumes/Data", "bookmark": Data([4, 5, 6])]]
+        defaults.set(saved, forKey: "folderGrants")
+
+        let later = FolderGrants(defaults: defaults)
+        #expect(later.droppedStartupDisk)
+        #expect(later.folders == [projects])
+        #expect(!later.covers("/Library/Preferences"))
+        #expect(FolderGrants(defaults: defaults).folders == [projects], "dropped for good")
+        #expect(!FolderGrants(defaults: defaults).droppedStartupDisk, "the notice shows only once")
+    }
+
+    @Test func ordinaryPermissionsAreLeftAlone() throws {
+        defer { cleanUp() }
+        let projects = try box.folder("Projects")
+        try FolderGrants(defaults: defaults).add(URL(fileURLWithPath: projects, isDirectory: true))
+        let later = FolderGrants(defaults: defaults)
+        #expect(!later.droppedStartupDisk)
+        #expect(later.folders == [projects])
+    }
 }

@@ -14,6 +14,9 @@ public final class FolderGrants {
     private let defaults: UserDefaults
     private let key: String
     private var entries: [Entry]
+    /// True when a saved permission for the whole startup disk was dropped while loading.
+    /// Version 1.0.0 could ask for it; the app no longer keeps it.
+    public private(set) var droppedStartupDisk = false
 
     public init(defaults: UserDefaults = .standard, key: String = "folderGrants") {
         self.defaults = defaults
@@ -22,6 +25,11 @@ public final class FolderGrants {
         entries = stored.compactMap { item in
             guard let path = item["path"] as? String, let bookmark = item["bookmark"] as? Data else { return nil }
             return Entry(path: path, bookmark: bookmark)
+        }
+        if entries.contains(where: { PathMatching.isStartupDisk($0.path) }) {
+            entries.removeAll { PathMatching.isStartupDisk($0.path) }
+            droppedStartupDisk = true
+            save()
         }
         refresh()
     }
@@ -73,6 +81,11 @@ public final class FolderGrants {
                                      relativeTo: nil, bookmarkDataIsStale: &isStale) else { continue }
             let started = url.startAccessingSecurityScopedResource()
             guard (try? url.checkResourceIsReachable()) == true else {
+                if started { url.stopAccessingSecurityScopedResource() }
+                continue
+            }
+            // A bookmark that now resolves to the whole startup disk is never used.
+            if PathMatching.isStartupDisk(url.path) {
                 if started { url.stopAccessingSecurityScopedResource() }
                 continue
             }

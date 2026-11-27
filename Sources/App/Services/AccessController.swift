@@ -49,6 +49,9 @@ final class AccessController {
     /// Whether the home folder, and so Desktop, Documents, Downloads and the rest, is allowed.
     var coversHomeFolder: Bool { grants.covers(UserHome.path) }
 
+    /// True when a whole-disk permission from version 1.0.0 was dropped at launch, so the user hears why once.
+    var droppedStartupDisk: Bool { grants.droppedStartupDisk }
+
     /// Looks again at drives that came or went.
     func refresh() {
         grants.refresh()
@@ -114,11 +117,11 @@ final class AccessController {
     private func requestAccess(covering paths: [String], startingAt start: String, forFinderClick: Bool,
                                message: String) throws {
         // The app never asks for the startup disk as a whole, and doesn't take it when offered.
-        guard start != "/" else { throw Problem.wholeDisk }
+        guard !PathMatching.isStartupDisk(start) else { throw Problem.wholeDisk }
         let panel = Panels.folderPicker(message: message, prompt: String(localized: "Allow"),
                                         startingAt: URL(fileURLWithPath: start, isDirectory: true))
         guard let chosen = Panels.run(panel, forFinderClick: forFinderClick) else { throw CancellationError() }
-        guard chosen.standardizedFileURL.path != "/" else { throw Problem.wholeDisk }
+        guard !PathMatching.isStartupDisk(chosen.standardizedFileURL.path) else { throw Problem.wholeDisk }
 
         try grants.add(chosen)
         update()

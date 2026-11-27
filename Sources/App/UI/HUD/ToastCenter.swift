@@ -15,6 +15,11 @@ final class ToastCenter {
     private var panel: NSPanel?
     private var dismissTask: Task<Void, Never>?
 
+    /// Long enough to read: confirmations are short, problems and notices get about 15 characters a second.
+    private static func readingTime(for message: String, style: Style) -> Double {
+        style == .failure ? max(4, Double(message.count) / 15) : 1.6
+    }
+
     func show(_ message: String, symbol: String, style: Style = .success) {
         let panel = panel ?? makePanel()
         self.panel = panel
@@ -25,7 +30,8 @@ final class ToastCenter {
         effect.material = .popover
         effect.blendingMode = .behindWindow
         effect.state = .active
-        effect.maskImage = .roundedMask(radius: size.height / 2)
+        // A pill for one line; longer notices keep softly rounded corners.
+        effect.maskImage = .roundedMask(radius: min(size.height / 2, 20))
         content.frame = effect.bounds
         content.autoresizingMask = [.width, .height]
         effect.addSubview(content)
@@ -46,7 +52,7 @@ final class ToastCenter {
 
         dismissTask?.cancel()
         dismissTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(style == .failure ? 4 : 1.6))
+            try? await Task.sleep(for: .seconds(Self.readingTime(for: message, style: style)))
             guard !Task.isCancelled else { return }
             self?.dismiss()
         }
@@ -104,7 +110,7 @@ private struct ToastView: View {
                 .foregroundStyle(style == .failure ? Color.red : Color.brand)
             Text(message)
                 .font(.system(size: 13, weight: .medium))
-                .lineLimit(3)
+                .lineLimit(6)
                 .frame(maxWidth: 420, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
         }

@@ -69,6 +69,12 @@ public enum PathMatching {
         folders.contains { isPath(path, inside: $0) }
     }
 
+    /// True for the startup disk as a whole, under either of the names macOS gives it.
+    /// Apple doesn't allow an App Store app to work on all of it (Guideline 2.4.5(v)).
+    public static func isStartupDisk(_ path: String) -> Bool {
+        ["/", "/System/Volumes/Data"].contains(normalized(path))
+    }
+
     /// The deepest folder that holds every path, or nil for an empty list.
     public static func commonAncestor(of paths: [String]) -> String? {
         let split = paths.map { normalized($0).split(separator: "/") }

@@ -329,3 +329,4 @@
 "macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this." = "任何App要使用你的文件，macOS都会先询问你。个人文件夹涵盖“桌面”、“文稿”、“下载”及其中的其他所有内容。如果是外置磁盘，请允许该磁盘本身。只有拷贝路径或名称不需要这项许可。";
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "用逗号分隔扩展名，例如png, jpg, heic。留空则对所有文件显示。";
 "Your Right Shortcuts actions" = "你的Right Shortcuts操作";
+"Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts不再用于整个启动磁盘。若要继续处理你的文件，请打开“文件夹”并选取“允许个人文件夹”。";
