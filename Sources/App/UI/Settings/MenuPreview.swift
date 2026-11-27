@@ -257,6 +257,8 @@ private struct MockRow: View {
                     }
                 }
                 .frame(width: 16)
+                // The icon only decorates the name; VoiceOver would read it as "Junk" or "Radio".
+                .accessibilityHidden(true)
             }
             Text(title)
                 .font(.system(size: 13))
@@ -265,6 +267,7 @@ private struct MockRow: View {
             if hasSubmenu {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 10, weight: .semibold))
+                    .accessibilityHidden(true)
             }
         }
         .foregroundStyle(isHighlighted ? AnyShapeStyle(.white) : isDimmed ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))

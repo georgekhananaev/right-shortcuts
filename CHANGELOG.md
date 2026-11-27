@@ -22,3 +22,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - A menu action always works on the items you right-clicked, even if Finder's selection changes or lags behind before you click.
 - Longer messages, such as notices at startup, stay on screen long enough to read.
 - Deleting the extension when naming a new file no longer leaves a file that opens nowhere: “Report” for a Word document becomes “Report.docx”.
+- VoiceOver no longer reads the icons in the menu preview as unrelated words like “Junk” or “Radio”.
