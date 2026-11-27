@@ -114,7 +114,7 @@ struct LocationsPane: View {
         } header: {
             Text("Where Right Shortcuts can work")
         } footer: {
-            FooterText("macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this.")
+            FooterText("macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Copying a path or a name never needs it.")
         }
     }
 

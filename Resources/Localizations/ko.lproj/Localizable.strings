@@ -326,7 +326,7 @@
 "CSS Stylesheet" = "CSS 스타일시트";
 "The menu stays hidden in these folders and everything inside them." = "이 폴더와 그 안의 모든 위치에는 메뉴가 표시되지 않습니다.";
 "Offered in Copy To, Move To and Go To. Right-click a folder to reorder it." = "‘다음으로 복사’, ‘다음으로 이동’, ‘폴더 열기’에 표시됩니다. 순서를 변경하려면 폴더를 오른쪽 클릭하십시오.";
-"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this." = "macOS는 앱이 파일을 사용하기 전에 먼저 사용자에게 허용 여부를 묻습니다. 홈 폴더를 허용하면 데스크탑, 문서, 다운로드를 비롯해 그 안의 모든 항목이 포함됩니다. 외장 디스크는 디스크 자체를 허용하십시오. 경로나 이름만 복사할 때는 허용이 필요하지 않습니다.";
+"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Copying a path or a name never needs it." = "macOS는 앱이 파일을 사용하기 전에 먼저 사용자에게 허용 여부를 묻습니다. 홈 폴더를 허용하면 데스크탑, 문서, 다운로드를 비롯해 그 안의 모든 항목이 포함됩니다. 외장 디스크는 디스크 자체를 허용하십시오. 경로나 이름만 복사할 때는 허용이 필요하지 않습니다.";
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "png, jpg, heic처럼 확장자를 쉼표로 구분하여 입력하십시오. 비워 두면 모든 파일에 표시됩니다.";
 "Your Right Shortcuts actions" = "나의 Right Shortcuts 동작";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts는 이제 시동 디스크 전체를 대상으로 동작하지 않습니다. 계속 파일을 다루려면 ‘폴더’를 열고 ‘홈 폴더 허용’을 선택하십시오.";

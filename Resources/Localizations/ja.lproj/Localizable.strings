@@ -326,7 +326,7 @@
 "CSS Stylesheet" = "CSSスタイルシート";
 "The menu stays hidden in these folders and everything inside them." = "これらのフォルダと、その中にあるすべての場所では、メニューは表示されません。";
 "Offered in Copy To, Move To and Go To. Right-click a folder to reorder it." = "“コピー先”、“移動先”、“フォルダを開く”に表示されます。フォルダを右クリックすると並べ替えられます。";
-"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this." = "macOSでは、アプリがファイルを使う前に必ず確認が行われます。ホームフォルダを許可すると、“デスクトップ”、“書類”、“ダウンロード”など、中にあるすべてが対象になります。外部ディスクの場合は、ディスクそのものを許可してください。パスや名前をコピーするだけなら、許可は必要ありません。";
+"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Copying a path or a name never needs it." = "macOSでは、アプリがファイルを使う前に必ず確認が行われます。ホームフォルダを許可すると、“デスクトップ”、“書類”、“ダウンロード”など、中にあるすべてが対象になります。外部ディスクの場合は、ディスクそのものを許可してください。パスや名前をコピーするだけなら、許可は必要ありません。";
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "拡張子は、png, jpg, heicのようにカンマで区切って入力します。空欄にすると、すべてのファイルで表示されます。";
 "Your Right Shortcuts actions" = "Right Shortcutsのアクション";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcutsは起動ディスク全体を対象にしなくなりました。引き続きファイルを扱うには、“フォルダ”を開いて“ホームフォルダを許可”を選択してください。";

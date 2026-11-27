@@ -326,7 +326,7 @@
 "CSS Stylesheet" = "CSS樣式表";
 "The menu stays hidden in these folders and everything inside them." = "在這些檔案夾和其中的所有內容裡，選單都不會顯示。";
 "Offered in Copy To, Move To and Go To. Right-click a folder to reorder it." = "會出現在「拷貝到」、「搬移到」和「前往」中。在檔案夾上按右鍵即可調整順序。";
-"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this." = "任何App要使用你的檔案，macOS都會先詢問你。個人專屬檔案夾涵蓋「桌面」、「文件」、「下載項目」和其中的其他所有內容。如果是外接磁碟，請允許該磁碟本身。只有拷貝路徑或名稱不需要這項許可。";
+"macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Copying a path or a name never needs it." = "任何App要使用你的檔案，macOS都會先詢問你。個人專屬檔案夾涵蓋「桌面」、「文件」、「下載項目」和其中的其他所有內容。如果是外接磁碟，請允許該磁碟本身。拷貝路徑或名稱則無需這項許可。";
 "Separate extensions with commas, like png, jpg, heic. Leave empty to show for every file." = "用逗號分隔副檔名，例如png, jpg, heic。留空則對所有檔案顯示。";
 "Your Right Shortcuts actions" = "你的Right Shortcuts動作";
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts不再用於整個啟動磁碟。若要繼續處理你的檔案，請打開「檔案夾」並選擇「允許個人專屬檔案夾」。";
