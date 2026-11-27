@@ -60,9 +60,13 @@ final class FinderMenuController: NSObject {
     override init() {
         super.init()
         reloadConfig(force: true)
-        ConfigNotifier.observe { [weak self] in
+        DarwinNotification.configChanged.observe { [weak self] in
             MainActor.assumeIsolated { self?.reloadConfig(force: true) }
         }
+        // Lets the app tell that Finder is running this extension, which Finder's own answer
+        // (FIFinderSyncController.isExtensionEnabled) does not always get right.
+        DarwinNotification.extensionPing.observe { DarwinNotification.extensionPong.post() }
+        DarwinNotification.extensionPong.post()
         let center = NSWorkspace.shared.notificationCenter
         center.addObserver(self, selector: #selector(volumesChanged(_:)), name: NSWorkspace.didMountNotification, object: nil)
         center.addObserver(self, selector: #selector(volumesChanged(_:)), name: NSWorkspace.didUnmountNotification, object: nil)

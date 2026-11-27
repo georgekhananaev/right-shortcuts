@@ -6,7 +6,6 @@ public enum AppIdentity {
     public static let displayName = "Right Shortcuts"
     public static let hostBundleID = "com.georgekhananaev.RightShortcuts"
     public static let urlScheme = "rightshortcuts"
-    public static let configChangedNotification = "com.georgekhananaev.RightShortcuts.configChanged"
     public static let menuSymbol = "contextualmenu.and.cursorarrow"
 
     /// Pages in the public repository. The App Store listing uses the same two addresses,

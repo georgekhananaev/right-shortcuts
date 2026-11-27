@@ -52,7 +52,7 @@ public struct SharedFile<Value: Codable & Sendable>: Sendable {
         let data = try encoder.encode(value)
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try data.write(to: url, options: .atomic)
-        ConfigNotifier.post()
+        DarwinNotification.configChanged.post()
     }
 
     /// Lets a reader skip re-reading an unchanged file.
