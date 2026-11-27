@@ -241,6 +241,48 @@ struct SchemaVersionTests {
     }
 }
 
+@Suite("Defaults revisions")
+struct DefaultsRevisionTests {
+    private static let oldNewFilePlaces: Set<MenuContext> = [.folders, .background, .toolbar]
+
+    private func settings(revision: Int?, newFilePlaces: Set<MenuContext>) throws -> AppConfig {
+        var config = AppConfig()
+        config.items = [MenuItem(kind: .builtin(action: .newFile), contexts: newFilePlaces)]
+        var object = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(config)) as? [String: Any])
+        object["defaultsRevision"] = revision
+        return try JSONDecoder().decode(AppConfig.self, from: JSONSerialization.data(withJSONObject: object))
+    }
+
+    private func newFilePlaces(_ config: AppConfig) -> Set<MenuContext>? {
+        config.items.first { $0.builtinAction == .newFile }?.contexts
+    }
+
+    @Test func freshSettingsShowNewFileOnFiles() {
+        #expect(MenuItem.builtin(.newFile).contexts.contains(.files))
+        #expect(AppConfig().defaultsRevision == AppConfig.currentDefaultsRevision)
+    }
+
+    @Test func filesWithoutARevisionAreRevisionOne() throws {
+        #expect(try settings(revision: nil, newFilePlaces: Self.oldNewFilePlaces).defaultsRevision == 1)
+    }
+
+    @Test func untouchedOlderSettingsGetNewFileOnFilesOnce() throws {
+        let updated = try settings(revision: nil, newFilePlaces: Self.oldNewFilePlaces).reconciled()
+        #expect(newFilePlaces(updated) == Self.oldNewFilePlaces.union([.files]))
+        #expect(updated.defaultsRevision == AppConfig.currentDefaultsRevision)
+
+        // Once updated, a later choice of the old places is respected.
+        var chosen = updated
+        chosen.items[0].contexts = Self.oldNewFilePlaces
+        #expect(newFilePlaces(chosen.reconciled()) == Self.oldNewFilePlaces)
+    }
+
+    @Test func placesSomeoneChoseAreKept() throws {
+        let updated = try settings(revision: 1, newFilePlaces: [.background]).reconciled()
+        #expect(newFilePlaces(updated) == [.background])
+    }
+}
+
 @Suite("Home folder")
 struct UserHomeTests {
     @Test func abbreviatesOnlyTheWholeHomeFolder() {

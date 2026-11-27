@@ -84,10 +84,10 @@ public enum BuiltinAction: String, Codable, CaseIterable, Identifiable, Sendable
         }
     }
 
-    /// Contexts switched on for a fresh install.
+    /// Contexts switched on for a fresh install. New File shows on files too since defaults
+    /// revision 2, so a file can be created next to the one you right-clicked.
     public var defaultContexts: Set<MenuContext> {
         switch self {
-        case .newFile: [.folders, .background, .toolbar]
         case .goTo: [.background, .toolbar]
         default: supportedContexts
         }

@@ -27,8 +27,12 @@ public enum MenuLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 public struct AppConfig: Codable, Equatable, Sendable {
     /// Raised whenever the file format changes in a way older versions can't read.
     public static let currentSchemaVersion = 1
+    /// Raised when older settings get a one-time update to newer defaults. Unlike the schema
+    /// version, older versions still read the file normally. See `reconciled()`.
+    public static let currentDefaultsRevision = 2
 
     public var schemaVersion = AppConfig.currentSchemaVersion
+    public var defaultsRevision = AppConfig.currentDefaultsRevision
     public var isPaused = false
     public var coverage: Coverage = .everywhere
     public var watchedFolders: [String] = []
@@ -69,6 +73,16 @@ public struct AppConfig: Codable, Equatable, Sendable {
     /// never hide new features. New entries are appended switched off.
     public func reconciled() -> AppConfig {
         var copy = self
+        // Revision 2: New File shows on right-clicked files too. Only settings that still have the
+        // old default places get it; anyone who chose their own places keeps them.
+        if defaultsRevision < 2 {
+            let oldDefault: Set<MenuContext> = [.folders, .background, .toolbar]
+            for index in copy.items.indices
+            where copy.items[index].builtinAction == .newFile && copy.items[index].contexts == oldDefault {
+                copy.items[index].contexts.insert(.files)
+            }
+        }
+        copy.defaultsRevision = max(defaultsRevision, AppConfig.currentDefaultsRevision)
         let presentActions = Set(items.compactMap(\.builtinAction))
         for action in BuiltinAction.allCases where !presentActions.contains(action) {
             var item = MenuItem.builtin(action)
@@ -106,7 +120,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
 // Decoding tolerates missing keys and unknown items, so older or newer files still load.
 extension AppConfig {
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, isPaused, coverage, watchedFolders, excludedFolders, menuLayout, showIcons
+        case schemaVersion, defaultsRevision, isPaused, coverage, watchedFolders, excludedFolders, menuLayout, showIcons
         case items, templates, quickFolders, askForFileName, openCreatedFile, showConfirmations
     }
 
@@ -115,6 +129,8 @@ extension AppConfig {
         let defaults = AppConfig()
         // Files written before versions existed are version 1.
         schemaVersion = (try? container.decodeIfPresent(Int.self, forKey: .schemaVersion)) ?? 1
+        // Files from before revisions existed are revision 1.
+        defaultsRevision = (try? container.decodeIfPresent(Int.self, forKey: .defaultsRevision)) ?? 1
         isPaused = try container.decodeIfPresent(Bool.self, forKey: .isPaused) ?? defaults.isPaused
         coverage = (try? container.decodeIfPresent(Coverage.self, forKey: .coverage)) ?? defaults.coverage
         watchedFolders = try container.decodeIfPresent([String].self, forKey: .watchedFolders) ?? []
