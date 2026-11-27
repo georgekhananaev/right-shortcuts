@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Meniu Finder",
+    "subtitle": "Fișier nou și cale cu un clic",
+    "keywords": "dreapta,click,contextual,folder,dosar,terminal,copiere,creare,document,mutare,șablon,ascunde,rapid",
+    "promotionalText": "Fișier nou, copierea căii, deschiderea în Terminal, mutarea fișierelor și altele, în meniul de clic dreapta din Finder. Gratuit și privat. Fiecare articol îl alegeți dvs.",
+    "description": "Right Shortcuts adaugă în meniul de clic dreapta din Finder acțiunile pe care le folosiți cel mai des și lasă deoparte restul. Creați un fișier nou chiar acolo unde vă aflați, copiați o cale, deschideți un dosar în Terminal sau în editorul preferat și mutați fișiere în dosarele favorite, totul dintr-un singur meniu, pe care îl alcătuiți chiar dvs.\n\nFără cont, fără reclame, fără urmărire. Right Shortcuts nu colectează date și nu stabilește nicio conexiune la rețea.\n\nFIȘIER NOU, CHIAR ACOLO UNDE VĂ AFLAȚI\n• Faceți clic dreapta în orice dosar și creați un fișier text, Markdown, text îmbogățit, Word, Excel, PowerPoint, JSON sau un script shell.\n• Activați șabloanele pentru Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML și CSV sau adăugați ca șablon orice fișier al dvs.\n• Denumiți fișierul chiar în momentul creării și, dacă doriți, deschideți-l imediat.\n\nDESCHIDEȚI ÎN TERMINAL SAU ÎN EDITOR\n• Deschideți dosarul curent în Terminal sau fișierele selectate în aplicația preferată.\n• Right Shortcuts găsește terminalele și editoarele de cod de pe Mac‑ul dvs. Orice altă aplicație se adaugă din două clicuri.\n\nCOPIAȚI CĂI ȘI NUME\n• „Copiați calea” și „Copiați numele”, pentru un articol sau pentru mai multe.\n• Copiați calea în alt format: începând cu ~, între ghilimele pentru shell, ca URL de fișier sau doar dosarul părinte.\n• Copiați conținutul unui fișier text direct în clipboard.\n\nCOPIAȚI ÎN, MUTAȚI ÎN, ACCESAȚI\n• Trimiteți fișiere în dosarele favorite sau alegeți un dosar pe loc.\n• Fișierele existente nu sunt înlocuite niciodată. Copierile mari își afișează progresul și pot fi oprite.\n\nALTE ACȚIUNI PENTRU FIȘIERE\n• Ascundeți și reafișați fișiere și dosare.\n• Faceți un script executabil.\n• Trimiteți prin AirDrop.\n• „Ștergeți definitiv”, care cere întotdeauna confirmarea.\n\nMENIUL DVS., REGULILE DVS.\n• Activați sau dezactivați fiecare articol, trageți-l pentru a schimba ordinea, redenumiți-l și alegeți-i pictograma.\n• Afișați un articol doar pentru fișiere, pentru dosare, pentru fundalul ferestrei sau în butonul din bara de instrumente ori doar pentru anumite tipuri de fișiere.\n• Păstrați totul într-un submeniu ordonat sau puneți articolele direct în meniul din Finder.\n• O previzualizare în timp real arată exact ce va afișa Finder.\n• Afișați meniul peste tot pe Mac sau doar în dosarele pe care le alegeți, cu excepții.\n\nPRIVAT ȘI SIGUR\n• Rulează în App Sandbox din macOS. Lucrează doar în dosarele pe care le permiteți și vă întreabă prima dată când o acțiune are nevoie de unul.\n• Dosarele de sistem și dosarul dvs. de reședință sunt protejate: un clic greșit nu le poate muta, ascunde sau șterge.\n• Funcționează offline.\n\nCREATĂ PENTRU MAC\n• O aplicație nativă, de mici dimensiuni, pentru Mac‑urile cu cip Apple și cu Intel, cu mod luminos și mod întunecat și cu etichete VoiceOver.\n• Disponibilă în 50 de limbi.\n• Deschideți-o la login pentru a avea meniul mereu pregătit și ascundeți pictograma din bara de meniu dacă nu aveți nevoie de ea.\n\nBINE DE ȘTIUT\n• Right Shortcuts include o extensie Finder. O activați o singură dată în Configurări sistem, iar aplicația vă arată unde.\n• Finder nu afișează meniurile extensiilor în iCloud Drive și nici în alte dosare sincronizate în cloud. Dacă Desktop și Documente sunt stocate în iCloud, meniul apare în toate celelalte dosare."
+  },
+  "captions": {
+    "1": {
+      "headline": "Acțiunile dvs., direct în meniul din Finder",
+      "sub": "Deschideți în Terminal, copiați căi, mutați, ascundeți și altele, la un clic dreapta."
+    },
+    "2": {
+      "headline": "Alegeți fiecare articol din meniu",
+      "sub": "Activați sau dezactivați acțiuni, reordonați-le și vedeți rezultatul în timp real."
+    },
+    "3": {
+      "headline": "Fișiere noi, chiar acolo unde vă aflați",
+      "sub": "Text, Markdown, Word, Excel, scripturi și propriile dvs. șabloane."
+    },
+    "4": {
+      "headline": "Peste tot pe Mac sau doar unde alegeți dvs.",
+      "sub": "Dvs. decideți unde apare meniul și unde poate lucra aplicația."
+    },
+    "5": {
+      "headline": "Ca acasă în modul luminos și în cel întunecat",
+      "sub": "O aplicație nativă de Mac, pentru cip Apple și Intel."
+    }
+  }
+}

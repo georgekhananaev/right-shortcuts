@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Finder Menüsü",
+    "subtitle": "Tıkla: yeni dosya, yol kopyala",
+    "keywords": "sağ,tık,menü,oluştur,belge,klasör,terminal,taşı,kısayol,şablon,gizle,metin,context,click,file,path",
+    "promotionalText": "Yeni Dosya, Yolu Kopyala, Terminal ile Aç, Şuraya Taşı ve daha fazlasını Finder’ın sağ tık menüsüne ekleyin. Ücretsiz ve gizliliğinize saygılı; her öğeyi siz seçersiniz.",
+    "description": "Right Shortcuts, en çok kullandığınız eylemleri Finder’ın sağ tık menüsüne ekler, gerisini dışarıda bırakır. Bulunduğunuz yerde yeni bir dosya yaratın, bir yolu kopyalayın, bir klasörü Terminal’de veya düzenleyicinizde açın, dosyaları sık kullandığınız klasörlere taşıyın. Hepsi, kendi tasarladığınız tek bir menüden.\n\nHesap yok, reklam yok, izleme yok. Right Shortcuts hiçbir veri toplamaz ve hiçbir ağ bağlantısı kurmaz.\n\nYENİ DOSYA, TAM BULUNDUĞUNUZ YERDE\n• Herhangi bir klasörde sağ tıklayıp metin, Markdown, zengin metin, Word, Excel, PowerPoint, JSON veya kabuk betiği dosyası yaratın.\n• Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML ve CSV şablonlarını açın ya da kendi dosyalarınızdan birini şablon olarak ekleyin.\n• Dosyaya yaratırken ad verin, dilerseniz hemen açın.\n\nTERMİNAL’DE VEYA DÜZENLEYİCİNİZDE AÇIN\n• Geçerli klasörü Terminal’de, seçili dosyaları ise tercih ettiğiniz uygulamada açın.\n• Right Shortcuts, Mac’inizdeki terminalleri ve kod düzenleyicilerini bulur. Başka bir uygulamayı iki tıklamayla ekleyin.\n\nYOLLARI VE ADLARI KOPYALAYIN\n• Tek bir öğe ya da birçok öğe için Yolu Kopyala ve Adı Kopyala.\n• Yolu başka bir biçimde kopyalayın: ~ ile başlayarak, kabuk için tırnak içinde, dosya URL’si olarak ya da yalnızca kapsayan klasörü.\n• Bir metin dosyasının içeriğini doğrudan panoya kopyalayın.\n\nŞURAYA KOPYALA, ŞURAYA TAŞI, ŞURAYA GİT\n• Dosyaları sık kullandığınız klasörlere gönderin ya da klasörü o anda seçin.\n• Var olan dosyaların üzerine asla yazılmaz. Büyük kopyalama işlemlerinde ilerleme gösterilir ve işlem durdurulabilir.\n\nDAHA FAZLA DOSYA EYLEMİ\n• Dosya ve klasörleri gizleyin, sonra yeniden görünür yapın.\n• Bir betiği çalıştırılabilir yapın.\n• AirDrop ile gönderin.\n• Kalıcı Olarak Sil; her zaman önce sorar.\n\nSİZİN MENÜNÜZ, SİZİN KURALLARINIZ\n• Her öğeyi açıp kapatın, sürükleyerek sıralayın, adını değiştirin ve simgesini seçin.\n• Bir öğeyi yalnızca dosyalar, klasörler veya pencere arka planı için, yalnızca araç çubuğu düğmesinde ya da yalnızca belirli dosya türleri için gösterin.\n• Her şeyi derli toplu tek bir alt menüde tutun ya da öğeleri doğrudan Finder menüsüne yerleştirin.\n• Canlı önizleme, Finder’da göreceğiniz menünün birebir aynısını gösterir.\n• Menüyü Mac’inizde her yerde ya da yalnızca seçtiğiniz klasörlerde gösterin; istisnalar da ekleyebilirsiniz.\n\nGİZLİLİK VE GÜVENLİK\n• macOS App Sandbox içinde çalışır. Yalnızca izin verdiğiniz klasörlerde iş görür ve bir eylem bir klasöre ilk kez gerek duyduğunda size sorar.\n• Sistem klasörleri ve ana klasörünüz, yanlışlıkla yapılan bir tıklamayla taşınmaya, gizlenmeye veya silinmeye karşı korunur.\n• Çevrimdışı çalışır.\n\nMAC İÇİN TASARLANDI\n• Apple çipli ve Intel işlemcili Mac’ler için küçük, yerel bir uygulama. Açık ve Koyu Mod’u destekler, VoiceOver etiketleri içerir.\n• 50 dilde kullanılabilir.\n• Menünüz hep hazır olsun diye girişte açın; gerek duymuyorsanız menü çubuğu simgesini gizleyin.\n\nBİLMENİZDE FAYDA VAR\n• Right Shortcuts bir Finder uzantısı içerir. Uzantıyı Sistem Ayarları’nda bir kez açarsınız; uygulama size yerini gösterir.\n• Finder, iCloud Drive’da ve bulutla eşzamanlanan diğer klasörlerde uzantı menülerini göstermez. Masaüstü ve Belgeler klasörleriniz iCloud’da saklanıyorsa menü diğer tüm klasörlerde görünür."
+  },
+  "captions": {
+    "1": {
+      "headline": "Kendi eylemleriniz Finder’ın sağ tık menüsünde",
+      "sub": "Terminal’de açın, yolu kopyalayın, taşıyın, gizleyin… Hepsi bir sağ tık uzağınızda."
+    },
+    "2": {
+      "headline": "Menünüzdeki her öğeyi siz seçin",
+      "sub": "Eylemleri açıp kapatın, sıralayın ve sonucu canlı önizlemede görün."
+    },
+    "3": {
+      "headline": "Yeni dosyalar, tam bulunduğunuz yerde",
+      "sub": "Metin, Markdown, Word, Excel, betikler ve kendi şablonlarınız."
+    },
+    "4": {
+      "headline": "Mac’inizde her yerde ya da seçtiğiniz yerlerde",
+      "sub": "Menünün nerede görüneceğine ve uygulamanın nerede çalışacağına siz karar verin."
+    },
+    "5": {
+      "headline": "Açık ve Koyu Mod’la tam uyumlu",
+      "sub": "Apple çipli ve Intel işlemcili Mac’ler için yerel bir Mac uygulaması."
+    }
+  }
+}

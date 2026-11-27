@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Clic derecho",
+    "subtitle": "Nuevo archivo y copiar ruta",
+    "keywords": "menu,finder,contextual,terminal,carpeta,mover,crear,documento,texto,ocultar,raton,boton,fichero,txt",
+    "promotionalText": "Añade Nuevo archivo, Copiar ruta, Abrir en Terminal, Trasladar a y mucho más al menú de clic derecho del Finder. Gratis y privada, y tú eliges cada ítem.",
+    "description": "Right Shortcuts añade las acciones que más usas al menú de clic derecho del Finder y deja fuera todo lo demás. Crea un archivo nuevo justo donde estás, copia una ruta, abre una carpeta en Terminal o en tu editor y traslada archivos a tus carpetas favoritas, todo desde un único menú que diseñas tú.\n\nSin cuenta, sin anuncios y sin rastreo. Right Shortcuts no recopila ningún dato ni establece conexiones de red.\n\nNUEVO ARCHIVO, JUSTO DONDE ESTÁS\n• Haz clic derecho en cualquier carpeta y crea un archivo de texto, Markdown, texto enriquecido, Word, Excel, PowerPoint, JSON o un script de shell.\n• Activa las plantillas de Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML y CSV, o añade cualquier archivo tuyo como plantilla.\n• Ponle nombre al archivo al crearlo y, si quieres, ábrelo al momento.\n\nABRIR EN TERMINAL O EN TU EDITOR\n• Abre la carpeta actual en Terminal, o los archivos seleccionados en la app que prefieras.\n• Right Shortcuts encuentra los terminales y editores de código de tu Mac. Añade cualquier otra app en dos clics.\n\nCOPIAR RUTAS Y NOMBRES\n• “Copiar ruta” y “Copiar nombre”, para un ítem o para varios.\n• Copia la ruta en otro formato: empezando por ~, entrecomillada para el shell, como URL de archivo o solo la carpeta contenedora.\n• Copia el contenido de un archivo de texto directamente en el portapapeles.\n\nCOPIAR EN, TRASLADAR A, IR A\n• Envía archivos a tus carpetas favoritas o selecciona una carpeta sobre la marcha.\n• Los archivos existentes nunca se reemplazan. Las copias grandes muestran su progreso y se pueden detener.\n\nMÁS ACCIONES CON ARCHIVOS\n• Oculta archivos y carpetas, o vuelve a mostrarlos.\n• Haz ejecutable un script.\n• Envía con AirDrop.\n• “Eliminar definitivamente”, que siempre pregunta antes.\n\nTU MENÚ, TUS REGLAS\n• Activa o desactiva cada ítem, arrastra para reordenar, cámbiale el nombre y elige su icono.\n• Muestra un ítem solo para archivos, para carpetas, para el fondo de la ventana o en el botón de la barra de herramientas, o solo para determinados tipos de archivo.\n• Mantenlo todo en un submenú ordenado o coloca los ítems directamente en el menú del Finder.\n• Una previsualización en vivo muestra exactamente lo que verás en el Finder.\n• Muestra el menú en todo el Mac o solo en las carpetas que elijas, con excepciones.\n\nPRIVADA Y SEGURA\n• Se ejecuta en el App Sandbox de macOS. Solo trabaja en las carpetas que permites y pregunta la primera vez que una acción necesita una.\n• Las carpetas del sistema y tu carpeta de inicio están protegidas para que un clic accidental no las traslade, oculte ni elimine.\n• Funciona sin conexión.\n\nHECHA PARA EL MAC\n• Una app nativa y ligera para Mac con chip de Apple o Intel, con modo claro y oscuro y etiquetas de VoiceOver.\n• Disponible en 50 idiomas.\n• Ábrela al iniciar sesión para tener tu menú siempre listo y oculta el icono de la barra de menús si no lo necesitas.\n\nTEN EN CUENTA\n• Right Shortcuts incluye una extensión del Finder. La activas una sola vez en Ajustes del Sistema, y la app te indica dónde.\n• El Finder no muestra menús de extensiones dentro de iCloud Drive ni de otras carpetas sincronizadas con la nube. Si guardas Escritorio y Documentos en iCloud, el menú aparece en todas las demás carpetas."
+  },
+  "captions": {
+    "1": {
+      "headline": "Tus acciones en el clic derecho del Finder",
+      "sub": "Abre en Terminal, copia rutas, traslada, oculta y más. Todo a un clic derecho."
+    },
+    "2": {
+      "headline": "Elige cada ítem de tu menú",
+      "sub": "Activa o desactiva acciones, reordénalas y ve el resultado en la previsualización."
+    },
+    "3": {
+      "headline": "Archivos nuevos, justo donde estás",
+      "sub": "Texto, Markdown, Word, Excel, scripts y tus propias plantillas."
+    },
+    "4": {
+      "headline": "En todo el Mac o solo donde tú elijas",
+      "sub": "Tú decides dónde aparece el menú y dónde puede trabajar la app."
+    },
+    "5": {
+      "headline": "A gusto en modo claro y oscuro",
+      "sub": "Una app nativa para Mac con chip de Apple o Intel."
+    }
+  }
+}

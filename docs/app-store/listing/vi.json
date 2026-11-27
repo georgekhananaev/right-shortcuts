@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Menu Finder",
+    "subtitle": "Tạo tệp, sao chép đường dẫn",
+    "keywords": "chuột phải,context,file,mới,thư mục,chuyển,terminal,tài liệu,văn bản,copy,path,folder,click,mẫu,ẩn",
+    "promotionalText": "Thêm Tệp mới, Sao chép đường dẫn, Mở trong Terminal, Di chuyển tới và nhiều tác vụ khác vào menu chuột phải của Finder. Miễn phí, riêng tư và do bạn chọn từng mục.",
+    "description": "Right Shortcuts đưa những tác vụ bạn hay dùng nhất vào menu chuột phải của Finder và bỏ đi phần còn lại. Tạo tệp mới ngay tại thư mục đang mở, sao chép đường dẫn, mở thư mục trong Terminal hoặc trình soạn thảo, di chuyển tệp tới các thư mục ưa thích – tất cả từ một menu do chính bạn thiết kế.\n\nKhông cần tài khoản, không quảng cáo, không theo dõi. Right Shortcuts không thu thập dữ liệu và không tạo bất kỳ kết nối mạng nào.\n\nTẠO TỆP MỚI NGAY TẠI CHỖ\n• Bấm chuột phải trong bất kỳ thư mục nào để tạo tệp văn bản, Markdown, văn bản đa dạng thức, Word, Excel, PowerPoint, JSON hoặc tập lệnh shell.\n• Bật các mẫu cho Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML và CSV, hoặc thêm bất kỳ tệp nào của bạn làm mẫu.\n• Đặt tên cho tệp ngay khi tạo và mở tệp luôn nếu muốn.\n\nMỞ TRONG TERMINAL HOẶC TRÌNH SOẠN THẢO\n• Mở thư mục hiện tại trong Terminal, hoặc mở các tệp đã chọn trong ứng dụng bạn thích.\n• Right Shortcuts tự tìm các ứng dụng terminal và trình soạn thảo mã trên máy Mac của bạn. Thêm ứng dụng khác chỉ với hai lần bấm.\n\nSAO CHÉP ĐƯỜNG DẪN VÀ TÊN\n• Sao chép đường dẫn và Sao chép tên, cho một hay nhiều mục.\n• Sao chép đường dẫn ở định dạng khác: bắt đầu bằng ~, đặt trong dấu nháy cho shell, dưới dạng URL tệp, hoặc chỉ lấy thư mục chứa.\n• Sao chép thẳng nội dung của tệp văn bản vào bảng nhớ tạm.\n\nSAO CHÉP TỚI, DI CHUYỂN TỚI, ĐI TỚI\n• Gửi tệp tới các thư mục ưa thích, hoặc chọn thư mục ngay lúc đó.\n• Tệp có sẵn không bao giờ bị ghi đè. Khi sao chép dữ liệu lớn, bạn thấy được tiến trình và có thể dừng giữa chừng.\n\nTHÊM NHIỀU TÁC VỤ VỚI TỆP\n• Ẩn và Bỏ ẩn tệp, thư mục.\n• Cấp quyền thực thi cho tập lệnh.\n• Gửi qua AirDrop.\n• Xóa vĩnh viễn, luôn hỏi trước khi xóa.\n\nMENU CỦA BẠN, DO BẠN QUYẾT ĐỊNH\n• Bật hoặc tắt từng mục, kéo để sắp xếp lại, đổi tên và chọn biểu tượng.\n• Chỉ hiển thị một mục cho tệp, cho thư mục, cho nền cửa sổ hoặc trong nút trên thanh công cụ, hoặc chỉ cho một số loại tệp nhất định.\n• Gom tất cả vào một menu con gọn gàng, hoặc đặt các mục trực tiếp trong menu của Finder.\n• Bản xem trước trực tiếp cho thấy chính xác những gì Finder sẽ hiển thị.\n• Hiển thị menu ở mọi nơi trên máy Mac, hoặc chỉ trong các thư mục bạn chọn, kèm theo ngoại lệ.\n\nRIÊNG TƯ VÀ AN TOÀN\n• Chạy trong App Sandbox của macOS. Ứng dụng chỉ hoạt động trong các thư mục bạn cho phép và sẽ hỏi khi một tác vụ lần đầu cần đến một thư mục.\n• Thư mục hệ thống và thư mục nhà được bảo vệ để không bị di chuyển, ẩn hoặc xóa chỉ vì một lần bấm nhầm.\n• Hoạt động ngoại tuyến.\n\nDÀNH RIÊNG CHO MAC\n• Ứng dụng gốc nhỏ gọn cho máy Mac dùng chip Apple silicon và Intel, hỗ trợ chế độ Sáng và Tối cùng nhãn VoiceOver.\n• Có sẵn bằng 50 ngôn ngữ.\n• Mở khi đăng nhập để menu luôn sẵn sàng, và ẩn biểu tượng trên thanh menu nếu bạn không cần.\n\nNÊN BIẾT\n• Right Shortcuts có kèm một tiện ích mở rộng Finder. Bạn chỉ cần bật một lần trong Cài đặt hệ thống và ứng dụng sẽ chỉ cho bạn chỗ bật.\n• Finder không hiển thị menu của tiện ích mở rộng bên trong iCloud Drive hoặc các thư mục đồng bộ hóa với đám mây khác. Nếu Màn hình nền và Tài liệu của bạn được lưu trong iCloud, menu sẽ xuất hiện ở mọi thư mục khác."
+  },
+  "captions": {
+    "1": {
+      "headline": "Tác vụ của bạn trong menu chuột phải Finder",
+      "sub": "Mở trong Terminal, sao chép đường dẫn, di chuyển, ẩn… chỉ với một lần bấm chuột phải."
+    },
+    "2": {
+      "headline": "Tự chọn từng mục trong menu của bạn",
+      "sub": "Bật hoặc tắt tác vụ, sắp xếp lại và xem ngay kết quả trong bản xem trước trực tiếp."
+    },
+    "3": {
+      "headline": "Tạo tệp mới ngay tại chỗ",
+      "sub": "Văn bản, Markdown, Word, Excel, tập lệnh và mẫu của riêng bạn."
+    },
+    "4": {
+      "headline": "Mọi nơi trên máy Mac, hoặc chỉ nơi bạn chọn",
+      "sub": "Bạn quyết định nơi menu xuất hiện và nơi ứng dụng được phép hoạt động."
+    },
+    "5": {
+      "headline": "Hài hòa với cả chế độ Sáng và Tối",
+      "sub": "Ứng dụng Mac gốc cho Apple silicon và Intel."
+    }
+  }
+}

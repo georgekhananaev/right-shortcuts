@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 ### Added
 - Right Shortcuts comes in 50 languages and follows the language of your Mac, with right-to-left layout for Arabic, Hebrew and Urdu.
 - A Rate Right Shortcuts link in About, and now and then Apple's rating window once the app has done its work for you a while (Mac App Store edition only).
+- The App Store page and its screenshots are in all 50 languages (Mac App Store edition).
 ### Changed
 - File access asks for your home folder at most. The app no longer offers the whole startup disk and doesn't accept it if picked; allow an external drive by itself.
 - When the selected items sit in different places, the app asks once for the folder that holds them all inside your home folder, or once for each place outside it.

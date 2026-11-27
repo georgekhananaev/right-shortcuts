@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts : menu Finder",
+    "subtitle": "Nouveau fichier, chemin copié",
+    "keywords": "clic,droit,contextuel,copier,créer,dossier,terminal,déplacer,document,texte,raccourci,extension,txt",
+    "promotionalText": "Nouveau fichier, Copier le chemin, Ouvrir dans Terminal, Déplacer vers… ajoutez-les au menu contextuel du Finder. Gratuit, sans suivi, et vous choisissez chaque élément.",
+    "description": "Right Shortcuts ajoute au menu contextuel du Finder les actions dont vous vous servez le plus, et laisse le reste de côté. Créez un fichier là où vous êtes, copiez un chemin, ouvrez un dossier dans Terminal ou dans votre éditeur, déplacez des fichiers vers vos dossiers favoris : le tout depuis un seul menu, que vous composez vous-même.\n\nPas de compte, pas de publicité, pas de suivi. Right Shortcuts ne collecte aucune donnée et n’établit aucune connexion réseau.\n\nNOUVEAU FICHIER, LÀ OÙ VOUS ÊTES\n• Faites un clic droit dans n’importe quel dossier pour créer un fichier texte, Markdown, texte enrichi, Word, Excel, PowerPoint ou JSON, ou encore un script shell.\n• Activez les modèles Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML et CSV, ou ajoutez n’importe lequel de vos fichiers comme modèle.\n• Nommez le fichier au moment de le créer et, si vous le souhaitez, ouvrez-le aussitôt.\n\nOUVRIR DANS TERMINAL OU DANS VOTRE ÉDITEUR\n• Ouvrez le dossier actuel dans Terminal, ou les fichiers sélectionnés dans l’app de votre choix.\n• Right Shortcuts repère les terminaux et les éditeurs de code installés sur votre Mac. Ajoutez n’importe quelle autre app en deux clics.\n\nCOPIER LES CHEMINS ET LES NOMS\n• « Copier le chemin » et « Copier le nom », pour un ou plusieurs éléments.\n• Copiez le chemin dans un autre format : commençant par ~, entre guillemets pour le shell, sous forme d’URL de fichier, ou seulement celui du dossier parent.\n• Copiez le contenu d’un fichier texte directement dans le presse-papiers.\n\nCOPIER VERS, DÉPLACER VERS, ALLER À\n• Envoyez des fichiers vers vos dossiers favoris, ou choisissez un dossier sur le moment.\n• Les fichiers existants ne sont jamais remplacés. Les copies volumineuses affichent leur progression et peuvent être arrêtées.\n\nENCORE PLUS D’ACTIONS SUR LES FICHIERS\n• Masquez des fichiers et des dossiers, ou rendez-les de nouveau visibles.\n• Rendez un script exécutable.\n• Envoyez des éléments avec AirDrop.\n• Supprimez définitivement, toujours après confirmation.\n\nVOTRE MENU, VOS RÈGLES\n• Activez ou désactivez chaque élément, faites-le glisser pour le déplacer, renommez-le et choisissez son icône.\n• Affichez un élément uniquement pour les fichiers, pour les dossiers, pour l’arrière-plan de la fenêtre ou dans le bouton de la barre d’outils, ou seulement pour certains types de fichiers.\n• Regroupez tout dans un sous-menu bien rangé, ou placez les éléments directement dans le menu du Finder.\n• Un aperçu en direct montre exactement ce que le Finder affichera.\n• Affichez le menu partout sur votre Mac, ou seulement dans les dossiers de votre choix, avec des exceptions.\n\nCONFIDENTIALITÉ ET SÉCURITÉ\n• L’app s’exécute dans le bac à sable de macOS (App Sandbox). Elle n’intervient que dans les dossiers que vous autorisez, et demande l’accès la première fois qu’une action en a besoin.\n• Les dossiers système et votre dossier de départ sont protégés : un clic malencontreux ne peut ni les déplacer, ni les masquer, ni les supprimer.\n• Fonctionne hors ligne.\n\nCONÇUE POUR LE MAC\n• Une petite app native pour les Mac avec puce Apple et les Mac Intel, avec modes clair et sombre et étiquettes VoiceOver.\n• Disponible en 50 langues.\n• Ouvrez-la avec votre session pour que votre menu soit toujours prêt, et masquez l’icône de la barre des menus si vous n’en avez pas besoin.\n\nBON À SAVOIR\n• Right Shortcuts comprend une extension Finder. Vous l’activez une seule fois dans Réglages Système, et l’app vous montre où.\n• Le Finder n’affiche pas les menus des extensions dans iCloud Drive ni dans les autres dossiers synchronisés avec le cloud. Si vos dossiers Bureau et Documents sont stockés dans iCloud, le menu apparaît dans tous les autres dossiers."
+  },
+  "captions": {
+    "1": {
+      "headline": "Vos actions dans le menu contextuel du Finder",
+      "sub": "Ouvrir dans Terminal, copier un chemin, déplacer, masquer… À portée de clic droit."
+    },
+    "2": {
+      "headline": "Composez votre menu, élément par élément",
+      "sub": "Activez ou désactivez les actions, réorganisez-les et voyez le résultat en direct."
+    },
+    "3": {
+      "headline": "Nouveaux fichiers, là où vous êtes",
+      "sub": "Texte, Markdown, Word, Excel, scripts et vos propres modèles."
+    },
+    "4": {
+      "headline": "Partout sur votre Mac, ou là où vous voulez",
+      "sub": "Vous décidez où le menu apparaît et où l’app peut intervenir."
+    },
+    "5": {
+      "headline": "À l’aise en mode clair comme en mode sombre",
+      "sub": "Une app native pour les Mac avec puce Apple ou processeur Intel."
+    }
+  }
+}

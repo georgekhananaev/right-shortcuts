@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: menu Finder",
+    "subtitle": "Nuovo file e copia percorso",
+    "keywords": "tasto,destro,clic,click,contestuale,terminale,cartella,crea,documento,testo,sposta,modello,path,apri",
+    "promotionalText": "Porta “Nuovo file”, “Copia percorso”, “Apri in Terminale”, “Sposta in” e altro nel menu contestuale del Finder. Gratuita e attenta alla privacy: ogni voce la scegli tu.",
+    "description": "Right Shortcuts aggiunge al menu contestuale del Finder le azioni che usi di più e lascia fuori tutto il resto. Crea un nuovo file lì dove ti trovi, copia un percorso, apri una cartella nel Terminale o nel tuo editor e sposta i file nelle cartelle preferite: tutto da un unico menu che costruisci tu.\n\nNessun account, nessuna pubblicità, nessun tracciamento. Right Shortcuts non raccoglie dati e non effettua connessioni di rete.\n\nNUOVO FILE, PROPRIO DOVE TI SERVE\n• Fai clic destro in qualsiasi cartella e crea un file di testo, Markdown, RTF, Word, Excel, PowerPoint, JSON o uno script shell.\n• Attiva i modelli per Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML e CSV, oppure aggiungi come modello un tuo file qualsiasi.\n• Dai un nome al file mentre lo crei e, se vuoi, aprilo subito.\n\nAPRI NEL TERMINALE O NEL TUO EDITOR\n• Apri la cartella corrente nel Terminale, oppure i file selezionati nell’app che preferisci.\n• Right Shortcuts trova i terminali e gli editor di codice presenti sul tuo Mac. Per aggiungere qualsiasi altra app bastano due clic.\n\nCOPIA PERCORSI E NOMI\n• “Copia percorso” e “Copia nome”, per uno o più elementi.\n• Copia il percorso in un altro formato: con ~ iniziale, tra virgolette per la shell, come URL del file o solo quello della cartella superiore.\n• Copia il contenuto di un file di testo direttamente negli appunti.\n\nCOPIA IN, SPOSTA IN, VAI A\n• Manda i file nelle tue cartelle preferite, oppure scegli una cartella al momento.\n• I file esistenti non vengono mai sostituiti. Le copie di grandi dimensioni mostrano l’avanzamento e si possono interrompere.\n\nALTRE AZIONI SUI FILE\n• Nascondi file e cartelle, e rendili di nuovo visibili.\n• Rendi eseguibile uno script.\n• Invia con AirDrop.\n• “Elimina definitivamente”, che chiede sempre conferma.\n\nIL TUO MENU, LE TUE REGOLE\n• Attiva o disattiva ogni voce, trascinala per riordinarla, rinominala e scegline l’icona.\n• Mostra una voce solo per i file, per le cartelle, per lo sfondo della finestra o nel pulsante della barra strumenti, oppure solo per determinati tipi di file.\n• Tieni tutto in un sottomenu ordinato, oppure metti le voci direttamente nel menu del Finder.\n• Un’anteprima dal vivo mostra esattamente ciò che apparirà nel Finder.\n• Mostra il menu ovunque sul Mac, oppure solo nelle cartelle che scegli, con eventuali eccezioni.\n\nPRIVACY E SICUREZZA\n• Viene eseguita nell’App Sandbox di macOS. Lavora solo nelle cartelle che consenti e chiede il permesso la prima volta che un’azione ne ha bisogno.\n• Le cartelle di sistema e la tua cartella Inizio sono protette: un clic sbagliato non può spostarle, nasconderle o eliminarle.\n• Funziona offline.\n\nFATTA PER IL MAC\n• Una piccola app nativa per i Mac con chip Apple e con processore Intel, con modalità chiara e scura ed etichette per VoiceOver.\n• Disponibile in 50 lingue.\n• Aprila al login per avere il menu sempre pronto e, se non ti serve, nascondi l’icona nella barra dei menu.\n\nBUONO A SAPERSI\n• Right Shortcuts include un’estensione del Finder. La attivi una sola volta in Impostazioni di Sistema, e l’app ti mostra dove.\n• Il Finder non mostra i menu delle estensioni in iCloud Drive né nelle altre cartelle sincronizzate con il cloud. Se Scrivania e Documenti sono archiviate in iCloud, il menu appare in tutte le altre cartelle."
+  },
+  "captions": {
+    "1": {
+      "headline": "Le tue azioni nel menu contestuale del Finder",
+      "sub": "Apri nel Terminale, copia un percorso, sposta, nascondi e altro con un clic destro."
+    },
+    "2": {
+      "headline": "Scegli ogni voce del tuo menu",
+      "sub": "Attiva o disattiva le azioni, riordinale e vedi subito il risultato nell’anteprima."
+    },
+    "3": {
+      "headline": "Nuovi file, proprio dove ti servono",
+      "sub": "Testo, Markdown, Word, Excel, script e i tuoi modelli."
+    },
+    "4": {
+      "headline": "Ovunque sul Mac, o solo dove vuoi tu",
+      "sub": "Decidi tu dove appare il menu e dove l’app può lavorare."
+    },
+    "5": {
+      "headline": "A suo agio in modalità chiara e scura",
+      "sub": "Un’app nativa per i Mac con chip Apple e Intel."
+    }
+  }
+}

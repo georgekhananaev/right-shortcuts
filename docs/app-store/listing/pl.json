@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: menu Findera",
+    "subtitle": "Nowy plik i kopiowanie ścieżki",
+    "keywords": "prawy,klik,przycisk,myszy,kontekstowe,finder,terminal,folder,utwórz,dokument,tekstowy,kopiuj,ścieżka",
+    "promotionalText": "Dodaj do menu kontekstowego Findera polecenia Nowy plik, Kopiuj ścieżkę, Otwórz w Terminalu, Przenieś do i inne. Bezpłatnie i prywatnie – każdą pozycję wybierasz Ty.",
+    "description": "Right Shortcuts dodaje do menu kontekstowego Findera czynności, których używasz najczęściej, i pomija całą resztę. Utwórz nowy plik tam, gdzie właśnie jesteś, skopiuj ścieżkę, otwórz folder w Terminalu lub w swoim edytorze i przenoś pliki do ulubionych folderów – wszystko z jednego menu, które układasz po swojemu.\n\nBez konta, bez reklam, bez śledzenia. Right Shortcuts nie zbiera żadnych danych i nie nawiązuje żadnych połączeń sieciowych.\n\nNOWY PLIK TAM, GDZIE JESTEŚ\n• Kliknij prawym przyciskiem myszy w dowolnym folderze i utwórz plik tekstowy, Markdown, RTF, Word, Excel, PowerPoint, JSON lub skrypt powłoki.\n• Włącz szablony Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML i CSV albo dodaj jako szablon dowolny własny plik.\n• Nadaj plikowi nazwę już przy tworzeniu, a jeśli chcesz, od razu go otwórz.\n\nOTWIERANIE W TERMINALU LUB EDYTORZE\n• Otwórz bieżący folder w Terminalu albo zaznaczone pliki w aplikacji, którą wolisz.\n• Right Shortcuts znajduje terminale i edytory kodu zainstalowane na Twoim Macu. Każdą inną aplikację dodasz dwoma kliknięciami.\n\nKOPIOWANIE ŚCIEŻEK I NAZW\n• Kopiuj ścieżkę i Kopiuj nazwę – dla jednej rzeczy lub wielu naraz.\n• Skopiuj ścieżkę w innym formacie: zaczynającą się od ~, w cudzysłowie dla powłoki, jako adres URL pliku albo samą ścieżkę folderu nadrzędnego.\n• Skopiuj zawartość pliku tekstowego prosto do schowka.\n\nKOPIUJ DO, PRZENIEŚ DO, IDŹ DO\n• Wysyłaj pliki do ulubionych folderów albo wybieraj folder na bieżąco.\n• Istniejące pliki nigdy nie są zastępowane. Przy dużych kopiach widać postęp i można je zatrzymać.\n\nWIĘCEJ CZYNNOŚCI NA PLIKACH\n• Ukryj i Cofnij ukrycie – dla plików i folderów.\n• Nadaj skryptowi prawo wykonywania.\n• Wyślij przez AirDrop.\n• Usuń trwale – zawsze z pytaniem o potwierdzenie.\n\nTWOJE MENU, TWOJE ZASADY\n• Włączaj i wyłączaj każdą pozycję, zmieniaj kolejność przeciąganiem, nadawaj własne nazwy i wybieraj ikony.\n• Pokazuj pozycję tylko dla plików, dla folderów, dla tła okna albo w przycisku na pasku narzędzi – lub tylko dla określonych typów plików.\n• Trzymaj wszystko w jednym schludnym podmenu albo umieść pozycje bezpośrednio w menu Findera.\n• Podgląd na żywo pokazuje dokładnie to, co wyświetli Finder.\n• Pokazuj menu wszędzie na Macu albo tylko w wybranych folderach, z wyjątkami.\n\nPRYWATNIE I BEZPIECZNIE\n• Działa w piaskownicy aplikacji macOS (App Sandbox). Pracuje tylko w folderach, na które pozwolisz, i pyta, gdy czynność po raz pierwszy potrzebuje któregoś z nich.\n• Foldery systemowe i Twój folder domowy są chronione przed przeniesieniem, ukryciem lub usunięciem przez przypadkowe kliknięcie.\n• Działa offline.\n\nSTWORZONE DLA MACA\n• Mała, natywna aplikacja dla Maców z układem Apple i z procesorem Intel, z trybem jasnym i ciemnym oraz etykietami VoiceOver.\n• Dostępna w 50 językach.\n• Otwieraj ją po zalogowaniu, aby menu było zawsze gotowe, i ukryj ikonę na pasku menu, jeśli jej nie potrzebujesz.\n\nWARTO WIEDZIEĆ\n• Right Shortcuts zawiera rozszerzenie Findera. Włączasz je raz w Ustawieniach systemowych, a aplikacja pokaże Ci, gdzie to zrobić.\n• Finder nie pokazuje menu rozszerzeń w iCloud Drive ani w innych folderach synchronizowanych z chmurą. Jeśli Twoje foldery Biurko i Dokumenty są przechowywane w iCloud, menu pojawia się we wszystkich pozostałych folderach."
+  },
+  "captions": {
+    "1": {
+      "headline": "Twoje czynności w menu kontekstowym Findera",
+      "sub": "Otwórz w Terminalu, skopiuj ścieżkę, przenieś, ukryj i nie tylko. Jednym kliknięciem."
+    },
+    "2": {
+      "headline": "Każdą pozycję menu wybierasz Ty",
+      "sub": "Włączaj i wyłączaj czynności, zmieniaj kolejność i oglądaj efekt w podglądzie na żywo."
+    },
+    "3": {
+      "headline": "Nowe pliki tam, gdzie właśnie jesteś",
+      "sub": "Tekst, Markdown, Word, Excel, skrypty i Twoje własne szablony."
+    },
+    "4": {
+      "headline": "Wszędzie na Macu albo tylko tam, gdzie chcesz",
+      "sub": "Ty decydujesz, gdzie pojawia się menu i gdzie aplikacja może działać."
+    },
+    "5": {
+      "headline": "Jak u siebie w trybie jasnym i ciemnym",
+      "sub": "Natywna aplikacja dla Maców z układem Apple i z procesorem Intel."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: pikavalikko",
+    "subtitle": "Luo tiedosto ja kopioi polku",
+    "keywords": "finder,kontekstivalikko,oikea,klikkaus,valikko,uusi,kansio,terminaali,siirrä,piilota,dokumentti,txt",
+    "promotionalText": "Lisää Finderin pikavalikkoon Uusi tiedosto, Kopioi polku, Avaa apissa Pääte, Siirrä kansioon ja paljon muuta. Maksuton eikä kerää tietoja. Sinä valitset jokaisen kohteen.",
+    "description": "Right Shortcuts lisää eniten käyttämäsi toiminnot Finderin pikavalikkoon eli valikkoon, joka avautuu oikealla klikkauksella, ja jättää muut pois. Luo uusi tiedosto suoraan siihen kansioon, jossa olet, kopioi polku, avaa kansio Päätteessä tai editorissasi ja siirrä tiedostoja suosikkikansioihisi – kaikki yhdestä valikosta, jonka suunnittelet itse.\n\nEi tiliä, ei mainoksia, ei seurantaa. Right Shortcuts ei kerää tietoja eikä muodosta verkkoyhteyksiä.\n\nUUSI TIEDOSTO SIIHEN, MISSÄ OLET\n• Klikkaa missä tahansa kansiossa oikealla painikkeella ja luo tekstitiedosto, Markdown-tiedosto, muotoiltu tekstidokumentti, Word-, Excel- tai PowerPoint-tiedosto, JSON-tiedosto tai shell-skripti.\n• Ota käyttöön valmiit pohjat (Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML ja CSV) tai lisää pohjaksi mikä tahansa oma tiedostosi.\n• Nimeä tiedosto sitä luodessasi ja avaa se halutessasi saman tien.\n\nAVAA PÄÄTTEESSÄ TAI EDITORISSASI\n• Avaa nykyinen kansio Päätteessä tai valitut tiedostot haluamassasi apissa.\n• Right Shortcuts löytää Macistasi pääteapit ja koodieditorit. Minkä tahansa muun apin lisäät kahdella klikkauksella.\n\nKOPIOI POLUT JA NIMET\n• Kopioi polku ja Kopioi nimi – yhdelle kohteelle tai monelle kerralla.\n• Kopioi polku muussa muodossa: ~-alkuisena, komentotulkkia varten lainattuna, tiedoston URL-osoitteena tai pelkkänä ympäröivän kansion polkuna.\n• Kopioi tekstitiedoston sisältö suoraan leikepöydälle.\n\nKOPIOI KANSIOON, SIIRRÄ KANSIOON, SIIRRY\n• Lähetä tiedostot suosikkikansioihisi tai valitse kansio lennosta.\n• Olemassa olevia tiedostoja ei koskaan korvata. Suurten kopiointien edistyminen näkyy, ja kopioinnin voi lopettaa kesken.\n\nLISÄÄ TIEDOSTOTOIMINTOJA\n• Kätke tiedostoja ja kansioita ja tuo ne takaisin näkyviin.\n• Tee skriptistä suoritettava.\n• Lähetä AirDropilla.\n• Poista pysyvästi – varmistus kysytään aina ensin.\n\nSINUN VALIKKOSI, SINUN SÄÄNTÖSI\n• Ota jokainen kohde käyttöön tai pois käytöstä, järjestä kohteet vetämällä, nimeä ne uudelleen ja valitse niille kuvake.\n• Näytä kohde vain tiedostoille, kansioille, ikkunan taustalle tai työkalupalkin painikkeessa – tai vain tietyille tiedostotyypeille.\n• Pidä kaikki yhdessä siistissä alivalikossa tai sijoita kohteet suoraan Finderin valikkoon.\n• Reaaliaikaisesta esikatselusta näet tarkalleen, mitä Finder näyttää.\n• Näytä valikko kaikkialla Macissasi tai vain valitsemissasi kansioissa, poikkeuksineen.\n\nYKSITYINEN JA TURVALLINEN\n• Toimii macOS:n App Sandbox -eristyksessä. Appi toimii vain sallimissasi kansioissa ja kysyy lupaa, kun jokin toiminto tarvitsee kansiota ensimmäisen kerran.\n• Järjestelmäkansiot ja kotikansiosi on suojattu, joten niitä ei voi siirtää, kätkeä tai poistaa vahinkoklikkauksella.\n• Toimii ilman verkkoyhteyttä.\n\nTEHTY MACILLE\n• Pieni natiivi appi Maceille, joissa on Apple-siru tai Intel-suoritin. Tukee vaaleaa ja tummaa ulkoasua, ja säätimillä on VoiceOver-nimiöt.\n• Saatavilla 50 kielellä.\n• Avaa appi kirjauduttaessa, niin valikkosi on aina valmiina, ja kätke valikkorivin kuvake, jos et tarvitse sitä.\n\nHYVÄ TIETÄÄ\n• Right Shortcuts sisältää Finder-laajennuksen. Otat sen kerran käyttöön Järjestelmäasetuksissa, ja appi näyttää, mistä se löytyy.\n• Finder ei näytä laajennusten valikoita iCloud Drivessa eikä muissa pilveen synkronoituvissa kansioissa. Jos Työpöytä ja Dokumentit on tallennettu iCloudiin, valikko näkyy kaikissa muissa kansioissa."
+  },
+  "captions": {
+    "1": {
+      "headline": "Omat toimintosi Finderin pikavalikossa",
+      "sub": "Avaa Päätteessä, kopioi polku, siirrä, kätke ja paljon muuta – oikealla klikkauksella."
+    },
+    "2": {
+      "headline": "Valitse valikkosi jokainen kohde",
+      "sub": "Ota toimintoja käyttöön tai pois, järjestä ne ja näe tulos heti esikatselusta."
+    },
+    "3": {
+      "headline": "Uusi tiedosto juuri sinne, missä olet",
+      "sub": "Teksti, Markdown, Word, Excel, skriptit ja omat pohjasi."
+    },
+    "4": {
+      "headline": "Koko Macissa tai vain siellä, missä haluat",
+      "sub": "Sinä päätät, missä valikko näkyy ja missä appi saa toimia."
+    },
+    "5": {
+      "headline": "Kotonaan vaaleassa ja tummassa ulkoasussa",
+      "sub": "Natiivi Mac-appi Apple-sirulle ja Intelille."
+    }
+  }
+}

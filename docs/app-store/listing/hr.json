@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: desni klik",
+    "subtitle": "Nova datoteka i putanja klikom",
+    "keywords": "finder,kontekstni,izbornik,kopiraj,mapa,premjesti,terminal,dokument,sakrij,miš,menu,folder,path,file",
+    "promotionalText": "U izbornik desnog klika u Finderu dodajte novu datoteku, kopiranje putanje, otvaranje u Terminalu, premještanje i drugo. Besplatno i privatno, a svaku stavku birate sami.",
+    "description": "Right Shortcuts dodaje radnje koje najčešće koristite u izbornik desnog klika u Finderu, a ostalo izostavlja. Izradite novu datoteku ondje gdje se nalazite, kopirajte putanju, otvorite mapu u Terminalu ili svom uređivaču i premjestite datoteke u omiljene mape – sve iz jednog izbornika koji sami oblikujete.\n\nBez računa, bez oglasa, bez praćenja. Right Shortcuts ne prikuplja nikakve podatke i ne spaja se na mrežu.\n\nNOVA DATOTEKA, BAŠ ONDJE GDJE STE\n• Kliknite desnom tipkom u bilo kojoj mapi i izradite tekstualnu datoteku, Markdown, formatirani tekst, Word, Excel, PowerPoint, JSON ili skriptu ljuske.\n• Uključite predloške za Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML i CSV ili kao predložak dodajte bilo koju vlastitu datoteku.\n• Datoteci dajte naziv već pri izradi i, ako želite, odmah je otvorite.\n\nOTVARANJE U TERMINALU ILI UREĐIVAČU\n• Otvorite trenutačnu mapu u Terminalu ili odabrane datoteke u aplikaciji koju najradije koristite.\n• Right Shortcuts pronalazi terminale i uređivače koda na vašem Macu. Bilo koju drugu aplikaciju dodajete u dva klika.\n\nKOPIRANJE PUTANJA I NAZIVA\n• „Kopiraj putanju” i „Kopiraj naziv”, za jednu stavku ili više njih.\n• Kopirajte putanju u drugom formatu: s početnim ~, u navodnicima za ljusku, kao URL datoteke ili samo putanju nadređene mape.\n• Kopirajte sadržaj tekstualne datoteke izravno u memorijski pretinac.\n\nKOPIRAJ U, PREMJESTI U, IDI NA\n• Šaljite datoteke u omiljene mape ili odaberite mapu na licu mjesta.\n• Postojeće datoteke nikad se ne zamjenjuju. Veća kopiranja prikazuju napredak i mogu se zaustaviti.\n\nJOŠ RADNJI S DATOTEKAMA\n• „Sakrij” i „Otkrij” za datoteke i mape.\n• Učinite skriptu izvršnom.\n• Šaljite putem AirDropa.\n• „Trajno obriši”, koje uvijek najprije traži potvrdu.\n\nVAŠ IZBORNIK, VAŠA PRAVILA\n• Svaku stavku uključite ili isključite, povucite na drugo mjesto, preimenujte i odaberite joj ikonu.\n• Prikažite stavku samo za datoteke, za mape, za pozadinu prozora ili u tipki alatne trake, ili pak samo za određene vrste datoteka.\n• Držite sve u jednom urednom podizborniku ili stavke smjestite izravno u izbornik Findera.\n• Pretpregled uživo pokazuje točno ono što će Finder prikazati.\n• Prikažite izbornik svugdje na Macu ili samo u mapama koje odaberete, uz iznimke.\n\nPRIVATNO I SIGURNO\n• Radi u izoliranom okruženju App Sandbox sustava macOS. Radi samo u mapama koje dozvolite i pita kad nekoj radnji prvi put zatreba neka mapa.\n• Mape sustava i vaša početna mapa zaštićene su od toga da ih slučajan klik premjesti, sakrije ili obriše.\n• Radi i bez internetske veze.\n\nSTVORENO ZA MAC\n• Mala izvorna aplikacija za Mac računala s Appleovim čipom i Intelovim procesorom, sa svijetlim i tamnim modom te oznakama za VoiceOver.\n• Dostupna na 50 jezika.\n• Otvorite je pri prijavi da vam izbornik uvijek bude spreman, a ikonu u traci s izbornicima sakrijte ako vam ne treba.\n\nDOBRO JE ZNATI\n• Right Shortcuts sadrži ekstenziju za Finder. Uključujete je jednom u Postavkama sustava, a aplikacija vam pokazuje gdje.\n• Finder ne prikazuje izbornike ekstenzija na iCloud Driveu ni u drugim mapama koje se sinkroniziraju s oblakom. Ako su vaša Radna površina i Dokumenti pohranjeni na iCloudu, izbornik se prikazuje u svim ostalim mapama."
+  },
+  "captions": {
+    "1": {
+      "headline": "Vaše radnje na desni klik u Finderu",
+      "sub": "Otvorite u Terminalu, kopirajte putanju, premjestite, sakrijte… Sve desnim klikom."
+    },
+    "2": {
+      "headline": "Svaku stavku izbornika birate sami",
+      "sub": "Uključujte i isključujte radnje, mijenjajte im redoslijed i pratite rezultat uživo."
+    },
+    "3": {
+      "headline": "Nove datoteke, baš ondje gdje ste",
+      "sub": "Tekst, Markdown, Word, Excel, skripte i vlastiti predlošci."
+    },
+    "4": {
+      "headline": "Svugdje na Macu ili samo gdje vi odaberete",
+      "sub": "Sami odlučujete gdje se izbornik prikazuje i gdje aplikacija smije raditi."
+    },
+    "5": {
+      "headline": "Kao kod kuće u svijetlom i tamnom modu",
+      "sub": "Izvorna aplikacija za Mac, za Appleov čip i Intel."
+    }
+  }
+}

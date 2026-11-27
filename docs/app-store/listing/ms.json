@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Menu Finder",
+    "subtitle": "Fail baharu, salin laluan",
+    "keywords": "klik,kanan,konteks,pintasan,cipta,dokumen,folder,pindah,terminal,click,context,new,file,copy,path",
+    "promotionalText": "Tambah Fail Baharu, Salin Laluan, Buka dalam Terminal, Alih Ke dan banyak lagi ke menu klik kanan Finder. Percuma dan peribadi, dan anda yang memilih setiap item.",
+    "description": "Right Shortcuts menambah tindakan yang paling kerap anda gunakan ke menu klik kanan Finder dan meninggalkan yang selebihnya. Cipta fail baharu di tempat anda berada, salin laluan, buka folder dalam Terminal atau editor anda, dan alihkan fail ke folder kegemaran, semuanya daripada satu menu yang anda reka sendiri.\n\nTiada akaun, tiada iklan, tiada penjejakan. Right Shortcuts tidak mengumpul sebarang data dan tidak membuat sebarang sambungan rangkaian.\n\nFAIL BAHARU, TERUS DI TEMPAT ANDA BERADA\n• Klik kanan dalam mana-mana folder dan cipta fail teks, Markdown, teks beraneka, Word, Excel, PowerPoint, JSON atau skrip cangkerang (shell).\n• Aktifkan templat untuk Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML dan CSV, atau tambah mana-mana fail anda sendiri sebagai templat.\n• Namakan fail semasa menciptanya, dan buka terus jika anda mahu.\n\nBUKA DALAM TERMINAL ATAU EDITOR ANDA\n• Buka folder semasa dalam Terminal, atau fail yang dipilih dalam app pilihan anda.\n• Right Shortcuts mengesan terminal dan editor kod pada Mac anda. Tambah mana-mana app lain dengan dua klik.\n\nSALIN LALUAN DAN NAMA\n• Salin Laluan dan Salin Nama, untuk satu item atau banyak item.\n• Salin laluan dalam format lain: bermula dengan ~, berpetik untuk cangkerang, sebagai URL fail, atau folder induknya sahaja.\n• Salin kandungan fail teks terus ke papan klip.\n\nSALIN KE, ALIH KE, PERGI KE\n• Hantar fail ke folder kegemaran anda, atau pilih folder pada ketika itu juga.\n• Fail sedia ada tidak akan sekali-kali diganti. Penyalinan yang besar menunjukkan kemajuannya dan boleh dihentikan.\n\nLEBIH BANYAK TINDAKAN FAIL\n• Sembunyikan dan Nyahsembunyikan fail dan folder.\n• Jadikan skrip boleh laksana.\n• Hantar melalui AirDrop.\n• Padam Secara Kekal, yang sentiasa bertanya dahulu.\n\nMENU ANDA, CARA ANDA\n• Aktifkan atau nyahaktifkan setiap item, seret untuk menyusun semula, tukar namanya dan pilih ikonnya.\n• Tunjukkan item hanya untuk fail, untuk folder, untuk latar belakang tetingkap atau dalam butang bar alat, atau hanya untuk jenis fail tertentu.\n• Simpan semuanya dalam satu submenu yang kemas, atau letakkan item terus dalam menu Finder.\n• Pratonton langsung menunjukkan dengan tepat apa yang akan dipaparkan oleh Finder.\n• Tunjukkan menu di semua tempat pada Mac anda, atau hanya dalam folder yang anda pilih, dengan pengecualian.\n\nPERIBADI DAN SELAMAT\n• Berjalan dalam App Sandbox macOS. App ini hanya berfungsi dalam folder yang anda benarkan, dan bertanya apabila sesuatu tindakan memerlukan folder buat kali pertama.\n• Folder sistem dan folder utama anda dilindungi daripada dialihkan, disembunyikan atau dipadamkan akibat tersalah klik.\n• Berfungsi di luar talian.\n\nDIBINA UNTUK MAC\n• App natif yang kecil untuk Mac dengan Apple silicon dan Intel, dengan Mod Cerah dan Mod Gelap serta label VoiceOver.\n• Tersedia dalam 50 bahasa.\n• Buka apabila log masuk supaya menu anda sentiasa sedia, dan sembunyikan ikon bar menu jika anda tidak memerlukannya.\n\nUNTUK MAKLUMAN ANDA\n• Right Shortcuts mengandungi sambungan Finder. Anda mengaktifkannya sekali sahaja dalam Seting Sistem, dan app ini menunjukkan tempatnya.\n• Finder tidak menunjukkan menu sambungan dalam iCloud Drive atau folder lain yang diselaraskan dengan awan. Jika Desktop dan Dokumen anda disimpan dalam iCloud, menu muncul dalam setiap folder lain."
+  },
+  "captions": {
+    "1": {
+      "headline": "Tindakan anda dalam menu klik kanan Finder",
+      "sub": "Buka dalam Terminal, salin laluan, alih, sembunyikan dan lagi. Hanya satu klik kanan."
+    },
+    "2": {
+      "headline": "Pilih setiap item dalam menu anda",
+      "sub": "Aktifkan atau nyahaktifkan tindakan, susun semula dan lihat pratonton langsung."
+    },
+    "3": {
+      "headline": "Fail baharu, terus di tempat anda berada",
+      "sub": "Teks, Markdown, Word, Excel, skrip dan templat anda sendiri."
+    },
+    "4": {
+      "headline": "Di seluruh Mac, atau hanya di tempat pilihan",
+      "sub": "Anda tentukan tempat menu muncul dan tempat app boleh berfungsi."
+    },
+    "5": {
+      "headline": "Serasi dengan Mod Cerah dan Mod Gelap",
+      "sub": "App Mac natif untuk Apple silicon dan Intel."
+    }
+  }
+}

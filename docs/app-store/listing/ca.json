@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: clic dret",
+    "subtitle": "Crea fitxers i copia el camí",
+    "keywords": "menú,finder,contextual,nou,arxiu,ruta,terminal,carpeta,moure,crear,copiar,document,text,botó,ratolí",
+    "promotionalText": "Afegeix “Nou fitxer”, “Copia el camí”, “Obre amb Terminal”, “Trasllada a” i més al menú del clic dret del Finder. Gratuït i privat, i tu en tries cada ítem.",
+    "description": "El Right Shortcuts afegeix les accions que més fas servir al menú del clic dret del Finder i deixa fora la resta. Crea un fitxer nou allà on ets, copia un camí, obre una carpeta al Terminal o al teu editor i trasllada fitxers a les teves carpetes preferides, tot des d’un sol menú que dissenyes tu.\n\nSense compte, sense anuncis i sense seguiment. El Right Shortcuts no recull cap dada ni fa cap connexió de xarxa.\n\nNOU FITXER, ALLÀ ON ETS\n• Fes clic amb el botó dret a qualsevol carpeta i crea un fitxer de text, Markdown, text enriquit, Word, Excel, PowerPoint, JSON o un script de shell.\n• Activa les plantilles de Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML i CSV, o afegeix qualsevol fitxer teu com a plantilla.\n• Posa nom al fitxer en el moment de crear-lo i, si vols, obre’l de seguida.\n\nOBRE AL TERMINAL O AL TEU EDITOR\n• Obre la carpeta actual al Terminal, o els fitxers seleccionats amb l’app que prefereixis.\n• El Right Shortcuts troba els terminals i els editors de codi que tens al Mac. Afegeix qualsevol altra app amb dos clics.\n\nCOPIA CAMINS I NOMS\n• “Copia el camí” i “Copia el nom”, per a un ítem o per a molts.\n• Copia el camí en un altre format: començant per ~, entre cometes per al shell, com a URL del fitxer o només la carpeta contenidora.\n• Copia el contingut d’un fitxer de text directament al porta-retalls.\n\nCOPIA A, TRASLLADA A, VES A\n• Envia fitxers a les teves carpetes preferides o tria una carpeta al moment.\n• Els fitxers existents no se substitueixen mai. Les còpies grans mostren el progrés i es poden aturar.\n\nMÉS ACCIONS PER ALS FITXERS\n• Oculta fitxers i carpetes, i torna’ls a mostrar.\n• Fes executable un script.\n• Envia per AirDrop.\n• “Elimina definitivament”, que sempre demana confirmació abans.\n\nEL TEU MENÚ, LES TEVES REGLES\n• Activa o desactiva cada ítem, arrossega’l per canviar-ne l’ordre, canvia-li el nom i tria’n la icona.\n• Mostra un ítem només per a fitxers, per a carpetes, per al fons de la finestra o al botó de la barra d’eines, o només per a determinats tipus de fitxer.\n• Agrupa-ho tot en un submenú ben endreçat o posa els ítems directament al menú del Finder.\n• Una previsualització en directe mostra exactament el que es veurà al Finder.\n• Mostra el menú a tot arreu del Mac o només a les carpetes que triïs, amb excepcions.\n\nPRIVAT I SEGUR\n• S’executa dins l’App Sandbox del macOS. Només treballa a les carpetes que permets i demana permís el primer cop que una acció en necessita una.\n• Les carpetes del sistema i la teva carpeta d’inici estan protegides: un clic per descuit no les pot traslladar, ocultar ni eliminar.\n• Funciona sense connexió.\n\nFET PER AL MAC\n• Una app nativa i lleugera per a Mac amb xip d’Apple i amb Intel, amb mode clar i mode fosc i etiquetes per al VoiceOver.\n• Disponible en 50 idiomes.\n• Obre-la en iniciar la sessió per tenir el menú sempre a punt, i oculta la icona de la barra de menús si no la necessites.\n\nVAL LA PENA SABER-HO\n• El Right Shortcuts inclou una extensió del Finder. L’actives un sol cop a la Configuració del Sistema, i l’app t’indica on.\n• El Finder no mostra menús d’extensions dins l’iCloud Drive ni en altres carpetes sincronitzades amb el núvol. Si tens l’Escriptori i Documents a l’iCloud, el menú apareix a totes les altres carpetes."
+  },
+  "captions": {
+    "1": {
+      "headline": "Les teves accions al clic dret del Finder",
+      "sub": "Obre al Terminal, copia un camí, trasllada, oculta i més. Tot a un clic dret."
+    },
+    "2": {
+      "headline": "Tria cada ítem del teu menú",
+      "sub": "Activa o desactiva accions, reordena-les i mira’n el resultat en directe."
+    },
+    "3": {
+      "headline": "Fitxers nous, allà on ets",
+      "sub": "Text, Markdown, Word, Excel, scripts i les teves pròpies plantilles."
+    },
+    "4": {
+      "headline": "A tot el Mac o només on tu vulguis",
+      "sub": "Tu decideixes on apareix el menú i on pot treballar l’app."
+    },
+    "5": {
+      "headline": "Com a casa en mode clar i en mode fosc",
+      "sub": "Una app nativa per a Mac amb xip d’Apple i amb Intel."
+    }
+  }
+}

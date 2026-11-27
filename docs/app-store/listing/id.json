@@ -1,0 +1,31 @@
+{
+  "listing": {
+    "name": "Right Shortcuts: Menu Finder",
+    "subtitle": "Buat File & Salin Jalur 1 Klik",
+    "keywords": "kanan,konteks,baru,path,click,context,new,copy,terminal,folder,dokumen,pindah,template,pintasan,teks",
+    "promotionalText": "Tambahkan File Baru, Salin Jalur, Buka di Terminal, Pindahkan Ke, dan lainnya ke menu klik kanan Finder. Gratis, menjaga privasi, dan setiap itemnya Anda yang pilih.",
+    "description": "Right Shortcuts menambahkan tindakan yang paling sering Anda gunakan ke menu klik kanan Finder, tanpa yang tidak Anda perlukan. Buat file baru langsung di folder yang sedang dibuka, salin jalur, buka folder di Terminal atau editor Anda, dan pindahkan file ke folder favorit. Semuanya dari satu menu yang Anda rancang sendiri.\n\nTanpa akun, tanpa iklan, tanpa pelacakan. Right Shortcuts tidak mengumpulkan data apa pun dan tidak membuat koneksi jaringan.\n\nFILE BARU, LANGSUNG DI TEMPAT ANDA BERADA\n• Klik kanan di folder mana pun, lalu buat file teks, Markdown, teks kaya, Word, Excel, PowerPoint, JSON, atau skrip shell.\n• Nyalakan template untuk Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML, dan CSV, atau jadikan file Anda sendiri sebagai template.\n• Beri nama file saat membuatnya, dan langsung buka jika mau.\n\nBUKA DI TERMINAL ATAU EDITOR ANDA\n• Buka folder saat ini di Terminal, atau file yang dipilih di app pilihan Anda.\n• Right Shortcuts menemukan terminal dan editor kode yang ada di Mac Anda. App lain dapat ditambahkan dengan dua klik.\n\nSALIN JALUR DAN NAMA\n• Salin Jalur dan Salin Nama, untuk satu item atau banyak sekaligus.\n• Salin jalur dalam format lain: diawali ~, dengan tanda kutip untuk shell, sebagai URL file, atau hanya folder induknya.\n• Salin isi file teks langsung ke Papan Klip.\n\nSALIN KE, PINDAHKAN KE, BUKA FOLDER\n• Kirim file ke folder favorit Anda, atau pilih folder saat itu juga.\n• File yang sudah ada tidak pernah ditimpa. Penyalinan berukuran besar menampilkan kemajuannya dan dapat dihentikan.\n\nTINDAKAN FILE LAINNYA\n• Sembunyikan dan Tampilkan Kembali file dan folder.\n• Jadikan skrip dapat dijalankan.\n• Kirim dengan AirDrop.\n• Hapus Permanen, yang selalu meminta konfirmasi dulu.\n\nMENU ANDA, ATURAN ANDA\n• Nyalakan atau matikan setiap item, seret untuk mengubah urutan, ubah namanya, dan pilih ikonnya.\n• Tampilkan item hanya untuk file, untuk folder, untuk latar belakang jendela, atau di tombol bar alat, atau hanya untuk jenis file tertentu.\n• Simpan semuanya dalam satu submenu yang rapi, atau letakkan item langsung di menu Finder.\n• Pratinjau langsung menunjukkan persis apa yang akan ditampilkan Finder.\n• Tampilkan menu di mana saja di Mac Anda, atau hanya di folder yang Anda pilih, lengkap dengan pengecualian.\n\nPRIVASI TERJAGA DAN AMAN\n• Berjalan di App Sandbox macOS. App hanya bekerja di folder yang Anda izinkan, dan bertanya saat suatu tindakan pertama kali memerlukan sebuah folder.\n• Folder sistem dan folder Utama Anda terlindung agar tidak terpindah, tersembunyi, atau terhapus karena salah klik.\n• Berfungsi secara offline.\n\nDIBUAT UNTUK MAC\n• App native yang ringkas untuk Mac dengan Apple silicon dan Intel, dengan Mode Terang dan Gelap serta label VoiceOver.\n• Tersedia dalam 50 bahasa.\n• Buka saat masuk agar menu Anda selalu siap, dan sembunyikan ikon bar menu jika tidak diperlukan.\n\nPERLU DIKETAHUI\n• Right Shortcuts menyertakan ekstensi Finder. Anda cukup menyalakannya sekali di Pengaturan Sistem, dan app akan menunjukkan tempatnya.\n• Finder tidak menampilkan menu ekstensi di dalam iCloud Drive atau folder lain yang diselaraskan dengan cloud. Jika Desktop dan Dokumen Anda disimpan di iCloud, menu muncul di semua folder lainnya."
+  },
+  "captions": {
+    "1": {
+      "headline": "Tindakan favorit di menu klik kanan Finder",
+      "sub": "Buka di Terminal, salin jalur, pindahkan, sembunyikan, dan lainnya. Cukup klik kanan."
+    },
+    "2": {
+      "headline": "Pilih sendiri setiap item di menu Anda",
+      "sub": "Nyalakan atau matikan tindakan, atur urutan, dan lihat hasilnya di pratinjau langsung."
+    },
+    "3": {
+      "headline": "File baru, langsung di tempat Anda berada",
+      "sub": "Teks, Markdown, Word, Excel, skrip, dan template Anda sendiri."
+    },
+    "4": {
+      "headline": "Di seluruh Mac atau hanya di folder pilihan",
+      "sub": "Anda yang menentukan di mana menu muncul dan di mana app boleh bekerja."
+    },
+    "5": {
+      "headline": "Serasi dengan Mode Terang maupun Gelap",
+      "sub": "App native untuk Mac dengan Apple silicon dan Intel."
+    }
+  }
+}
