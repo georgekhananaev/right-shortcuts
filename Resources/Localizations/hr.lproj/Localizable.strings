@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts više ne radi s cijelim diskom za pokretanje. Za nastavak rada s datotekama otvorite „Mape” i odaberite „Dozvoli početnu mapu”.";
 "Will be saved as “%@”." = "Spremit će se kao „%@”.";
 "Names that start with a dot are hidden in Finder." = "Nazivi koji počinju točkom skriveni su u Finderu.";
+"Each folder opens in its own window." = "Svaka se mapa otvara u zasebnom prozoru.";

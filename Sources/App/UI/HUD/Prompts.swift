@@ -12,6 +12,12 @@ enum Prompts {
         }
     }
 
+    static func confirmOpening(count: Int, in app: OpenWithApp) async -> Bool {
+        await PromptPresenter.present(dismissValue: false) { finish in
+            OpenManyPromptView(count: count, app: app, onFinish: finish)
+        }
+    }
+
     static func confirmPermanentDeletion(of paths: [String]) async -> Bool {
         await PromptPresenter.present(dismissValue: false) { finish in
             DeletePromptView(names: paths.map { ($0 as NSString).lastPathComponent }, onFinish: finish)
@@ -205,6 +211,44 @@ private struct FileNameField: NSViewRepresentable {
                 return false
             }
         }
+    }
+}
+
+// MARK: - Opening many items
+
+private struct OpenManyPromptView: View {
+    let count: Int
+    let app: OpenWithApp
+    let onFinish: (Bool) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top, spacing: 14) {
+                Image(nsImage: NSWorkspace.shared.icon(forFile: app.appPath))
+                    .resizable()
+                    .frame(width: 44, height: 44)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Open \(count) items in \(app.appName)?")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if app.opensFolder {
+                        Text("Each folder opens in its own window.")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            HStack {
+                Spacer()
+                Button("Cancel") { onFinish(false) }
+                    .keyboardShortcut(.cancelAction)
+                Button("Open") { onFinish(true) }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 420)
+        .onExitCommand { onFinish(false) }
     }
 }
 

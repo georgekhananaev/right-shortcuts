@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Το Right Shortcuts δεν λειτουργεί πλέον με ολόκληρο τον δίσκο εκκίνησης. Για να συνεχίσετε να εργάζεστε με τα αρχεία σας, ανοίξτε τους «Φακέλους» και επιλέξτε «Άδεια για τον φάκελο αφετηρίας».";
 "Will be saved as “%@”." = "Θα αποθηκευτεί ως «%@».";
 "Names that start with a dot are hidden in Finder." = "Τα ονόματα που ξεκινούν με τελεία είναι κρυφά στο Finder.";
+"Each folder opens in its own window." = "Κάθε φάκελος ανοίγει στο δικό του παράθυρο.";

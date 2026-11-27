@@ -410,5 +410,29 @@
 			<string>%1$@ و %2$lld عنصر آخر</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>هل تريد فتح %1$lld عنصر في %2$@؟</string>
+			<key>one</key>
+			<string>هل تريد فتح عنصر واحد في %2$@؟</string>
+			<key>two</key>
+			<string>هل تريد فتح عنصرين في %2$@؟</string>
+			<key>few</key>
+			<string>هل تريد فتح %1$lld عناصر في %2$@؟</string>
+			<key>many</key>
+			<string>هل تريد فتح %1$lld عنصرًا في %2$@؟</string>
+			<key>other</key>
+			<string>هل تريد فتح %1$lld عنصر في %2$@؟</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

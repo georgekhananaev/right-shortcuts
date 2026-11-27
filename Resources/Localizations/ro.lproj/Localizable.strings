@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts nu mai lucrează cu întregul disc de inițializare. Pentru a lucra în continuare cu fișierele dvs., deschideți „Dosare” și alegeți „Permiteți dosarul de reședință”.";
 "Will be saved as “%@”." = "Va fi salvat ca „%@”.";
 "Names that start with a dot are hidden in Finder." = "Numele care încep cu punct sunt ascunse în Finder.";
+"Each folder opens in its own window." = "Fiecare dosar se deschide în propria fereastră.";

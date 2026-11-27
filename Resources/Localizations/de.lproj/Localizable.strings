@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts arbeitet nicht mehr mit dem gesamten Startvolume. Damit du weiter mit deinen Dateien arbeiten kannst, öffne „Ordner“ und wähle „Benutzerordner erlauben“.";
 "Will be saved as “%@”." = "Wird als „%@“ gesichert.";
 "Names that start with a dot are hidden in Finder." = "Namen, die mit einem Punkt beginnen, sind im Finder ausgeblendet.";
+"Each folder opens in its own window." = "Jeder Ordner wird in einem eigenen Fenster geöffnet.";

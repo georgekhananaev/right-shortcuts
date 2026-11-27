@@ -274,5 +274,21 @@
 			<string>%1$@ এবং আরও %2$lldটি</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lldটি আইটেম %2$@-এ খুলবেন?</string>
+			<key>other</key>
+			<string>%1$lldটি আইটেম %2$@-এ খুলবেন?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

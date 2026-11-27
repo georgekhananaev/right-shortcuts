@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "لم يعد Right Shortcuts يعمل على قرص بدء التشغيل بأكمله. لمواصلة العمل على ملفاتك، افتح \"المجلدات\" واختر \"السماح بالمجلد الرئيسي\".";
 "Will be saved as “%@”." = "سيتم الحفظ باسم \"%@\".";
 "Names that start with a dot are hidden in Finder." = "الأسماء التي تبدأ بنقطة تكون مخفية في Finder.";
+"Each folder opens in its own window." = "يُفتح كل مجلد في نافذة خاصة به.";

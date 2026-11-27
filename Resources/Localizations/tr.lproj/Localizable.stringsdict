@@ -274,5 +274,21 @@
 			<string>%1$@ ve %2$lld öğe daha</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld öğe %2$@ ile açılsın mı?</string>
+			<key>other</key>
+			<string>%1$lld öğe %2$@ ile açılsın mı?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

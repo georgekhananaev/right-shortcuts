@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts už nepracuje s celým startovacím diskem. Chcete-li dál pracovat se svými soubory, otevřete „Složky“ a vyberte „Povolit domovskou složku“.";
 "Will be saved as “%@”." = "Uloží se jako „%@“.";
 "Names that start with a dot are hidden in Finder." = "Názvy začínající tečkou jsou ve Finderu skryté.";
+"Each folder opens in its own window." = "Každá složka se otevře ve vlastním okně.";

@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - Custom commands are now only in the download from GitHub. The Mac App Store edition leaves them out and keeps a copy of settings that held commands next to the settings file.
 - A permission for the whole startup disk saved by version 1.0.0 is removed when the app starts, and the app says so once. Allow your home folder instead.
 - New File also shows when you right-click a file and creates the new file in the same folder. If you changed where New File appears, your choice is kept.
+- Opening more than five items at once in an app, such as Terminal, asks first.
 ### Fixed
 - Settings and the menu bar no longer say the Finder extension is off while its menu works, which macOS sometimes reported after a reinstall.
 - Icons in Finder's right-click menu stay readable in Dark Mode instead of showing dark on a dark menu.

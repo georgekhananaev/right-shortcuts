@@ -308,5 +308,23 @@
 			<string>%1$@ i %2$lld més</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Vols obrir %1$lld ítem amb %2$@?</string>
+			<key>many</key>
+			<string>Vols obrir %1$lld d’ítems amb %2$@?</string>
+			<key>other</key>
+			<string>Vols obrir %1$lld ítems amb %2$@?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

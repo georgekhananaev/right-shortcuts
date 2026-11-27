@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcutsは起動ディスク全体を対象にしなくなりました。引き続きファイルを扱うには、“フォルダ”を開いて“ホームフォルダを許可”を選択してください。";
 "Will be saved as “%@”." = "“%@”として保存されます。";
 "Names that start with a dot are hidden in Finder." = "ピリオドで始まる名前はFinderで非表示になります。";
+"Each folder opens in its own window." = "フォルダごとに別のウインドウで開きます。";

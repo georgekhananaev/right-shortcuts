@@ -274,5 +274,21 @@
 			<string>%1$@, மேலும் %2$lld</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld உருப்படியை %2$@-இல் திறக்கவா?</string>
+			<key>other</key>
+			<string>%1$lld உருப்படிகளை %2$@-இல் திறக்கவா?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

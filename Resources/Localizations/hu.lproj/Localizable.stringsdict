@@ -274,5 +274,21 @@
 			<string>%1$@ és még %2$lld</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Megnyit %1$lld elemet a(z) %2$@ appban?</string>
+			<key>other</key>
+			<string>Megnyit %1$lld elemet a(z) %2$@ appban?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

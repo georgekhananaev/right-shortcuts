@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts ไม่ได้ใช้งานกับดิสก์เริ่มต้นระบบทั้งดิสก์อีกต่อไป หากต้องการใช้งานไฟล์ของคุณต่อ ให้เปิด “โฟลเดอร์” แล้วเลือก “อนุญาตโฟลเดอร์เริ่มต้น”";
 "Will be saved as “%@”." = "จะบันทึกเป็น “%@”";
 "Names that start with a dot are hidden in Finder." = "ชื่อที่ขึ้นต้นด้วยจุดจะถูกซ่อนใน Finder";
+"Each folder opens in its own window." = "แต่ละโฟลเดอร์จะเปิดในหน้าต่างของตัวเอง";

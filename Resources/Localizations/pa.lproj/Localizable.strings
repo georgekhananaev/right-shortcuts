@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts ਹੁਣ ਪੂਰੀ ਸਟਾਰਟਅੱਪ ਡਿਸਕ ਨਾਲ ਕੰਮ ਨਹੀਂ ਕਰਦਾ। ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਨਾਲ ਕੰਮ ਜਾਰੀ ਰੱਖਣ ਲਈ “ਫੋਲਡਰ” ਖੋਲ੍ਹੋ ਅਤੇ “ਹੋਮ ਫੋਲਡਰ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ” ਚੁਣੋ।";
 "Will be saved as “%@”." = "“%@” ਨਾਂ ਨਾਲ ਸੇਵ ਹੋਵੇਗੀ।";
 "Names that start with a dot are hidden in Finder." = "ਬਿੰਦੂ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੇ ਨਾਂ Finder ਵਿੱਚ ਲੁਕੇ ਰਹਿੰਦੇ ਹਨ।";
+"Each folder opens in its own window." = "ਹਰ ਫੋਲਡਰ ਆਪਣੀ ਵੱਖਰੀ ਵਿੰਡੋ ਵਿੱਚ ਖੁੱਲ੍ਹੇਗਾ।";

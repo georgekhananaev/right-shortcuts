@@ -208,6 +208,9 @@ final class ActionRunner {
 
     // MARK: - Open with an app
 
+    /// Above this many items, "Open in …" asks first, so Select All by accident can't open dozens of windows.
+    private static let itemsToOpenWithoutAsking = 5
+
     private func open(_ request: ActionRequest, with app: OpenWithApp) {
         let paths = request.pathsToOpen(with: app, isDirectory: FileOperations.isFolder)
         guard !paths.isEmpty else { return }
@@ -215,6 +218,8 @@ final class ActionRunner {
             guard FileManager.default.fileExists(atPath: app.appPath) else {
                 throw ActionError(String(localized: "\(app.appName) isn’t installed anymore. Pick it again in Right Shortcuts settings."))
             }
+            if paths.count > Self.itemsToOpenWithoutAsking,
+               !(await Prompts.confirmOpening(count: paths.count, in: app)) { return }
             _ = try await NSWorkspace.shared.open(
                 paths.map { URL(fileURLWithPath: $0) },
                 withApplicationAt: URL(fileURLWithPath: app.appPath),

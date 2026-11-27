@@ -240,5 +240,19 @@
 			<string>%1$@ และอีก %2$lld รายการ</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>เปิด %1$lld รายการใน %2$@ ใช่ไหม</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

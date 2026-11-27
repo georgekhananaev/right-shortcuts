@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts больше не работает с загрузочным диском целиком. Чтобы продолжить работу с файлами, откройте «Папки» и выберите «Разрешить личную папку».";
 "Will be saved as “%@”." = "Будет сохранен как «%@».";
 "Names that start with a dot are hidden in Finder." = "Имена, начинающиеся с точки, скрыты в Finder.";
+"Each folder opens in its own window." = "Каждая папка откроется в отдельном окне.";

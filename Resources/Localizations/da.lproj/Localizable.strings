@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts arbejder ikke længere med hele startdisken. Hvis du vil fortsætte med at arbejde med dine arkiver, skal du åbne “Mapper” og vælge “Tillad hjemmemappe”.";
 "Will be saved as “%@”." = "Gemmes som “%@”.";
 "Names that start with a dot are hidden in Finder." = "Navne, der starter med et punktum, er skjult i Finder.";
+"Each folder opens in its own window." = "Hver mappe åbnes i sit eget vindue.";

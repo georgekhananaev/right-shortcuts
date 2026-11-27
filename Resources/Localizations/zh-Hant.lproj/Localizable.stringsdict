@@ -240,5 +240,19 @@
 			<string>%1$@和另外%2$lld個項目</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>要在%2$@中打開%1$lld個項目嗎？</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

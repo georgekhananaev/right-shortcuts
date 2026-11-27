@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts ei enää käytä koko käynnistyslevyä. Jos haluat jatkaa tiedostojesi käsittelyä, avaa ”Kansiot” ja valitse ”Salli kotikansio”.";
 "Will be saved as “%@”." = "Tallennetaan nimellä ”%@”.";
 "Names that start with a dot are hidden in Finder." = "Pisteellä alkavat nimet ovat Finderissa piilossa.";
+"Each folder opens in its own window." = "Jokainen kansio avautuu omaan ikkunaansa.";

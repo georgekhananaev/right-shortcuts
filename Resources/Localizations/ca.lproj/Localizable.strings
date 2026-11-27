@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "El Right Shortcuts ja no treballa amb tot el disc d’arrencada. Per continuar treballant amb els teus fitxers, obre “Carpetes” i selecciona “Permet la carpeta d’inici”.";
 "Will be saved as “%@”." = "Es desarà com a “%@”.";
 "Names that start with a dot are hidden in Finder." = "Els noms que comencen amb un punt queden ocults al Finder.";
+"Each folder opens in its own window." = "Cada carpeta s’obre en una finestra pròpia.";

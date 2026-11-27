@@ -274,5 +274,21 @@
 			<string>%1$@ ja %2$lld muuta</string>
 		</dict>
 	</dict>
+	<key>Open %lld items in %@?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Avataanko %1$lld kohde apilla %2$@?</string>
+			<key>other</key>
+			<string>Avataanko %1$lld kohdetta apilla %2$@?</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

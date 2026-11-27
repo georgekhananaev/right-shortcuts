@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "Right Shortcuts tidak lagi berfungsi pada keseluruhan cakera permulaan. Untuk terus bekerja dengan fail anda, buka “Folder” dan pilih “Benarkan Folder Utama”.";
 "Will be saved as “%@”." = "Akan disimpan sebagai “%@”.";
 "Names that start with a dot are hidden in Finder." = "Nama yang bermula dengan titik disembunyikan dalam Finder.";
+"Each folder opens in its own window." = "Setiap folder dibuka dalam tetingkapnya sendiri.";

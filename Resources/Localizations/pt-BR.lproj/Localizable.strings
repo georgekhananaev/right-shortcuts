@@ -332,3 +332,4 @@
 "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder." = "O Right Shortcuts não funciona mais com o disco de inicialização inteiro. Para continuar trabalhando com seus arquivos, abra “Pastas” e escolha “Permitir Pasta Pessoal”.";
 "Will be saved as “%@”." = "Será salvo como “%@”.";
 "Names that start with a dot are hidden in Finder." = "Nomes que começam com ponto ficam ocultos no Finder.";
+"Each folder opens in its own window." = "Cada pasta abre na sua própria janela.";
