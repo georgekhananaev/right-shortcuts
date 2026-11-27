@@ -7,3 +7,8 @@ build/
 xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
+# AI agent settings and notes (Claude Code, Codex).
+.claude/
+.codex/
+.agents/
+AGENTS.md
