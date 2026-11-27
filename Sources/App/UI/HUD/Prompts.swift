@@ -90,7 +90,7 @@ private struct NamePromptView: View {
         if let problem = FileNaming.problem(with: name) { return problem }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if FileNaming.itemExists(directory.appendingPathComponent(trimmed)) {
-            return "There’s already an item named “\(trimmed)” here."
+            return String(localized: "There’s already an item named “\(trimmed)” here.")
         }
         return nil
     }
@@ -100,7 +100,7 @@ private struct NamePromptView: View {
             HStack(spacing: 12) {
                 FileTypeIcon(fileExtension: template.fileExtension, size: 44)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("New \(template.name)")
+                    Text("New \(template.displayName)")
                         .font(.headline)
                     Label(directory.lastPathComponent, systemImage: "folder")
                         .font(.subheadline)
@@ -151,7 +151,7 @@ private struct FileNameField: NSViewRepresentable {
         field.bezelStyle = .roundedBezel
         field.font = .systemFont(ofSize: NSFont.systemFontSize)
         field.lineBreakMode = .byTruncatingMiddle
-        field.setAccessibilityLabel("File name")
+        field.setAccessibilityLabel(String(localized: "File name"))
         DispatchQueue.main.async {
             guard let window = field.window, window.makeFirstResponder(field) else { return }
             let baseLength = ((field.stringValue as NSString).deletingPathExtension as NSString).length
@@ -204,7 +204,7 @@ private struct DeletePromptView: View {
             HStack(alignment: .top, spacing: 14) {
                 IconTile(symbol: "xmark.bin.fill", color: .red, size: 44)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(names.count == 1 ? "Delete “\(names[0])” permanently?" : "Delete \(names.count) items permanently?")
+                    Text(question)
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("This can’t be undone. Nothing goes to the Trash.")
@@ -234,8 +234,14 @@ private struct DeletePromptView: View {
         .onExitCommand { onFinish(false) }
     }
 
+    private var question: String {
+        names.count == 1
+            ? String(localized: "Delete “\(names[0])” permanently?")
+            : String(localized: "Delete \(names.count) items permanently?")
+    }
+
     private var summary: String {
-        let shown = names.prefix(4).map { "“\($0)”" }.joined(separator: ", ")
-        return names.count > 4 ? "\(shown) and \(names.count - 4) more" : shown
+        let shown = names.prefix(4).map { String(localized: "“\($0)”") }.formatted(.list(type: .and, width: .narrow))
+        return names.count > 4 ? String(localized: "\(shown) and \(names.count - 4) more") : shown
     }
 }

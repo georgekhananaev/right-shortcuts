@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "A parancs sikertelen (%@): %@";
+"exit code %d" = "kilépési kód: %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "A parancssegéd csak a megnyíló mappában működik. Próbálja újra, de ne válasszon másik mappát.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "A Right Shortcuts e példányából hiányzik a parancssegéd. Telepítse újra az alkalmazást.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Az egyéni parancsok egy kis segédszkripten keresztül futnak, amelyet a macOS ebben a mappában tárol. Kattintson a Telepítés gombra, hogy ide kerüljön.";
+"Install" = "Telepítés";
+"%@ finished" = "Befejeződött: %@";
+"Script" = "Szkript";
+"Run" = "Futtatás";
+"Commands need a small helper installed once before they can run." = "A parancsok futtatásához egyszer telepíteni kell egy kis segédszkriptet.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Az aktuális mappában fut, zsh-val. A kijelölt elemek \"$@\" formában érkeznek. A $RS_DIR a mappát tartalmazza, a $RS_PATHS pedig az összes útvonalat, soronként egyet.";
+"Update…" = "Frissítés…";
+"Install…" = "Telepítés…";
+"Command helper" = "Parancssegéd";
+"Install Helper…" = "Segéd telepítése…";
+"Install Helper Again…" = "Segéd újratelepítése…";
+"Show Helper in Finder" = "Segéd megjelenítése a Finderben";
+"Installed" = "Telepítve";
+"Needs an update" = "Frissítésre szorul";
+"Not installed" = "Nincs telepítve";
+"Custom commands" = "Egyéni parancsok";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "A shellparancsok egy kis szkripten keresztül futnak, amelyet a macOS olyan mappában tárol, ahová csak Ön tehet fájlokat. A Right Shortcuts engedélyt kér, mielőtt odatenné.";
+"Your custom commands need it before they can run." = "Az egyéni parancsok csak ezzel futtathatók.";
+"Custom Command…" = "Egyéni parancs…";
+"New Command" = "Új parancs";
+"Empty script" = "Üres szkript";
+"Runs your own shell script." = "Az Ön saját shell-szkriptjét futtatja.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "A parancssegéd nem válaszolt. Telepítse újra a Right Shortcuts beállításaiban.";
+"In the background" = "A háttérben";
+"In a Terminal window" = "Terminal-ablakban";

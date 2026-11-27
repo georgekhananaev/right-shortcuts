@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Ukaz %@ ni uspel: %@";
+"exit code %d" = "izhodna koda %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pomočnik za ukaze deluje samo v mapi, ki se odpre. Poskusite znova in ne izberite druge mape.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "V tej kopiji aplikacije Right Shortcuts manjka pomočnik za ukaze. Znova namestite aplikacijo.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Ukazi po meri se izvajajo prek majhnega pomožnega skripta, ki ga macOS hrani v tej mapi. Kliknite Namesti, da ga dodate sem.";
+"Install" = "Namesti";
+"%@ finished" = "Ukaz %@ je končan";
+"Script" = "Skript";
+"Run" = "Zaženi";
+"Commands need a small helper installed once before they can run." = "Preden se ukazi lahko izvajajo, je treba enkrat namestiti majhnega pomočnika.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Izvaja se z zsh v trenutni mapi. Izbrani elementi so na voljo kot \"$@\". $RS_DIR vsebuje mapo, $RS_PATHS pa vse poti, vsako v svoji vrstici.";
+"Update…" = "Posodobi …";
+"Install…" = "Namesti …";
+"Command helper" = "Pomočnik za ukaze";
+"Install Helper…" = "Namesti pomočnika …";
+"Install Helper Again…" = "Znova namesti pomočnika …";
+"Show Helper in Finder" = "Prikaži pomočnika v aplikaciji Finder";
+"Installed" = "Nameščeno";
+"Needs an update" = "Potrebna je posodobitev";
+"Not installed" = "Ni nameščeno";
+"Custom commands" = "Ukazi po meri";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Vaši ukazi lupine se izvajajo prek majhnega skripta, ki ga macOS hrani v mapi, v katero lahko dodajate samo vi. Right Shortcuts vas vpraša, preden ga shrani tja.";
+"Your custom commands need it before they can run." = "Vaši ukazi po meri ga potrebujejo, da se lahko izvajajo.";
+"Custom Command…" = "Ukaz po meri …";
+"New Command" = "Nov ukaz";
+"Empty script" = "Prazen skript";
+"Runs your own shell script." = "Zažene vaš lastni skript lupine.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Pomočnik za ukaze se ni odzval. Znova ga namestite v nastavitvah aplikacije Right Shortcuts.";
+"In the background" = "V ozadju";
+"In a Terminal window" = "V oknu Terminala";

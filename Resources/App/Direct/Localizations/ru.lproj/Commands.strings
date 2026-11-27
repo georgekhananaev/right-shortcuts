@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Команда «%@» завершилась с ошибкой: %@";
+"exit code %d" = "код завершения %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Вспомогательный скрипт работает только в той папке, которая открывается в окне выбора. Повторите попытку, не выбирая другую папку.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "В этой копии Right Shortcuts нет вспомогательного скрипта. Установите приложение заново.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Свои команды выполняются через небольшой вспомогательный скрипт, который macOS хранит в этой папке. Нажмите «Установить», чтобы добавить его сюда.";
+"Install" = "Установить";
+"%@ finished" = "Команда «%@» выполнена";
+"Script" = "Скрипт";
+"Run" = "Запуск";
+"Commands need a small helper installed once before they can run." = "Чтобы команды работали, нужно один раз установить небольшой вспомогательный скрипт.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Выполняется в zsh в текущей папке. Выбранные объекты передаются как \"$@\". В $RS_DIR хранится папка, а в $RS_PATHS — все пути, каждый на отдельной строке.";
+"Update…" = "Обновить…";
+"Install…" = "Установить…";
+"Command helper" = "Вспомогательный скрипт";
+"Install Helper…" = "Установить скрипт…";
+"Install Helper Again…" = "Установить скрипт заново…";
+"Show Helper in Finder" = "Показать скрипт в Finder";
+"Installed" = "Установлен";
+"Needs an update" = "Требуется обновление";
+"Not installed" = "Не установлен";
+"Custom commands" = "Свои команды";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Shell-команды выполняются через небольшой скрипт, который macOS хранит в папке, куда добавлять файлы может только сам пользователь. Перед установкой скрипта Right Shortcuts запросит разрешение.";
+"Your custom commands need it before they can run." = "Нужен для запуска своих команд.";
+"Custom Command…" = "Своя команда…";
+"New Command" = "Новая команда";
+"Empty script" = "Пустой скрипт";
+"Runs your own shell script." = "Запускает произвольный shell-скрипт.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Вспомогательный скрипт не ответил. Установите его заново в настройках Right Shortcuts.";
+"In the background" = "В фоновом режиме";
+"In a Terminal window" = "В окне Терминала";

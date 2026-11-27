@@ -18,7 +18,7 @@ struct MenuPreviewPanel: View {
             .labelsHidden()
 
             if scenario == .file {
-                TextField("Sample file name", text: $sampleFileName, prompt: Text("Report.pdf"))
+                TextField("Sample file name", text: $sampleFileName, prompt: Text(verbatim: "Report.pdf"))
                     .textFieldStyle(.roundedBorder)
                     .help("Try a different name to check file type rules.")
             }
@@ -26,12 +26,12 @@ struct MenuPreviewPanel: View {
             ScrollView {
                 VStack(alignment: .leading) {
                     if model.config.isPaused {
-                        notice("Your menu is paused, so Finder shows none of these items right now.")
+                        notice(String(localized: "Your menu is paused, so Finder shows none of these items right now."))
                     }
                     MockMenu(rows: finderRows, ours: nodes, style: model.config.menuLayout, showIcons: model.config.showIcons)
                         .padding(.bottom, 12)
                     if nodes.isEmpty {
-                        notice("No items show here yet. Switch on “\(scenario.contextName)” for an item to add it.")
+                        notice(String(localized: "No items show here yet. Switch on “\(scenario.contextName)” for an item to add it."))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -55,19 +55,31 @@ struct MenuPreviewPanel: View {
         return MenuResolver.menu(for: config, scenario: scenario.menuScenario(fileName: sampleFileName))
     }
 
-    private var finderRows: [String] {
+    /// Finder's own items around ours, named as Finder names them. Nil is a dividing line.
+    private var finderRows: [FinderRow?] {
+        let open = FinderRow(title: String(localized: "Open"))
+        let trash = FinderRow(title: String(localized: "Move to Trash"))
+        let info = FinderRow(title: String(localized: "Get Info"))
+        let rename = FinderRow(title: String(localized: "Rename"))
         switch scenario {
-        case .file: ["Open", "Open With", "Move to Trash", "", "Get Info", "Rename", "Duplicate"]
-        case .folder: ["Open", "Open in New Tab", "Move to Trash", "", "Get Info", "Rename", "Compress"]
-        case .background: ["New Folder", "", "Get Info", "View Options"]
-        case .toolbar: []
+        case .file:
+            return [open, FinderRow(title: String(localized: "Open With"), hasSubmenu: true), trash, nil,
+                    info, rename, FinderRow(title: String(localized: "Duplicate"))]
+        case .folder:
+            return [open, FinderRow(title: String(localized: "Open in New Tab")), trash, nil,
+                    info, rename, FinderRow(title: String(localized: "Compress"))]
+        case .background:
+            return [FinderRow(title: String(localized: "New Folder")), nil, info,
+                    FinderRow(title: String(localized: "Show View Options"))]
+        case .toolbar:
+            return []
         }
     }
 
     private var caption: String {
         switch model.config.menuLayout {
-        case .submenu: "These items sit inside a “\(AppIdentity.displayName)” submenu. You can change that in General."
-        case .inline: "These items appear directly in Finder’s menu. You can group them in General."
+        case .submenu: String(localized: "These items sit inside a “\(AppIdentity.displayName)” submenu. You can change that in General.")
+        case .inline: String(localized: "These items appear directly in Finder’s menu. You can group them in General.")
         }
     }
 
@@ -89,10 +101,10 @@ enum PreviewScenario: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .file: "File"
-        case .folder: "Folder"
-        case .background: "Background"
-        case .toolbar: "Toolbar"
+        case .file: String(localized: "File")
+        case .folder: String(localized: "Folder")
+        case .background: MenuContext.background.title
+        case .toolbar: MenuContext.toolbar.title
         }
     }
 
@@ -123,9 +135,15 @@ enum PreviewScenario: String, CaseIterable, Identifiable {
     }
 }
 
+/// One of Finder's own menu items in the preview.
+private struct FinderRow {
+    let title: String
+    var hasSubmenu = false
+}
+
 /// Finder's own items (dimmed) followed by ours, cascading like a real submenu.
 private struct MockMenu: View {
-    let rows: [String]
+    let rows: [FinderRow?]
     let ours: [MenuNode]
     let style: MenuLayout
     let showIcons: Bool
@@ -134,12 +152,12 @@ private struct MockMenu: View {
         let root = style == .submenu ? ours.first : nil
         VStack(alignment: .leading, spacing: 0) {
             MenuPanel {
-                ForEach(Array(rows.enumerated()), id: \.offset) { _, title in
-                    if title.isEmpty {
-                        MenuDivider()
-                    } else {
-                        MockRow(title: title, symbol: nil, appPath: nil, hasSubmenu: title == "Open With",
+                ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                    if let row {
+                        MockRow(title: row.title, symbol: nil, appPath: nil, hasSubmenu: row.hasSubmenu,
                                 isHighlighted: false, isDimmed: true, showIcons: false)
+                    } else {
+                        MenuDivider()
                     }
                 }
                 if !rows.isEmpty && !ours.isEmpty { MenuDivider() }

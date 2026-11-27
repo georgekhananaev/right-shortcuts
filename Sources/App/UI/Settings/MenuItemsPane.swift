@@ -142,26 +142,31 @@ private struct MenuItemRow: View {
     }
 
     private var detail: String {
-        var text: String
+        let text: String
         switch item.kind {
         case .builtin(let action):
             text = action.summary
         case .openWith(let app):
             text = switch app.target {
-            case .automatic where KnownApps.isTerminal(bundleID: app.bundleID): "Opens the folder in \(app.appName)."
-            case .folder: "Opens the enclosing folder in \(app.appName)."
-            default: "Opens the selected items in \(app.appName)."
+            case .automatic where KnownApps.isTerminal(bundleID: app.bundleID):
+                String(localized: "Opens the folder in \(app.appName).")
+            case .folder: String(localized: "Opens the enclosing folder in \(app.appName).")
+            default: String(localized: "Opens the selected items in \(app.appName).")
             }
+        #if DIRECT_DOWNLOAD
         case .command(let command):
-            text = command.script.split(whereSeparator: \.isNewline).first.map(String.init) ?? "Empty script"
+            text = command.summary
         case .separator:
             text = ""
+        #else
+        case .command, .separator:
+            text = ""
+        #endif
         }
         let extensions = item.normalizedExtensions.sorted()
-        if !extensions.isEmpty {
-            text = "Only \(extensions.joined(separator: ", ")) files. " + text
-        }
-        return text
+        guard !extensions.isEmpty else { return text }
+        let limit = String(localized: "Only for these file types: \(extensions.formatted(.list(type: .and, width: .narrow))).")
+        return [limit, text].filter { !$0.isEmpty }.joined(separator: " ")
     }
 }
 
@@ -178,11 +183,11 @@ private struct ContextIcons: View {
                     .font(.system(size: 11))
                     .foregroundStyle(active ? AnyShapeStyle(.secondary) : AnyShapeStyle(.quaternary))
                     .opacity(supported ? 1 : 0)
-                    .help(active ? "Shows on \(context.title.lowercased())" : "Hidden on \(context.title.lowercased())")
+                    .help(active ? String(localized: "Shown for: \(context.title)") : String(localized: "Hidden for: \(context.title)"))
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Shows on " + item.effectiveContexts.map(\.title).sorted().joined(separator: ", "))
+        .accessibilityLabel(String(localized: "Shown for: \(item.effectiveContexts.map(\.title).sorted().formatted(.list(type: .and)))"))
     }
 }
 
@@ -213,10 +218,9 @@ private struct AddItemMenu: View {
                 }
             }
             Section {
-                Button("Custom Command…") {
-                    let command = CustomCommand(name: "New Command", script: #"echo "$@""#)
-                    onAdd(MenuItem(kind: .command(command: command)), true)
-                }
+                #if DIRECT_DOWNLOAD
+                AddCommandButton { onAdd($0, true) }
+                #endif
                 Button("Separator") {
                     onAdd(.separator(), false)
                 }

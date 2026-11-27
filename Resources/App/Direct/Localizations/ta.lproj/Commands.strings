@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ தோல்வியடைந்தது: %@";
+"exit code %d" = "வெளியேற்றக் குறியீடு %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "திறக்கும் கோப்புறையில் மட்டுமே கட்டளை உதவிநிரல் வேலை செய்யும். வேறு கோப்புறையைத் தேர்வுசெய்யாமல் மீண்டும் முயலவும்.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts-இன் இந்த நகலில் கட்டளை உதவிநிரல் இல்லை. செயலியை மீண்டும் நிறுவவும்.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "தனிப்பயன் கட்டளைகள், macOS இந்தக் கோப்புறையில் வைத்திருக்கும் ஒரு சிறிய உதவி ஸ்கிரிப்ட் மூலம் இயங்குகின்றன. அதை இங்கே சேர்க்க “நிறுவு” என்பதைக் கிளிக் செய்யவும்.";
+"Install" = "நிறுவு";
+"%@ finished" = "%@ முடிந்தது";
+"Script" = "ஸ்கிரிப்ட்";
+"Run" = "இயங்கும் இடம்";
+"Commands need a small helper installed once before they can run." = "கட்டளைகள் இயங்க, ஒரு சிறிய உதவிநிரலை ஒருமுறை நிறுவ வேண்டும்.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "தற்போதைய கோப்புறையில் zsh மூலம் இயங்கும். தேர்ந்தெடுத்த உருப்படிகள் \"$@\" ஆகக் கிடைக்கும். $RS_DIR என்பதில் கோப்புறை இருக்கும்; $RS_PATHS என்பதில் ஒவ்வொரு பாதையும் தனி வரியில் இருக்கும்.";
+"Update…" = "புதுப்பி…";
+"Install…" = "நிறுவு…";
+"Command helper" = "கட்டளை உதவிநிரல்";
+"Install Helper…" = "உதவிநிரலை நிறுவு…";
+"Install Helper Again…" = "உதவிநிரலை மீண்டும் நிறுவு…";
+"Show Helper in Finder" = "உதவிநிரலை Finder-இல் காட்டு";
+"Installed" = "நிறுவப்பட்டது";
+"Needs an update" = "புதுப்பிக்க வேண்டும்";
+"Not installed" = "நிறுவப்படவில்லை";
+"Custom commands" = "தனிப்பயன் கட்டளைகள்";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "உங்கள் ஷெல் கட்டளைகள் ஒரு சிறிய ஸ்கிரிப்ட் மூலம் இயங்குகின்றன; நீங்கள் மட்டுமே கோப்புகளைச் சேர்க்கக்கூடிய ஒரு கோப்புறையில் macOS அதை வைத்திருக்கிறது. அதை அங்கே வைக்கும் முன் Right Shortcuts உங்களிடம் கேட்கும்.";
+"Your custom commands need it before they can run." = "உங்கள் தனிப்பயன் கட்டளைகள் இயங்க இது தேவை.";
+"Custom Command…" = "தனிப்பயன் கட்டளை…";
+"New Command" = "புதிய கட்டளை";
+"Empty script" = "காலி ஸ்கிரிப்ட்";
+"Runs your own shell script." = "உங்கள் சொந்த ஷெல் ஸ்கிரிப்டை இயக்கும்.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "கட்டளை உதவிநிரல் பதிலளிக்கவில்லை. Right Shortcuts அமைப்புகளில் அதை மீண்டும் நிறுவவும்.";
+"In the background" = "பின்னணியில்";
+"In a Terminal window" = "Terminal சாளரத்தில்";

@@ -8,7 +8,7 @@ public enum TemplateWriter {
 
         public var errorDescription: String? {
             switch self {
-            case .missingResource(let name): "The template file “\(name)” is missing."
+            case .missingResource(let name): String(localized: "The template file “\(name)” is missing.")
             }
         }
     }

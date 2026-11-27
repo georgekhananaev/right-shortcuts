@@ -14,14 +14,25 @@ public enum FileOperations {
 
         public var errorDescription: String? {
             switch self {
-            case .intoItself(let name): "“\(name)” can’t be put inside itself."
-            case .notText(let name): "“\(name)” isn’t a text file."
-            case .tooLarge(let name): "“\(name)” is too large to copy as text."
-            case .protected(let name): "“\(name)” is a system or home folder, so Right Shortcuts leaves it alone."
-            case .couldNotCopy(let name, let reason): "“\(name)” couldn’t be copied: \(reason)."
-            case .couldNotMove(let name, let reason): "“\(name)” couldn’t be moved: \(reason)."
-            case .locked(let name): "“\(name)” is locked, so nothing was changed. Unlock it in Finder’s Get Info window first."
+            case .intoItself(let name): String(localized: "“\(name)” can’t be put inside itself.")
+            case .notText(let name): String(localized: "“\(name)” isn’t a text file.")
+            case .tooLarge(let name): String(localized: "“\(name)” is too large to copy as text.")
+            case .protected(let name): String(localized: "“\(name)” is a system or home folder, so Right Shortcuts leaves it alone.")
+            case .couldNotCopy(let name, let reason): String(localized: "“\(name)” couldn’t be copied: \(reason)")
+            case .couldNotMove(let name, let reason): String(localized: "“\(name)” couldn’t be moved: \(reason)")
+            case .locked(let name): String(localized: "“\(name)” is locked, so nothing was changed. Unlock it in Finder’s Get Info window first.")
             }
+        }
+    }
+
+    /// Why a low-level file call failed, as a sentence. The common causes are in the user's language;
+    /// anything else uses the system's own wording.
+    static func reason(for code: Int32) -> String {
+        switch code {
+        case ENOSPC, EDQUOT: String(localized: "There isn’t enough free space.")
+        case EACCES, EPERM: String(localized: "You don’t have permission.")
+        case EROFS: String(localized: "This disk can’t be changed.")
+        default: String(cString: strerror(code)) + "."
         }
     }
 

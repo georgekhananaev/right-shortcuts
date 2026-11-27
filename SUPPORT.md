@@ -6,7 +6,7 @@ Right Shortcuts adds the actions you choose to Finder's right-click menu. This p
 
 1. Open Right Shortcuts and follow the welcome steps.
 2. Turn on the Finder extension. In **Overview**, choose **Turn On…** next to Finder extension. System Settings opens; switch Right Shortcuts on there.
-3. Allow file access. Choose **Allow Every Folder…** to cover your whole Mac in one step, or allow single folders. If you skip this, the app asks for a folder the first time an action needs it.
+3. Allow file access. Choose **Allow Home Folder…** to cover Desktop, Documents, Downloads and your other folders in one step, or allow single folders. If you skip this, the app asks for a folder the first time an action needs it.
 4. Right-click a file or folder in Finder. Your actions are under **Right Shortcuts**.
 
 ## Common questions
@@ -23,7 +23,13 @@ The only way to get it on the Desktop and in Documents is to turn off **Desktop 
 
 ### An action says it has no permission
 
-The app can work only in folders you allowed. Open **Folders** ▸ **Where Right Shortcuts can work** and choose **Allow a Folder…** or **Allow Every Folder…**. A folder on a drive that is unplugged is marked “not connected” and works again once you plug the drive in.
+The app can work only in folders you allowed. Open **Folders** ▸ **Where Right Shortcuts can work** and choose **Allow Home Folder…** or **Allow a Folder…**. For an external drive, allow the drive itself. A folder on a drive that is unplugged is marked “not connected” and works again once you plug the drive in.
+
+Right Shortcuts doesn't take access to the startup disk as a whole. If you choose “Macintosh HD” in the window, it asks you to pick your home folder or another folder instead.
+
+### Where are custom commands?
+
+Custom commands, your own shell scripts in the menu, are part of the copy you download from [GitHub](https://github.com/georgekhananaev/right-shortcuts/releases/latest). The Mac App Store edition doesn't have them, because they need a helper script outside the app, which the App Store doesn't allow. If you move from the download to the App Store edition, your commands leave the menu; a copy of your settings with the commands is kept next to the settings file.
 
 ### A custom command doesn't run
 
@@ -36,6 +42,10 @@ Large copies show a progress bar with a **Stop** button. Stopping leaves nothing
 ### How do I change what is in the menu?
 
 Open **Menu Items**. Turn items on or off, drag to reorder, and choose **Edit…** to rename an item, change its icon or pick where it shows. **New File** holds the file templates.
+
+### Can I use it in my language?
+
+Right Shortcuts follows the language of your Mac and comes in 50 languages. To use another one, open System Settings ▸ General ▸ Language & Region ▸ Applications and add Right Shortcuts with the language you want. If a wording is wrong or sounds odd in your language, please [report it](#report-a-problem).
 
 ### How do I stop it opening at login?
 

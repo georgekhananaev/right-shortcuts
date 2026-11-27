@@ -21,6 +21,9 @@ struct AboutPane: View {
             HStack(spacing: 20) {
                 Link("Privacy Policy", destination: AppIdentity.privacyPolicyURL)
                 Link("Support", destination: AppIdentity.supportURL)
+                #if !DIRECT_DOWNLOAD
+                Link("Rate Right Shortcuts", destination: AppIdentity.writeReviewURL)
+                #endif
             }
             .padding(.top, 6)
             Spacer()

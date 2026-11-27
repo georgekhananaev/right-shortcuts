@@ -13,6 +13,9 @@ public enum AppIdentity {
     public static let privacyPolicyURL = publishedPage("PRIVACY.md")
     public static let supportURL = publishedPage("SUPPORT.md")
 
+    /// Opens the Mac App Store at the form for writing a review.
+    public static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6833409747?action=write-review")!
+
     private static func publishedPage(_ fileName: String) -> URL {
         URL(string: "https://github.com/georgekhananaev/right-shortcuts/blob/main/")!.appendingPathComponent(fileName)
     }

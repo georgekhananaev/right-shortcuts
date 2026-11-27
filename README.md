@@ -14,6 +14,15 @@ The download doesn't update itself, because the app has no network code. To hear
 
 You can also [build it yourself](#build-and-install).
 
+### Two editions
+
+Right Shortcuts comes in two editions built from the same source:
+
+- The **download from GitHub** has everything, including [custom commands](#custom-commands).
+- The **Mac App Store edition** leaves custom commands out. They run through a helper script that sits outside the app, which the App Store doesn't allow.
+
+Everything else is the same in both.
+
 ## Features
 
 - **New File** from templates: text, Markdown, rich text, Word, Excel, PowerPoint, JSON, shell script, Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML, CSV, or any file you add. It asks for a name first (with the name selected, like Finder's rename) and can open the file afterwards. You can edit what text templates start with.
@@ -21,12 +30,13 @@ You can also [build it yourself](#build-and-install).
 - **Copy**: full path, name, path with `~`, shell-quoted path, enclosing folder, file URL, or the text inside a file.
 - **Copy To, Move To, Go To** your quick folders, or pick a folder. Existing files are never overwritten; clashing names get a number. Large copies show a progress bar and can be stopped; a stopped or failed copy leaves nothing half-done behind.
 - **Hide / Unhide**, **Make Executable**, **AirDrop**, **Delete Permanently** (always asks first; Return and Escape both cancel).
-- **Custom commands**: your own zsh scripts, run in the background or in a Terminal window, limited to the file types you choose.
+- **Custom commands** (download from GitHub only): your own zsh scripts, run in the background or in a Terminal window, limited to the file types you choose.
 - **Per-item control**: turn each item on or off, reorder by dragging, rename it, change its icon, and choose exactly where it shows.
 - **Live preview** of the Finder menu for a file, folder, background or toolbar, built with the same logic as the real menu.
-- **Works everywhere** (every folder, external and network drives) or only in folders you choose, with exceptions.
+- **Shows everywhere** (every folder, external and network drives) or only in folders you choose, with exceptions.
 - **Starts at login** if you switch it on, lives in the menu bar (optional), with Pause/Resume.
-- **Sandboxed**, so it is ready for the Mac App Store. It works on your files only in folders you allowed.
+- **Sandboxed**. It works on your files only in folders you allowed, and never asks for more than your home folder.
+- **50 languages**, each written for that language rather than translated word for word, with right-to-left layout for Arabic, Hebrew and Urdu.
 - Native macOS look with light and dark mode, plus Liquid Glass on macOS 26.
 
 ## Screenshots
@@ -87,7 +97,7 @@ Other tasks:
 
 ```sh
 make build      # build/Right Shortcuts.app only
-make test       # unit tests (Swift Testing)
+make test       # unit tests (Swift Testing), once for each edition
 make icon       # redraw the app icon after editing scripts/generate-icon.swift
 make dmg        # a notarized disk image from an Xcode archive, see "Publishing a download on GitHub"
 make uninstall  # remove the app; ./scripts/uninstall.sh --purge also deletes settings
@@ -95,6 +105,8 @@ make clean
 ```
 
 Build options: `VERSION=1.2.0 BUILD_NUMBER=42 make build`, `SIGN_IDENTITY="Developer ID Application: …" make build`, `UNIVERSAL=1 make build` (Apple silicon and Intel).
+
+`make build` builds the edition with custom commands. `EDITION=store make build` builds the Mac App Store edition instead, to try it locally. The difference is one compilation condition, `DIRECT_DOWNLOAD`: without it, the code for custom commands is not compiled in and the helper script is not copied into the app.
 
 When only the Command Line Tools are installed, the scripts build against the macOS 26 SDK. The newer SDK needs SwiftUI macro plugins that ship only with Xcode.
 
@@ -104,16 +116,18 @@ A short welcome flow takes you to the Finder extension switch, asks for access t
 
 ### Permissions
 
-Right Shortcuts runs in the macOS App Sandbox, so it asks before it can do two things:
+Right Shortcuts runs in the macOS App Sandbox, so it asks before it can work on your files:
 
-- **File access.** Choose your disk once and every action works in every folder and on every drive. You can allow single folders instead, and change this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Only copying a path or a name never needs it.
-- **Command helper.** Custom commands run through a small script that macOS keeps in `~/Library/Application Scripts/com.georgekhananaev.RightShortcuts`. Only you can put a script there, so the app shows that folder and asks before installing it. The script is plain text; open it to see exactly what it does.
+- **File access.** Allow your home folder once and every action works in Desktop, Documents, Downloads and your other folders. You can allow single folders instead, add an external drive, and change all of this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Only copying a path or a name never needs it. The app never asks for the startup disk as a whole and doesn't accept it if you pick it.
+- **Command helper** (download from GitHub only). Custom commands run through a small script that macOS keeps in `~/Library/Application Scripts/com.georgekhananaev.RightShortcuts`. Only you can put a script there, so the app shows that folder and asks before installing it. The script is plain text; open it to see exactly what it does.
 
 ### iCloud Drive and other cloud folders
 
 Finder doesn't ask extensions for menu items inside iCloud Drive or other cloud-synced folders. If your Desktop and Documents are stored in iCloud Drive, the menu won't appear there, and no app of this kind can change that. It works in every other folder. Right Shortcuts tells you when this applies to your Mac.
 
 ## Custom commands
+
+Custom commands are part of the download from GitHub, not of the Mac App Store edition.
 
 Scripts run with `zsh -l` in the current folder, so tools from Homebrew work. They run as you, outside the sandbox, once the command helper is installed.
 
@@ -147,6 +161,7 @@ Right Shortcuts app (sandboxed, menu bar) ◀──────┘
   reads the request from the inbox, then does the work:
   files (in folders you allowed), clipboard, apps, prompts
         └─custom commands──▶ helper script, run by macOS outside the sandbox
+                             (download from GitHub only)
 ```
 
 - The **extension** only draws the menu. It never touches your files.
@@ -164,19 +179,32 @@ Sources/Core             models, menu logic, shared files, extension-to-app brid
 Sources/Actions          file operations, copy engine, templates, commands, folder permissions
 Sources/FinderExtension  the Finder Sync extension
 Sources/App              menu bar app: settings window, onboarding, permissions, prompts
+Sources/App/Commands     custom commands, compiled only into the download from GitHub
 Resources                Info.plists, entitlements, bundled files, Office template sources
+Resources/Localizations  the app's texts in every language, shared by the app and the extension
+Resources/App/Direct     what only the download from GitHub ships: the command helper and its texts
 Tests                    unit tests for Core and Actions
 scripts                  build, install, uninstall, test, template packer, icon generator, disk image
+scripts/store-screenshots  takes and composes the Mac App Store pictures in any language
+docs/app-store           the store pictures in English, and the store page's texts in every language
 RightShortcuts.xcodeproj the same sources as an Xcode project, for archiving and the App Store
 ```
 
 The Xcode project and the build script read the same Info.plists and entitlements and build the same folders, so there is one set of sources to keep.
 
+## Languages
+
+Each language has a folder in `Resources/Localizations` with two files: `Localizable.strings` for plain texts and `Localizable.stringsdict` for texts with a number, which need the plural forms of that language. The English text is the key. The texts for custom commands are in `Resources/App/Direct/Localizations`.
+
+To change a wording, edit the file of that language. To add a text, write it in the code as usual (`Text("…")` or `String(localized: "…")`), add it to `en.lproj` and to every other language. `make test` fails while a language lacks a text or has different placeholders.
+
+Texts with a name in them are written so the name needs no ending: the app can't inflect a file name.
+
 ## Publishing on the Mac App Store
 
 You need the paid Apple Developer Program and Xcode.
 
-1. Open `RightShortcuts.xcodeproj`. In each target's **Signing & Capabilities**, check that your team is selected. Automatic signing creates the certificates and profiles.
+1. Open `RightShortcuts.xcodeproj`. In each target's **Signing & Capabilities**, check that your team is selected. Automatic signing creates the certificates and profiles. The project builds the Mac App Store edition unless told otherwise, so an archive made in Xcode never contains custom commands.
 2. In [App Store Connect](https://appstoreconnect.apple.com), create the app with the bundle ID `com.georgekhananaev.RightShortcuts`. The Finder extension's ID, `com.georgekhananaev.RightShortcuts.FinderExtension`, is registered automatically.
 3. Set the version in the project's build settings (`MARKETING_VERSION`) and raise `CURRENT_PROJECT_VERSION` for every upload.
 4. Choose **Product ▸ Archive**, then **Distribute App ▸ App Store Connect**. Xcode validates and uploads the build.
@@ -187,17 +215,30 @@ You need the paid Apple Developer Program and Xcode.
 Notes for App Review, worth pasting into the review notes field:
 
 - The app adds items to Finder's right-click menu with a Finder Sync extension. To see it, switch the extension on in System Settings, then right-click a file in any folder that is not in iCloud Drive.
-- File actions need folder access. The app asks with the standard open panel, for the folder the action needs, and stores a security-scoped bookmark. Choosing the whole disk is offered because the menu works in every folder, but it is the user's choice and never required.
+- File actions need folder access. The app asks with the standard open panel, for the folder the action needs, and stores a security-scoped bookmark. The most it ever asks for is the user's home folder. It never asks for the startup disk and refuses it if chosen.
 - `com.apple.security.files.user-selected.executable` is used because New File creates shell scripts that must be runnable, and Copy To must leave copied apps and scripts runnable.
-- Custom commands are shell scripts the user writes. They run with `NSUserAppleScriptTask` from the Application Scripts folder. The helper script is installed only after the user confirms in an open panel showing that folder.
+- The app installs nothing outside itself. It has no helper tool and runs no scripts.
 - Open at login is off until the user switches it on.
+
+Version 1.0.0 was rejected under Guideline 2.4.5 for two things that 1.1.0 removed from this edition: an "Allow Every Folder" button that asked for the whole disk, and the helper script for custom commands. `Tests/CoreTests/BundleRequirementsTests.swift` and `LocalizationTests.swift` keep both from coming back.
+
+The store page's texts for every language are in `docs/app-store/listing`, one file per App Store language. The pictures are made by two scripts:
+
+```sh
+scripts/store-screenshots/capture.sh build/store-screenshots/captures de     # windows, in German
+swift scripts/store-screenshots/compose.swift docs/app-store/listing/de-DE.json \
+    build/store-screenshots/captures/de build/store-screenshots/de-DE       # the five pictures
+```
+
+The pictures of Finder itself (1 and 3) reuse the English ones in `docs/app-store` and only get new words.
 
 ## Publishing a download on GitHub
 
-The download is the same archive as the App Store build, signed with a Developer ID instead. You need the paid Apple Developer Program and Xcode, signed in to your account.
+The download is built from the same source as the App Store build, with custom commands switched on, and signed with a Developer ID. You need the paid Apple Developer Program and Xcode, signed in to your account.
 
 ```sh
-make dmg ARCHIVE="$HOME/Library/Developer/Xcode/Archives/<date>/Right Shortcuts <version>.xcarchive"
+make archive-direct      # build/Right Shortcuts Direct.xcarchive, the edition with custom commands
+make dmg ARCHIVE="build/Right Shortcuts Direct.xcarchive"
 ```
 
 Xcode signs the app with your account's cloud-managed Developer ID certificate and sends it to Apple's notary service, so no certificate or password has to be on your Mac. When Apple has finished, the script writes `build/Right-Shortcuts-<version>.dmg` and prints its SHA-256. Attach the file to a GitHub release tagged `v<version>`.
@@ -206,13 +247,13 @@ If `xcode-select` points at the Command Line Tools, set `DEVELOPER_DIR` to Xcode
 
 ## Continuous integration
 
-`.github/workflows/tests.yml` runs the unit tests on every push and pull request.
+`.github/workflows/tests.yml` runs the unit tests for both editions on every push and pull request, and checks that the Xcode project builds.
 
 ## Troubleshooting
 
 - **The menu doesn't appear**: open Right Shortcuts ▸ Overview and check that the Finder extension is on. From Terminal: `pluginkit -m -i com.georgekhananaev.RightShortcuts.FinderExtension` should start with `+`. Running `make install` again re-registers it.
 - **The menu is missing only on the Desktop or in Documents**: those folders are in iCloud Drive. See [iCloud Drive and other cloud folders](#icloud-drive-and-other-cloud-folders).
-- **An action says it has no permission**: allow the folder, or your whole disk, in Settings ▸ Folders.
+- **An action says it has no permission**: allow the folder, or your home folder, in Settings ▸ Folders.
 - **Something went wrong and you want to report it**: General ▸ Export Diagnostics writes a text file with your settings, recent activity and any crash reports.
 - **Logs**: `/usr/bin/log show --last 10m --info --predicate 'subsystem == "com.georgekhananaev.RightShortcuts"'`
 - **Settings file**: General ▸ Show Settings File in Finder.

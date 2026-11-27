@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ a échoué : %@";
+"exit code %d" = "code de sortie %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Le script d’assistance ne fonctionne que dans le dossier qui s’ouvre. Réessayez sans choisir d’autre dossier.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Le script d’assistance est absent de cette copie de Right Shortcuts. Réinstallez l’app.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Les commandes personnalisées passent par un petit script d’assistance que macOS conserve dans ce dossier. Cliquez sur Installer pour l’y ajouter.";
+"Install" = "Installer";
+"%@ finished" = "%@ : terminé";
+"Script" = "Script";
+"Run" = "Exécution";
+"Commands need a small helper installed once before they can run." = "Pour s’exécuter, les commandes ont besoin d’un petit script d’assistance, à installer une seule fois.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "S’exécute avec zsh dans le dossier actuel. Les éléments sélectionnés sont transmis dans \"$@\". $RS_DIR contient le dossier et $RS_PATHS liste tous les chemins, un par ligne.";
+"Update…" = "Mettre à jour…";
+"Install…" = "Installer…";
+"Command helper" = "Script d’assistance";
+"Install Helper…" = "Installer le script d’assistance…";
+"Install Helper Again…" = "Réinstaller le script d’assistance…";
+"Show Helper in Finder" = "Afficher le script d’assistance dans le Finder";
+"Installed" = "Installé";
+"Needs an update" = "Mise à jour requise";
+"Not installed" = "Non installé";
+"Custom commands" = "Commandes personnalisées";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Vos commandes shell passent par un petit script que macOS conserve dans un dossier où vous seul pouvez ajouter des éléments. Right Shortcuts vous demande l’autorisation avant de l’y placer.";
+"Your custom commands need it before they can run." = "Vos commandes personnalisées en ont besoin pour s’exécuter.";
+"Custom Command…" = "Commande personnalisée…";
+"New Command" = "Nouvelle commande";
+"Empty script" = "Script vide";
+"Runs your own shell script." = "Exécute votre propre script shell.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Le script d’assistance n’a pas répondu. Réinstallez-le dans les réglages de Right Shortcuts.";
+"In the background" = "En arrière-plan";
+"In a Terminal window" = "Dans une fenêtre Terminal";

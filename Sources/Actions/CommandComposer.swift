@@ -1,3 +1,4 @@
+#if DIRECT_DOWNLOAD
 import Foundation
 import RightShortcutsCore
 
@@ -9,8 +10,9 @@ public enum CommandComposer {
         public var errorDescription: String? {
             switch self {
             case .failed(let name, let status, let output):
-                let detail = output.split(whereSeparator: \.isNewline).last.map(String.init) ?? "exit code \(status)"
-                return "\(name) failed: \(detail)"
+                let detail = output.split(whereSeparator: \.isNewline).last.map(String.init)
+                    ?? String(localized: "exit code \(status)", table: Localized.commandsTable)
+                return String(localized: "\(name) failed: \(detail)", table: Localized.commandsTable)
             }
         }
     }
@@ -67,3 +69,4 @@ public enum CommandComposer {
         return steps
     }
 }
+#endif

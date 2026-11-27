@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ başarısız oldu: %@";
+"exit code %d" = "çıkış kodu %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Komut yardımcısı yalnızca açılan klasörde çalışır. Başka bir klasör seçmeden yeniden deneyin.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts’ın bu kopyasında komut yardımcısı eksik. Uygulamayı yeniden yükleyin.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Özel komutlar, macOS’in bu klasörde tuttuğu küçük bir yardımcı betik aracılığıyla çalışır. Betiği buraya eklemek için Yükle’yi tıklayın.";
+"Install" = "Yükle";
+"%@ finished" = "%@ tamamlandı";
+"Script" = "Betik";
+"Run" = "Çalıştırma yeri";
+"Commands need a small helper installed once before they can run." = "Komutların çalışabilmesi için küçük bir yardımcının bir kez yüklenmesi gerekir.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Geçerli klasörde zsh ile çalışır. Seçili öğeler \"$@\" olarak gelir. $RS_DIR klasörü içerir, $RS_PATHS ise her yolu ayrı bir satırda listeler.";
+"Update…" = "Güncelle…";
+"Install…" = "Yükle…";
+"Command helper" = "Komut yardımcısı";
+"Install Helper…" = "Yardımcıyı Yükle…";
+"Install Helper Again…" = "Yardımcıyı Yeniden Yükle…";
+"Show Helper in Finder" = "Yardımcıyı Finder’da Göster";
+"Installed" = "Yüklü";
+"Needs an update" = "Güncelleme gerekiyor";
+"Not installed" = "Yüklü değil";
+"Custom commands" = "Özel komutlar";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Kabuk komutlarınız, macOS’in yalnızca sizin bir şey ekleyebildiğiniz bir klasörde tuttuğu küçük bir betik aracılığıyla çalışır. Right Shortcuts, betiği oraya koymadan önce size sorar.";
+"Your custom commands need it before they can run." = "Özel komutlarınızın çalışabilmesi için gereklidir.";
+"Custom Command…" = "Özel Komut…";
+"New Command" = "Yeni Komut";
+"Empty script" = "Boş betik";
+"Runs your own shell script." = "Kendi kabuk betiğinizi çalıştırır.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Komut yardımcısı yanıt vermedi. Right Shortcuts ayarlarından yeniden yükleyin.";
+"In the background" = "Arka planda";
+"In a Terminal window" = "Terminal penceresinde";

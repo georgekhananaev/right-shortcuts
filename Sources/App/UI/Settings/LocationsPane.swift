@@ -30,7 +30,7 @@ struct LocationsPane: View {
                                 .foregroundStyle(.secondary)
                         }
                         addButton("Add Folder…") {
-                            add(Pickers.folders(message: "Choose folders where the menu should appear."),
+                            add(Pickers.folders(message: String(localized: "Choose folders where the menu should appear.")),
                                 to: \.watchedFolders)
                         }
                     }
@@ -38,7 +38,7 @@ struct LocationsPane: View {
                     Text("Where the menu appears")
                 } footer: {
                     if model.config.coverage == .everywhere {
-                        FooterText(everywhereNote)
+                        FooterText(verbatim: everywhereNote)
                     }
                 }
 
@@ -51,7 +51,7 @@ struct LocationsPane: View {
                             .foregroundStyle(.secondary)
                     }
                     addButton("Add Exception…") {
-                        add(Pickers.folders(message: "Choose folders where the menu should never appear."),
+                        add(Pickers.folders(message: String(localized: "Choose folders where the menu should never appear.")),
                             to: \.excludedFolders)
                     }
                 } header: {
@@ -78,7 +78,7 @@ struct LocationsPane: View {
                     }
                     addButton("Add Quick Folder…") {
                         let existing = Set(model.config.quickFolders.map(\.path))
-                        let picked = Pickers.folders(message: "Choose folders to offer in Copy To, Move To and Go To.")
+                        let picked = Pickers.folders(message: String(localized: "Choose folders to offer in Copy To, Move To and Go To."))
                         // Picking a folder here is permission enough to copy and move into it later.
                         picked.forEach { access.remember(URL(fileURLWithPath: $0, isDirectory: true)) }
                         model.config.quickFolders += picked.filter { !existing.contains($0) }.map { QuickFolder(path: $0) }
@@ -98,7 +98,8 @@ struct LocationsPane: View {
         Section {
             ForEach(access.folders, id: \.self) { path in
                 let name = FileManager.default.displayName(atPath: path)
-                FolderRow(path: path, name: access.unavailableFolders.contains(path) ? "\(name) (not connected)" : name) {
+                FolderRow(path: path, name: access.unavailableFolders.contains(path)
+                    ? String(localized: "\(name) (not connected)") : name) {
                     access.revoke(path)
                 }
             }
@@ -106,25 +107,25 @@ struct LocationsPane: View {
                 Text("Nothing allowed yet. Right Shortcuts asks the first time an action needs your files.")
                     .foregroundStyle(.secondary)
             }
-            // With the whole disk allowed there is nothing left to add.
-            if !access.worksEverywhere {
-                addButton("Allow Every Folder…") { access.allowEverywhere() }
-                addButton("Allow a Folder…") { access.allowAnotherFolder() }
+            if !access.coversHomeFolder {
+                addButton("Allow Home Folder…") { access.allowHomeFolder() }
             }
+            addButton("Allow a Folder…") { access.allowAnotherFolder() }
         } header: {
             Text("Where Right Shortcuts can work")
         } footer: {
-            FooterText("macOS asks before any app may use your files. Allowing your disk covers every folder and drive. Only copying a path or a name never needs this.")
+            FooterText("macOS asks before any app may use your files. Your home folder covers Desktop, Documents, Downloads and everything else in it. For an external drive, allow the drive itself. Only copying a path or a name never needs this.")
         }
     }
 
     private var everywhereNote: String {
-        let base = "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders"
-        guard !cloudFolders.isEmpty else { return base + "." }
-        return base + ", which on this Mac includes \(cloudFolders.formatted(.list(type: .and)))."
+        guard !cloudFolders.isEmpty else {
+            return String(localized: "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders.")
+        }
+        return String(localized: "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders, which on this Mac includes \(cloudFolders.formatted(.list(type: .and))).")
     }
 
-    private func addButton(_ title: String, action: @escaping () -> Void) -> some View {
+    private func addButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: "plus")
         }

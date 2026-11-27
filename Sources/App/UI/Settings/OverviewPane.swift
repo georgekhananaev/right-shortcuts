@@ -17,36 +17,41 @@ struct OverviewPane: View {
                 Section("Setup") {
                     extensionRow
                     accessRow
-                    if needsCommandHelper { helperRow }
+                    #if DIRECT_DOWNLOAD
+                    CommandHelperSetupRow()
+                    #endif
                     Toggle(isOn: Binding(get: { loginItem.isEnabled }, set: { loginItem.setEnabled($0) })) {
-                        rowLabel("Open at login", detail: "Keeps your menu ready after you restart.",
-                                 symbol: "power", color: .green)
+                        SetupRowLabel(title: String(localized: "Open at login"),
+                                      detail: String(localized: "Keeps your menu ready after you restart."),
+                                      symbol: "power", color: .green)
                     }
                     LabeledContent {
                         Button("Change…") { model.selectedPane = .locations }
                     } label: {
-                        rowLabel("Menu appears in", detail: coverageText, symbol: "folder.fill", color: .teal)
+                        SetupRowLabel(title: String(localized: "Menu appears in"), detail: coverageText,
+                                      symbol: "folder.fill", color: .teal)
                     }
                     if !cloudFolders.isEmpty {
-                        rowLabel("\(cloudFolders.formatted(.list(type: .and))) \(cloudFolders.count == 1 ? "is" : "are") in iCloud Drive",
-                                 detail: "Finder doesn’t show menus from extensions in cloud-synced folders, so your menu won’t appear there. It works everywhere else.",
-                                 symbol: "icloud.fill", color: .cyan)
+                        SetupRowLabel(title: cloudTitle,
+                                      detail: String(localized: "Finder doesn’t show menus from extensions in cloud-synced folders, so your menu won’t appear there. It works everywhere else."),
+                                      symbol: "icloud.fill", color: .cyan)
                     }
                 }
 
                 Section("Your menu") {
-                    summaryRow("Menu items", value: "\(enabledItemCount) on", symbol: "contextualmenu.and.cursorarrow",
-                               color: .blue, pane: .menu)
-                    summaryRow("File templates", value: "\(model.config.templates.filter(\.isEnabled).count) on",
+                    summaryRow("Menu items", value: String(localized: "\(enabledItemCount) on"),
+                               symbol: "contextualmenu.and.cursorarrow", color: .blue, pane: .menu)
+                    summaryRow("File templates",
+                               value: String(localized: "\(model.config.templates.filter(\.isEnabled).count) on"),
                                symbol: "doc.badge.plus", color: .orange, pane: .templates)
-                    summaryRow("Quick folders", value: "\(model.config.quickFolders.count)",
+                    summaryRow("Quick folders", value: model.config.quickFolders.count.formatted(),
                                symbol: "star.fill", color: .yellow, pane: .locations)
                 }
 
                 Section {
-                    rowLabel("Add a toolbar button",
-                             detail: "Right-click Finder’s toolbar, choose Customize Toolbar, and drag Right Shortcuts in.",
-                             symbol: "menubar.rectangle", color: .gray)
+                    SetupRowLabel(title: String(localized: "Add a toolbar button"),
+                                  detail: String(localized: "Right-click Finder’s toolbar, choose Customize Toolbar, and drag Right Shortcuts in."),
+                                  symbol: "menubar.rectangle", color: .gray)
                 }
             }
             .formStyle(.grouped)
@@ -102,63 +107,32 @@ struct OverviewPane: View {
                     .buttonStyle(.borderedProminent)
             }
         } label: {
-            rowLabel("Finder extension", detail: "Lets Finder show your menu.",
-                     symbol: "puzzlepiece.extension.fill", color: .brand)
+            SetupRowLabel(title: String(localized: "Finder extension"), detail: String(localized: "Lets Finder show your menu."),
+                          symbol: "puzzlepiece.extension.fill", color: .brand)
         }
     }
 
     private var accessRow: some View {
         LabeledContent {
-            if access.worksEverywhere {
-                Label("Every folder", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-            } else if access.folders.isEmpty {
-                Button("Allow…") { access.allowEverywhere() }
+            if access.folders.isEmpty {
+                Button("Allow…") { access.allowHomeFolder() }
                     .buttonStyle(.borderedProminent)
             } else {
                 HStack(spacing: 10) {
-                    Text(access.folders.count == 1 ? "1 folder" : "\(access.folders.count) folders")
+                    Text("\(access.folders.count) folders")
                         .foregroundStyle(.secondary)
                     Button("Change…") { model.selectedPane = .locations }
                 }
             }
         } label: {
-            rowLabel("File access", detail: "Lets actions create, copy, move and delete where you right-click.",
-                     symbol: "lock.open.fill", color: .orange)
+            SetupRowLabel(title: String(localized: "File access"),
+                          detail: String(localized: "Lets actions create, copy, move and delete where you right-click."),
+                          symbol: "lock.open.fill", color: .orange)
         }
     }
 
-    private var helperRow: some View {
-        LabeledContent {
-            Button(access.helperState == .outdated ? "Update…" : "Install…") { access.installHelperFromSettings() }
-                .buttonStyle(.borderedProminent)
-        } label: {
-            rowLabel("Command helper", detail: "Your custom commands need it before they can run.",
-                     symbol: "terminal.fill", color: .indigo)
-        }
-    }
-
-    /// True while a custom command is switched on but nothing is installed to run it.
-    private var needsCommandHelper: Bool {
-        access.helperState != .installed && model.config.items.contains { item in
-            if case .command = item.kind { item.isEnabled } else { false }
-        }
-    }
-
-    private func rowLabel(_ title: String, detail: String, symbol: String, color: Color) -> some View {
-        HStack(spacing: 12) {
-            IconTile(symbol: symbol, color: color, size: 28)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                Text(detail)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
-
-    private func summaryRow(_ title: String, value: String, symbol: String, color: Color, pane: SettingsPane) -> some View {
+    private func summaryRow(_ title: LocalizedStringKey, value: String, symbol: String, color: Color,
+                            pane: SettingsPane) -> some View {
         Button {
             model.selectedPane = pane
         } label: {
@@ -185,30 +159,36 @@ struct OverviewPane: View {
     private var coverageText: String {
         switch model.config.coverage {
         case .everywhere:
-            return "Every folder and drive on this Mac."
+            String(localized: "Every folder and drive on this Mac.")
         case .selectedFolders:
-            let count = model.config.watchedFolders.count
-            return count == 1 ? "1 folder you chose." : "\(count) folders you chose."
+            String(localized: "\(model.config.watchedFolders.count) folders you chose.")
         }
+    }
+
+    /// One folder is named on its own; several are listed.
+    private var cloudTitle: String {
+        cloudFolders.count == 1
+            ? String(localized: "\(cloudFolders[0]) is in iCloud Drive")
+            : String(localized: "\(cloudFolders.formatted(.list(type: .and))) are in iCloud Drive")
     }
 
     private var statusText: String {
         if !extensionController.isEnabled {
-            return "The Finder extension is off. Turn it on below to see your menu in Finder."
+            return String(localized: "The Finder extension is off. Turn it on below to see your menu in Finder.")
         }
         if model.config.isPaused {
-            return "Paused. Your menu is hidden in Finder until you switch it back on."
+            return String(localized: "Paused. Your menu is hidden in Finder until you switch it back on.")
         }
         if access.folders.isEmpty {
-            return "Your menu is showing. Allow file access below so actions like New File and Copy To can do their work."
+            return String(localized: "Your menu is showing. Allow file access below so actions like New File and Copy To can do their work.")
         }
         switch model.config.coverage {
         case .everywhere:
-            return "Your menu is ready in every Finder window."
+            return String(localized: "Your menu is ready in every Finder window.")
         case .selectedFolders where model.config.watchedFolders.isEmpty:
-            return "Add a folder in Folders so the menu has somewhere to appear."
+            return String(localized: "Add a folder in Folders so the menu has somewhere to appear.")
         case .selectedFolders:
-            return "Your menu is ready in the folders you chose."
+            return String(localized: "Your menu is ready in the folders you chose.")
         }
     }
 }

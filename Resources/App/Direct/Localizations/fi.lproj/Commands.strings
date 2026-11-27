@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Komento %@ epäonnistui: %@";
+"exit code %d" = "paluukoodi %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Komentoapuri toimii vain kansiossa, joka avautuu valmiiksi. Yritä uudelleen valitsematta toista kansiota.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Komentoapuri puuttuu tästä Right Shortcutsin kopiosta. Asenna appi uudelleen.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Omat komennot suoritetaan pienen apuskriptin kautta, jota macOS säilyttää tässä kansiossa. Lisää se tänne klikkaamalla Asenna.";
+"Install" = "Asenna";
+"%@ finished" = "Komento %@ on valmis";
+"Script" = "Skripti";
+"Run" = "Suorita";
+"Commands need a small helper installed once before they can run." = "Komentojen suorittamista varten on ensin asennettava kerran pieni apuri.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Suoritetaan zsh-komentotulkilla nykyisessä kansiossa. Valitut kohteet välitetään muodossa \"$@\". $RS_DIR sisältää kansion, ja $RS_PATHS luettelee kaikki polut, kunkin omalla rivillään.";
+"Update…" = "Päivitä…";
+"Install…" = "Asenna…";
+"Command helper" = "Komentoapuri";
+"Install Helper…" = "Asenna apuri…";
+"Install Helper Again…" = "Asenna apuri uudelleen…";
+"Show Helper in Finder" = "Näytä apuri Finderissa";
+"Installed" = "Asennettu";
+"Needs an update" = "Vaatii päivityksen";
+"Not installed" = "Ei asennettu";
+"Custom commands" = "Omat komennot";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Shell-komentosi suoritetaan pienen skriptin kautta, jota macOS säilyttää kansiossa, johon vain sinä voit lisätä tiedostoja. Right Shortcuts kysyy luvan ennen kuin sijoittaa skriptin sinne.";
+"Your custom commands need it before they can run." = "Omat komentosi tarvitsevat sitä toimiakseen.";
+"Custom Command…" = "Oma komento…";
+"New Command" = "Uusi komento";
+"Empty script" = "Tyhjä skripti";
+"Runs your own shell script." = "Suorittaa oman shell-skriptisi.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Komentoapuri ei vastannut. Asenna se uudelleen Right Shortcutsin asetuksissa.";
+"In the background" = "Taustalla";
+"In a Terminal window" = "Pääte-ikkunassa";

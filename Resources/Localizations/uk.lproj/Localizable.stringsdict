@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопійовано %1$lld шлях</string>
+			<key>few</key>
+			<string>Скопійовано %1$lld шляхи</string>
+			<key>many</key>
+			<string>Скопійовано %1$lld шляхів</string>
+			<key>other</key>
+			<string>Скопійовано %1$lld шляху</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопійовано %1$lld назву</string>
+			<key>few</key>
+			<string>Скопійовано %1$lld назви</string>
+			<key>many</key>
+			<string>Скопійовано %1$lld назв</string>
+			<key>other</key>
+			<string>Скопійовано %1$lld назви</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопійовано вміст %1$lld файлу</string>
+			<key>few</key>
+			<string>Скопійовано вміст %1$lld файлів</string>
+			<key>many</key>
+			<string>Скопійовано вміст %1$lld файлів</string>
+			<key>other</key>
+			<string>Скопійовано вміст %1$lld файлу</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld файл тепер можна запускати</string>
+			<key>few</key>
+			<string>%1$lld файли тепер можна запускати</string>
+			<key>many</key>
+			<string>%1$lld файлів тепер можна запускати</string>
+			<key>other</key>
+			<string>%1$lld файлу тепер можна запускати</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Приховано %1$lld елемент</string>
+			<key>few</key>
+			<string>Приховано %1$lld елементи</string>
+			<key>many</key>
+			<string>Приховано %1$lld елементів</string>
+			<key>other</key>
+			<string>Приховано %1$lld елемента</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Знову видно %1$lld елемент</string>
+			<key>few</key>
+			<string>Знову видно %1$lld елементи</string>
+			<key>many</key>
+			<string>Знову видно %1$lld елементів</string>
+			<key>other</key>
+			<string>Знову видно %1$lld елемента</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Переміщення %1$lld елемента до папки «%2$@»</string>
+			<key>few</key>
+			<string>Переміщення %1$lld елементів до папки «%2$@»</string>
+			<key>many</key>
+			<string>Переміщення %1$lld елементів до папки «%2$@»</string>
+			<key>other</key>
+			<string>Переміщення %1$lld елемента до папки «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Копіювання %1$lld елемента до папки «%2$@»</string>
+			<key>few</key>
+			<string>Копіювання %1$lld елементів до папки «%2$@»</string>
+			<key>many</key>
+			<string>Копіювання %1$lld елементів до папки «%2$@»</string>
+			<key>other</key>
+			<string>Копіювання %1$lld елемента до папки «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Переміщено %1$lld елемент до папки «%2$@»</string>
+			<key>few</key>
+			<string>Переміщено %1$lld елементи до папки «%2$@»</string>
+			<key>many</key>
+			<string>Переміщено %1$lld елементів до папки «%2$@»</string>
+			<key>other</key>
+			<string>Переміщено %1$lld елемента до папки «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопійовано %1$lld елемент до папки «%2$@»</string>
+			<key>few</key>
+			<string>Скопійовано %1$lld елементи до папки «%2$@»</string>
+			<key>many</key>
+			<string>Скопійовано %1$lld елементів до папки «%2$@»</string>
+			<key>other</key>
+			<string>Скопійовано %1$lld елемента до папки «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Видалення %1$lld елемента</string>
+			<key>few</key>
+			<string>Видалення %1$lld елементів</string>
+			<key>many</key>
+			<string>Видалення %1$lld елементів</string>
+			<key>other</key>
+			<string>Видалення %1$lld елемента</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Видалено %1$lld елемент</string>
+			<key>few</key>
+			<string>Видалено %1$lld елементи</string>
+			<key>many</key>
+			<string>Видалено %1$lld елементів</string>
+			<key>other</key>
+			<string>Видалено %1$lld елемента</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld обрана вами папка.</string>
+			<key>few</key>
+			<string>%1$lld обрані вами папки.</string>
+			<key>many</key>
+			<string>%1$lld обраних вами папок.</string>
+			<key>other</key>
+			<string>%1$lld обраної вами папки.</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Увімкнено: %1$lld</string>
+			<key>few</key>
+			<string>Увімкнено: %1$lld</string>
+			<key>many</key>
+			<string>Увімкнено: %1$lld</string>
+			<key>other</key>
+			<string>Увімкнено: %1$lld</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld папка</string>
+			<key>few</key>
+			<string>%1$lld папки</string>
+			<key>many</key>
+			<string>%1$lld папок</string>
+			<key>other</key>
+			<string>%1$lld папки</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Видалити %1$lld елемент назавжди?</string>
+			<key>few</key>
+			<string>Видалити %1$lld елементи назавжди?</string>
+			<key>many</key>
+			<string>Видалити %1$lld елементів назавжди?</string>
+			<key>other</key>
+			<string>Видалити %1$lld елемента назавжди?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ і ще %2$lld</string>
+			<key>few</key>
+			<string>%1$@ і ще %2$lld</string>
+			<key>many</key>
+			<string>%1$@ і ще %2$lld</string>
+			<key>other</key>
+			<string>%1$@ і ще %2$lld</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

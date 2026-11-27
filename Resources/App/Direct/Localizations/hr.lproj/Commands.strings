@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Naredba „%@” nije uspjela: %@";
+"exit code %d" = "izlazni kod %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pomoćna skripta za naredbe radi samo u mapi koja se otvori. Pokušajte ponovno bez odabira druge mape.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "U ovoj kopiji aplikacije Right Shortcuts nedostaje pomoćna skripta za naredbe. Ponovno instalirajte aplikaciju.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Vlastite naredbe pokreću se putem male pomoćne skripte koju macOS čuva u ovoj mapi. Kliknite „Instaliraj” da je ovdje dodate.";
+"Install" = "Instaliraj";
+"%@ finished" = "Izvršena je naredba „%@”";
+"Script" = "Skripta";
+"Run" = "Pokretanje";
+"Commands need a small helper installed once before they can run." = "Da bi se naredbe mogle pokretati, potrebno je jednom instalirati malu pomoćnu skriptu.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Pokreće se u ljusci zsh u trenutačnoj mapi. Odabrane stavke prosljeđuju se kao \"$@\". $RS_DIR sadrži mapu, a $RS_PATHS sve putanje, svaku u svom retku.";
+"Update…" = "Ažuriraj…";
+"Install…" = "Instaliraj…";
+"Command helper" = "Pomoćna skripta za naredbe";
+"Install Helper…" = "Instaliraj pomoćnu skriptu…";
+"Install Helper Again…" = "Ponovno instaliraj pomoćnu skriptu…";
+"Show Helper in Finder" = "Prikaži pomoćnu skriptu u Finderu";
+"Installed" = "Instalirano";
+"Needs an update" = "Potrebno ažuriranje";
+"Not installed" = "Nije instalirano";
+"Custom commands" = "Vlastite naredbe";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Vaše naredbe ljuske pokreću se putem male skripte koju macOS čuva u mapi u koju samo vi možete dodavati datoteke. Right Shortcuts pita prije nego što je ondje smjesti.";
+"Your custom commands need it before they can run." = "Vaše vlastite naredbe ne mogu se pokretati bez nje.";
+"Custom Command…" = "Vlastita naredba…";
+"New Command" = "Nova naredba";
+"Empty script" = "Prazna skripta";
+"Runs your own shell script." = "Pokreće vašu vlastitu skriptu ljuske.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Pomoćna skripta za naredbe nije odgovorila. Ponovno je instalirajte u postavkama aplikacije Right Shortcuts.";
+"In the background" = "U pozadini";
+"In a Terminal window" = "U prozoru Terminala";

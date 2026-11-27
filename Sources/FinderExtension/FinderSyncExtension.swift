@@ -14,7 +14,7 @@ final class FinderSyncExtension: FIFinderSync {
     }
 
     override var toolbarItemName: String { AppIdentity.displayName }
-    override var toolbarItemToolTip: String { "Your Right Shortcuts actions" }
+    override var toolbarItemToolTip: String { String(localized: "Your Right Shortcuts actions") }
     override var toolbarItemImage: NSImage {
         NSImage(systemSymbolName: AppIdentity.menuSymbol, accessibilityDescription: AppIdentity.displayName) ?? NSImage()
     }

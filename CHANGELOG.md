@@ -5,7 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 ## [Unreleased]
 
 ### Added
+- Right Shortcuts comes in 50 languages and follows the language of your Mac, with right-to-left layout for Arabic, Hebrew and Urdu.
+- A Rate Right Shortcuts link in About, and now and then Apple's rating window once the app has done its work for you a while (Mac App Store edition only).
 ### Changed
+- File access asks for your home folder at most. The app no longer offers the whole startup disk and doesn't accept it if picked; allow an external drive by itself.
+- When the selected items sit in different places, the app asks once for the folder that holds them all inside your home folder, or once for each place outside it.
+- Custom commands are now only in the download from GitHub. The Mac App Store edition leaves them out and keeps a copy of settings that held commands next to the settings file.
 ### Fixed
 - Settings and the menu bar no longer say the Finder extension is off while its menu works, which macOS sometimes reported after a reinstall.
 - Icons in Finder's right-click menu stay readable in Dark Mode instead of showing dark on a dark menu.

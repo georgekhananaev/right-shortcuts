@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld پاتھ کاپی ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld پاتھ کاپی ہو گئے</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld نام کاپی ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld نام کاپی ہو گئے</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld فائل کا مواد کاپی ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld فائلوں کا مواد کاپی ہو گیا</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>اب %1$lld فائل چل سکتی ہے</string>
+			<key>other</key>
+			<string>اب %1$lld فائلیں چل سکتی ہیں</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>اب %1$lld آئٹم پوشیدہ ہے</string>
+			<key>other</key>
+			<string>اب %1$lld آئٹمز پوشیدہ ہیں</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>اب %1$lld آئٹم دوبارہ نظر آ رہا ہے</string>
+			<key>other</key>
+			<string>اب %1$lld آئٹمز دوبارہ نظر آ رہے ہیں</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم %2$@ میں منتقل ہو رہا ہے</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز %2$@ میں منتقل ہو رہے ہیں</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم %2$@ میں کاپی ہو رہا ہے</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز %2$@ میں کاپی ہو رہے ہیں</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم %2$@ میں منتقل ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز %2$@ میں منتقل ہو گئے</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم %2$@ میں کاپی ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز %2$@ میں کاپی ہو گئے</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم حذف ہو رہا ہے</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز حذف ہو رہے ہیں</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آئٹم حذف ہو گیا</string>
+			<key>other</key>
+			<string>%1$lld آئٹمز حذف ہو گئے</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>آپ کا منتخب کردہ %1$lld فولڈر۔</string>
+			<key>other</key>
+			<string>آپ کے منتخب کردہ %1$lld فولڈرز۔</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld آن</string>
+			<key>other</key>
+			<string>%1$lld آن</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld فولڈر</string>
+			<key>other</key>
+			<string>%1$lld فولڈرز</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>کیا %1$lld آئٹم کو مستقل طور پر حذف کرنا ہے؟</string>
+			<key>other</key>
+			<string>کیا %1$lld آئٹمز کو مستقل طور پر حذف کرنا ہے؟</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ اور %2$lld مزید</string>
+			<key>other</key>
+			<string>%1$@ اور %2$lld مزید</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

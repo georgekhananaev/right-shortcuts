@@ -37,6 +37,38 @@ struct PathMatchingTests {
     }
 }
 
+@Suite("Folders to ask permission for")
+struct FoldersToRequestTests {
+    private let home = "/Users/me"
+    private let folders: Set<String> = ["/Users/me/Projects", "/Users/me/Desktop", "/Volumes/Drive/Photos", "/Applications"]
+
+    private func request(_ paths: [String]) -> [String] {
+        PathMatching.foldersToRequest(for: paths, isDirectory: folders.contains, home: home)
+    }
+
+    @Test func aFolderIsAskedForItselfAndAFileForTheFolderHoldingIt() {
+        #expect(request(["/Users/me/Projects"]) == ["/Users/me/Projects"])
+        #expect(request(["/Users/me/Projects/a.txt", "/Users/me/Projects/b.txt"]) == ["/Users/me/Projects"])
+        #expect(request([]) == [])
+    }
+
+    @Test func placesInsideTheHomeFolderShareOneQuestion() {
+        #expect(request(["/Users/me/Downloads/a.txt", "/Users/me/Desktop"]) == ["/Users/me"])
+    }
+
+    /// The app must never ask for more than the home folder, so nothing above it is requested.
+    @Test func placesOutsideTheHomeFolderAreAskedForOneByOne() {
+        #expect(request(["/Volumes/Drive/Photos/a.jpg", "/Users/me/Desktop"]) == ["/Volumes/Drive/Photos", "/Users/me/Desktop"])
+        #expect(request(["/Applications/Tool.app", "/Users/me/Projects/a.txt"]) == ["/Applications", "/Users/me/Projects"])
+        #expect(!request(["/Users/me/a.txt", "/Users/other/b.txt"]).contains("/Users"))
+    }
+
+    @Test func aFolderInsideAnotherOnTheListNeedsNoQuestionOfItsOwn() {
+        #expect(request(["/Volumes/Drive/Photos/2024/a.jpg", "/Volumes/Drive/Photos", "/Applications"])
+            == ["/Volumes/Drive/Photos", "/Applications"])
+    }
+}
+
 @Suite("Path safety")
 struct PathSafetyTests {
     private let home = "/Users/me"
@@ -157,6 +189,28 @@ struct AppConfigTests {
         #expect(config.reconciled() == config)
     }
 
+    /// The Mac App Store edition has no custom commands: nothing in a fresh menu may need them.
+    @Test func defaultConfigurationHasNoCommands() {
+        let config = AppConfig.makeDefault(homeDirectory: "/Users/me", apps: [])
+        #expect(config.items.filter(\.isCommand).isEmpty)
+        #expect(config.items.last?.isSeparator == false)
+    }
+
+    @Test func extraItemsFollowTheBuiltinOnesAfterASeparator() {
+        let command = MenuItem(kind: .command(command: CustomCommand(name: "Example", script: "true")))
+        let config = AppConfig.makeDefault(homeDirectory: "/Users/me", apps: [], extraItems: [command])
+        #expect(config.items.last == command)
+        #expect(config.items.dropLast().last?.isSeparator == true)
+    }
+
+    @Test func commandsCanBeTakenOutWithoutTouchingTheRest() {
+        let command = MenuItem(kind: .command(command: CustomCommand(name: "Example", script: "true")))
+        let plain = AppConfig.makeDefault(homeDirectory: "/Users/me", apps: [])
+        var config = plain
+        config.items.insert(command, at: 2)
+        #expect(config.withoutCommands() == plain)
+    }
+
     @Test func roundTripsThroughJSON() throws {
         let config = AppConfig.makeDefault(homeDirectory: "/Users/me", apps: [])
         let decoded = try JSONDecoder().decode(AppConfig.self, from: JSONEncoder().encode(config))
@@ -191,5 +245,25 @@ struct AppConfigTests {
         #expect(reconciled.items.dropFirst().allSatisfy { !$0.isEnabled })
         #expect(reconciled.templates.count == FileTemplate.builtins.count)
         #expect(reconciled.templates.allSatisfy { !$0.isEnabled })
+    }
+}
+
+@Suite("Templates")
+struct FileTemplateTests {
+    /// Built-in names follow the app's language until the user renames them. Tests run in English.
+    @Test func builtinNamesAreShownUntilTheUserRenamesThem() throws {
+        var template = try #require(FileTemplate.builtins.first { $0.id == "builtin.text" })
+        #expect(template.displayName == "Text Document")
+        #expect(template.defaultFileName == "Untitled.txt")
+        template.name = "Notes"
+        template.baseName = "Draft"
+        #expect(template.displayName == "Notes")
+        #expect(template.defaultFileName == "Draft.txt")
+    }
+
+    @Test func aUserTemplateKeepsItsOwnName() {
+        let template = FileTemplate(name: "Text Document", fileExtension: "pages", baseName: "Letter", source: .text(content: ""))
+        #expect(template.displayName == "Text Document")
+        #expect(template.defaultFileName == "Letter.pages")
     }
 }

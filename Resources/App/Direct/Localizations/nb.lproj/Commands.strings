@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ mislyktes: %@";
+"exit code %d" = "avslutningskode %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Hjelpeskriptet fungerer bare i mappen som åpnes. Prøv på nytt uten å velge en annen mappe.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Hjelpeskriptet for kommandoer mangler i denne kopien av Right Shortcuts. Installer appen på nytt.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Egendefinerte kommandoer kjøres via et lite hjelpeskript som macOS oppbevarer i denne mappen. Klikk på Installer for å legge det til her.";
+"Install" = "Installer";
+"%@ finished" = "%@ er ferdig";
+"Script" = "Skript";
+"Run" = "Kjør";
+"Commands need a small helper installed once before they can run." = "Kommandoer trenger et lite hjelpeskript som må installeres én gang før de kan kjøres.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Kjøres med zsh i den gjeldende mappen. Markerte objekter sendes inn som \"$@\". $RS_DIR inneholder mappen, og $RS_PATHS har alle banene på hver sin linje.";
+"Update…" = "Oppdater…";
+"Install…" = "Installer…";
+"Command helper" = "Hjelpeskript for kommandoer";
+"Install Helper…" = "Installer hjelpeskript…";
+"Install Helper Again…" = "Installer hjelpeskript på nytt…";
+"Show Helper in Finder" = "Vis hjelpeskript i Finder";
+"Installed" = "Installert";
+"Needs an update" = "Må oppdateres";
+"Not installed" = "Ikke installert";
+"Custom commands" = "Egendefinerte kommandoer";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Shell-kommandoene dine kjøres via et lite skript som macOS oppbevarer i en mappe der bare du kan legge til noe. Right Shortcuts spør før skriptet legges der.";
+"Your custom commands need it before they can run." = "De egendefinerte kommandoene dine trenger det for å kunne kjøres.";
+"Custom Command…" = "Egendefinert kommando…";
+"New Command" = "Ny kommando";
+"Empty script" = "Tomt skript";
+"Runs your own shell script." = "Kjører ditt eget shell-skript.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Hjelpeskriptet svarte ikke. Installer det på nytt i innstillingene for Right Shortcuts.";
+"In the background" = "I bakgrunnen";
+"In a Terminal window" = "I et Terminal-vindu";

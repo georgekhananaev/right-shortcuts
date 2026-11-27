@@ -12,13 +12,13 @@ public enum CopyFormat: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .fullPath: "Full Path"
-        case .tildePath: "Path with ~"
-        case .name: "Name"
-        case .nameWithoutExtension: "Name Without Extension"
-        case .parentPath: "Enclosing Folder Path"
-        case .shellQuoted: "Path Quoted for Shell"
-        case .fileURL: "File URL"
+        case .fullPath: String(localized: "Full Path")
+        case .tildePath: String(localized: "Path with ~")
+        case .name: String(localized: "Name")
+        case .nameWithoutExtension: String(localized: "Name Without Extension")
+        case .parentPath: String(localized: "Enclosing Folder Path")
+        case .shellQuoted: String(localized: "Path Quoted for Shell")
+        case .fileURL: String(localized: "File URL")
         }
     }
 
@@ -78,6 +78,20 @@ public enum PathMatching {
             shared = Array(shared.prefix(length))
         }
         return "/" + shared.joined(separator: "/")
+    }
+
+    /// The folders to ask the user for so that every path is covered: a folder itself, or the
+    /// folder holding an item. Paths in different places share one question only when their
+    /// common folder lies inside the home folder, so nobody is asked for more than that.
+    public static func foldersToRequest(for paths: [String], isDirectory: (String) -> Bool, home: String) -> [String] {
+        let needed = paths.map { isDirectory($0) ? normalized($0) : (normalized($0) as NSString).deletingLastPathComponent }
+        let unique = needed.reduce(into: [String]()) { result, folder in
+            if !result.contains(folder) { result.append(folder) }
+        }
+        guard unique.count > 1, let shared = commonAncestor(of: unique) else { return unique }
+        if isPath(shared, inside: home) { return [shared] }
+        // A folder inside another one on the list needs no question of its own.
+        return unique.filter { folder in !unique.contains { $0 != folder && isPath(folder, inside: $0) } }
     }
 
     private static func normalized(_ path: String) -> String {
@@ -148,10 +162,10 @@ public enum FileNaming {
     /// A message describing why the name can't be used, or nil when it's fine.
     public static func problem(with name: String) -> String? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.isEmpty { return "Enter a name." }
-        if trimmed.contains("/") || trimmed.contains(":") { return "Names can’t contain “/” or “:”." }
-        if trimmed == "." || trimmed == ".." { return "Choose a different name." }
-        if trimmed.utf8.count > 255 { return "That name is too long." }
+        if trimmed.isEmpty { return String(localized: "Enter a name.") }
+        if trimmed.contains("/") || trimmed.contains(":") { return String(localized: "Names can’t contain “/” or “:”.") }
+        if trimmed == "." || trimmed == ".." { return String(localized: "Choose a different name.") }
+        if trimmed.utf8.count > 255 { return String(localized: "That name is too long.") }
         return nil
     }
 }

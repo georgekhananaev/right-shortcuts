@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ପାଥ୍ କପି ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ପାଥ୍ କପି ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ନାମ କପି ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ନାମ କପି ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଫାଇଲ୍‌ର ବିଷୟବସ୍ତୁ କପି ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ଫାଇଲ୍‌ର ବିଷୟବସ୍ତୁ କପି ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଫାଇଲ୍ ଏବେ ଚାଲିପାରିବ</string>
+			<key>other</key>
+			<string>%1$lldଟି ଫାଇଲ୍ ଏବେ ଚାଲିପାରିବ</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍‌କୁ ଲୁଚାଇ ଦିଆଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍‌କୁ ଲୁଚାଇ ଦିଆଗଲା</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ ପୁଣି ଦେଖାଯାଉଛି</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ ପୁଣି ଦେଖାଯାଉଛି</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ %2$@କୁ ମୁଭ୍ ହେଉଛି</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ %2$@କୁ ମୁଭ୍ ହେଉଛି</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ %2$@କୁ କପି ହେଉଛି</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ %2$@କୁ କପି ହେଉଛି</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ %2$@କୁ ମୁଭ୍ ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ %2$@କୁ ମୁଭ୍ ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ %2$@କୁ କପି ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ %2$@କୁ କପି ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ ଡିଲିଟ୍ ହେଉଛି</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ ଡିଲିଟ୍ ହେଉଛି</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ ଡିଲିଟ୍ ହୋଇଗଲା</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍ ଡିଲିଟ୍ ହୋଇଗଲା</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଆପଣ ବାଛିଥିବା ଗୋଟିଏ ଫୋଲ୍ଡର୍।</string>
+			<key>other</key>
+			<string>ଆପଣ ବାଛିଥିବା %1$lldଟି ଫୋଲ୍ଡର୍।</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଚାଲୁ</string>
+			<key>other</key>
+			<string>%1$lldଟି ଚାଲୁ</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଫୋଲ୍ଡର୍</string>
+			<key>other</key>
+			<string>%1$lldଟି ଫୋଲ୍ଡର୍</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>ଗୋଟିଏ ଆଇଟମ୍‌କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
+			<key>other</key>
+			<string>%1$lldଟି ଆଇଟମ୍‌କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ ଓ ଆହୁରି ଗୋଟିଏ</string>
+			<key>other</key>
+			<string>%1$@ ଓ ଆହୁରି %2$lldଟି</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

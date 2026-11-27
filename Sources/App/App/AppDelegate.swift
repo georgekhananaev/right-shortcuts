@@ -8,18 +8,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let loginItem = LoginItemController()
     private let access = AccessController()
     private lazy var runner = ActionRunner(model: model, access: access)
+    #if DIRECT_DOWNLOAD
+    private lazy var commandHelper = CommandHelperController(access: access)
+    private lazy var windows = WindowCoordinator(model: model, extensionController: extensionController,
+                                                 loginItem: loginItem, access: access, commandHelper: commandHelper)
+    #else
     private lazy var windows = WindowCoordinator(model: model, extensionController: extensionController,
                                                  loginItem: loginItem, access: access)
+    #endif
     private lazy var statusBar = StatusBarController(model: model, extensionController: extensionController, windows: windows)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Diagnostics.start()
+        #if DIRECT_DOWNLOAD
+        runner.commandHelper = commandHelper
+        #endif
         if let notice = model.startupNotice {
             Log.app.error("\(notice, privacy: .public)")
             ToastCenter.shared.show(notice, symbol: "exclamationmark.triangle.fill", style: .failure)
         }
         model.onMenuBarIconChange = { [weak self] in self?.statusBar.updateVisibility() }
         statusBar.updateVisibility()
+
+        #if DEBUG
+        if let pane = ScreenshotArguments.pane {
+            windows.showSettings(pane: pane)
+            return
+        }
+        #endif
 
         // A menu click launches the app with a URL event; only a launch by the user shows a window.
         let launchEvent = NSAppleEventManager.shared().currentAppleEvent
@@ -63,6 +79,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         extensionController.refresh()
         loginItem.refresh()
         access.refresh()
+        #if DIRECT_DOWNLOAD
+        commandHelper.refresh()
+        #endif
     }
 
     private static func fourCharacterCode(_ code: FourCharCode) -> String {

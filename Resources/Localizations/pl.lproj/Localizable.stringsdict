@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skopiowano %1$lld ścieżkę</string>
+			<key>few</key>
+			<string>Skopiowano %1$lld ścieżki</string>
+			<key>many</key>
+			<string>Skopiowano %1$lld ścieżek</string>
+			<key>other</key>
+			<string>Skopiowano %1$lld ścieżki</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skopiowano %1$lld nazwę</string>
+			<key>few</key>
+			<string>Skopiowano %1$lld nazwy</string>
+			<key>many</key>
+			<string>Skopiowano %1$lld nazw</string>
+			<key>other</key>
+			<string>Skopiowano %1$lld nazwy</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skopiowano zawartość %1$lld pliku</string>
+			<key>few</key>
+			<string>Skopiowano zawartość %1$lld plików</string>
+			<key>many</key>
+			<string>Skopiowano zawartość %1$lld plików</string>
+			<key>other</key>
+			<string>Skopiowano zawartość %1$lld pliku</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld plik można teraz uruchamiać</string>
+			<key>few</key>
+			<string>%1$lld pliki można teraz uruchamiać</string>
+			<key>many</key>
+			<string>%1$lld plików można teraz uruchamiać</string>
+			<key>other</key>
+			<string>%1$lld pliku można teraz uruchamiać</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Ukryto %1$lld rzecz</string>
+			<key>few</key>
+			<string>Ukryto %1$lld rzeczy</string>
+			<key>many</key>
+			<string>Ukryto %1$lld rzeczy</string>
+			<key>other</key>
+			<string>Ukryto %1$lld rzeczy</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<key>few</key>
+			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<key>many</key>
+			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<key>other</key>
+			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>few</key>
+			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>many</key>
+			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>other</key>
+			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>few</key>
+			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>many</key>
+			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<key>other</key>
+			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Przeniesiono %1$lld rzecz do folderu „%2$@”</string>
+			<key>few</key>
+			<string>Przeniesiono %1$lld rzeczy do folderu „%2$@”</string>
+			<key>many</key>
+			<string>Przeniesiono %1$lld rzeczy do folderu „%2$@”</string>
+			<key>other</key>
+			<string>Przeniesiono %1$lld rzeczy do folderu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skopiowano %1$lld rzecz do folderu „%2$@”</string>
+			<key>few</key>
+			<string>Skopiowano %1$lld rzeczy do folderu „%2$@”</string>
+			<key>many</key>
+			<string>Skopiowano %1$lld rzeczy do folderu „%2$@”</string>
+			<key>other</key>
+			<string>Skopiowano %1$lld rzeczy do folderu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Usuwanie %1$lld rzeczy</string>
+			<key>few</key>
+			<string>Usuwanie %1$lld rzeczy</string>
+			<key>many</key>
+			<string>Usuwanie %1$lld rzeczy</string>
+			<key>other</key>
+			<string>Usuwanie %1$lld rzeczy</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Usunięto %1$lld rzecz</string>
+			<key>few</key>
+			<string>Usunięto %1$lld rzeczy</string>
+			<key>many</key>
+			<string>Usunięto %1$lld rzeczy</string>
+			<key>other</key>
+			<string>Usunięto %1$lld rzeczy</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>W jednym wybranym folderze.</string>
+			<key>few</key>
+			<string>W %1$lld wybranych folderach.</string>
+			<key>many</key>
+			<string>W %1$lld wybranych folderach.</string>
+			<key>other</key>
+			<string>W %1$lld wybranych folderach.</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Włączone: %1$lld</string>
+			<key>few</key>
+			<string>Włączone: %1$lld</string>
+			<key>many</key>
+			<string>Włączone: %1$lld</string>
+			<key>other</key>
+			<string>Włączone: %1$lld</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld folder</string>
+			<key>few</key>
+			<string>%1$lld foldery</string>
+			<key>many</key>
+			<string>%1$lld folderów</string>
+			<key>other</key>
+			<string>%1$lld folderu</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Trwale usunąć %1$lld rzecz?</string>
+			<key>few</key>
+			<string>Trwale usunąć %1$lld rzeczy?</string>
+			<key>many</key>
+			<string>Trwale usunąć %1$lld rzeczy?</string>
+			<key>other</key>
+			<string>Trwale usunąć %1$lld rzeczy?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ i jeszcze %2$lld</string>
+			<key>few</key>
+			<string>%1$@ i jeszcze %2$lld</string>
+			<key>many</key>
+			<string>%1$@ i jeszcze %2$lld</string>
+			<key>other</key>
+			<string>%1$@ i jeszcze %2$lld</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

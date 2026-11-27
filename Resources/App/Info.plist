@@ -41,18 +41,6 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSAppleEventsUsageDescription</key>
-	<string>One of your custom commands wants to control another app.</string>
-	<key>NSDesktopFolderUsageDescription</key>
-	<string>One of your custom commands wants to use files in your Desktop folder.</string>
-	<key>NSDocumentsFolderUsageDescription</key>
-	<string>One of your custom commands wants to use files in your Documents folder.</string>
-	<key>NSDownloadsFolderUsageDescription</key>
-	<string>One of your custom commands wants to use files in your Downloads folder.</string>
-	<key>NSNetworkVolumesUsageDescription</key>
-	<string>One of your custom commands wants to use files on a network drive.</string>
-	<key>NSRemovableVolumesUsageDescription</key>
-	<string>One of your custom commands wants to use files on an external drive.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 George Khananaev</string>
 	<key>NSPrincipalClass</key>

@@ -3,6 +3,7 @@ import Foundation
 import RightShortcutsCore
 import Testing
 
+#if DIRECT_DOWNLOAD
 /// Runs a composed line the way the helper script does: with /bin/sh.
 private func shell(_ line: String) throws -> (status: Int32, output: String) {
     let process = Process()
@@ -117,6 +118,7 @@ struct HelperScriptTests {
         #expect(box.text("Scripts/Helper.scpt") == "version 2")
     }
 }
+#endif
 
 @Suite("Folder permissions")
 struct FolderGrantsTests {

@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Zkopírována %1$lld cesta</string>
+			<key>few</key>
+			<string>Zkopírovány %1$lld cesty</string>
+			<key>many</key>
+			<string>Zkopírováno %1$lld cesty</string>
+			<key>other</key>
+			<string>Zkopírováno %1$lld cest</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Zkopírován %1$lld název</string>
+			<key>few</key>
+			<string>Zkopírovány %1$lld názvy</string>
+			<key>many</key>
+			<string>Zkopírováno %1$lld názvu</string>
+			<key>other</key>
+			<string>Zkopírováno %1$lld názvů</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Zkopírován obsah %1$lld souboru</string>
+			<key>few</key>
+			<string>Zkopírován obsah %1$lld souborů</string>
+			<key>many</key>
+			<string>Zkopírován obsah %1$lld souboru</string>
+			<key>other</key>
+			<string>Zkopírován obsah %1$lld souborů</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld soubor lze nyní spouštět</string>
+			<key>few</key>
+			<string>%1$lld soubory lze nyní spouštět</string>
+			<key>many</key>
+			<string>%1$lld souboru lze nyní spouštět</string>
+			<key>other</key>
+			<string>%1$lld souborů lze nyní spouštět</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld položka je teď skrytá</string>
+			<key>few</key>
+			<string>%1$lld položky jsou teď skryté</string>
+			<key>many</key>
+			<string>%1$lld položky je teď skryto</string>
+			<key>other</key>
+			<string>%1$lld položek je teď skryto</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld položka je znovu viditelná</string>
+			<key>few</key>
+			<string>%1$lld položky jsou znovu viditelné</string>
+			<key>many</key>
+			<string>%1$lld položky je znovu viditelné</string>
+			<key>other</key>
+			<string>%1$lld položek je znovu viditelných</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Přesouvání %1$lld položky do složky „%2$@“</string>
+			<key>few</key>
+			<string>Přesouvání %1$lld položek do složky „%2$@“</string>
+			<key>many</key>
+			<string>Přesouvání %1$lld položky do složky „%2$@“</string>
+			<key>other</key>
+			<string>Přesouvání %1$lld položek do složky „%2$@“</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopírování %1$lld položky do složky „%2$@“</string>
+			<key>few</key>
+			<string>Kopírování %1$lld položek do složky „%2$@“</string>
+			<key>many</key>
+			<string>Kopírování %1$lld položky do složky „%2$@“</string>
+			<key>other</key>
+			<string>Kopírování %1$lld položek do složky „%2$@“</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld položka přesunuta do složky „%2$@“</string>
+			<key>few</key>
+			<string>%1$lld položky přesunuty do složky „%2$@“</string>
+			<key>many</key>
+			<string>%1$lld položky přesunuto do složky „%2$@“</string>
+			<key>other</key>
+			<string>%1$lld položek přesunuto do složky „%2$@“</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld položka zkopírována do složky „%2$@“</string>
+			<key>few</key>
+			<string>%1$lld položky zkopírovány do složky „%2$@“</string>
+			<key>many</key>
+			<string>%1$lld položky zkopírováno do složky „%2$@“</string>
+			<key>other</key>
+			<string>%1$lld položek zkopírováno do složky „%2$@“</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Mazání %1$lld položky</string>
+			<key>few</key>
+			<string>Mazání %1$lld položek</string>
+			<key>many</key>
+			<string>Mazání %1$lld položky</string>
+			<key>other</key>
+			<string>Mazání %1$lld položek</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld položka smazána</string>
+			<key>few</key>
+			<string>%1$lld položky smazány</string>
+			<key>many</key>
+			<string>%1$lld položky smazáno</string>
+			<key>other</key>
+			<string>%1$lld položek smazáno</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld vybraná složka.</string>
+			<key>few</key>
+			<string>%1$lld vybrané složky.</string>
+			<key>many</key>
+			<string>%1$lld vybrané složky.</string>
+			<key>other</key>
+			<string>%1$lld vybraných složek.</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld zapnutá</string>
+			<key>few</key>
+			<string>%1$lld zapnuté</string>
+			<key>many</key>
+			<string>%1$lld zapnuté</string>
+			<key>other</key>
+			<string>%1$lld zapnutých</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld složka</string>
+			<key>few</key>
+			<string>%1$lld složky</string>
+			<key>many</key>
+			<string>%1$lld složky</string>
+			<key>other</key>
+			<string>%1$lld složek</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Trvale smazat %1$lld položku?</string>
+			<key>few</key>
+			<string>Trvale smazat %1$lld položky?</string>
+			<key>many</key>
+			<string>Trvale smazat %1$lld položky?</string>
+			<key>other</key>
+			<string>Trvale smazat %1$lld položek?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ a %2$lld další</string>
+			<key>few</key>
+			<string>%1$@ a %2$lld další</string>
+			<key>many</key>
+			<string>%1$@ a %2$lld další</string>
+			<key>other</key>
+			<string>%1$@ a %2$lld dalších</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

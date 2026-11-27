@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ ha fallat: %@";
+"exit code %d" = "codi de sortida %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "L’auxiliar d’ordres només funciona a la carpeta que s’obre. Torna-ho a provar sense seleccionar-ne cap altra.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Aquesta còpia del Right Shortcuts no inclou l’auxiliar d’ordres. Torna a instal·lar l’app.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Les ordres personalitzades s’executen mitjançant un petit script auxiliar que el macOS guarda en aquesta carpeta. Fes clic a “Instal·la” per afegir-lo aquí.";
+"Install" = "Instal·la";
+"%@ finished" = "%@ ha acabat";
+"Script" = "Script";
+"Run" = "Executa";
+"Commands need a small helper installed once before they can run." = "Perquè les ordres es puguin executar, primer cal instal·lar un petit auxiliar, una sola vegada.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "S’executa amb zsh a la carpeta actual. Els ítems seleccionats arriben com a \"$@\". $RS_DIR conté la carpeta i $RS_PATHS, tots els camins, un per línia.";
+"Update…" = "Actualitza…";
+"Install…" = "Instal·la…";
+"Command helper" = "Auxiliar d’ordres";
+"Install Helper…" = "Instal·la l’auxiliar…";
+"Install Helper Again…" = "Torna a instal·lar l’auxiliar…";
+"Show Helper in Finder" = "Mostra l’auxiliar al Finder";
+"Installed" = "Instal·lat";
+"Needs an update" = "Cal actualitzar-lo";
+"Not installed" = "No instal·lat";
+"Custom commands" = "Ordres personalitzades";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Les teves ordres de shell s’executen mitjançant un petit script que el macOS guarda en una carpeta on només tu pots afegir coses. El Right Shortcuts et demana permís abans de posar-l’hi.";
+"Your custom commands need it before they can run." = "Les teves ordres personalitzades el necessiten per poder-se executar.";
+"Custom Command…" = "Ordre personalitzada…";
+"New Command" = "Nova ordre";
+"Empty script" = "Script buit";
+"Runs your own shell script." = "Executa el teu propi script de shell.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "L’auxiliar d’ordres no ha respost. Torna’l a instal·lar a la configuració del Right Shortcuts.";
+"In the background" = "En segon pla";
+"In a Terminal window" = "En una finestra del Terminal";

@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "הפקודה ״%1$@״ נכשלה: %2$@";
+"exit code %d" = "קוד יציאה %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "כלי העזר לפקודות פועל רק בתיקיה שנפתחת. יש לנסות שוב בלי לבחור תיקיה אחרת.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "כלי העזר לפקודות חסר בעותק הזה של Right Shortcuts. יש להתקין את היישום מחדש.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "פקודות מותאמות אישית פועלות באמצעות תסריט עזר קטן ש-macOS שומר בתיקיה זו. יש ללחוץ על ״התקנה״ כדי להוסיף אותו לכאן.";
+"Install" = "התקנה";
+"%@ finished" = "הפקודה ״%@״ הסתיימה";
+"Script" = "תסריט";
+"Run" = "הרצה";
+"Commands need a small helper installed once before they can run." = "כדי שפקודות יוכלו לפעול, יש להתקין פעם אחת כלי עזר קטן.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "התסריט מופעל באמצעות zsh בתיקיה הנוכחית. הפריטים שנבחרו מועברים בתור \"$@\". המשתנה $RS_DIR מכיל את התיקיה, והמשתנה $RS_PATHS מפרט כל נתיב בשורה נפרדת.";
+"Update…" = "עדכון…";
+"Install…" = "התקנה…";
+"Command helper" = "כלי העזר לפקודות";
+"Install Helper…" = "התקנת כלי העזר…";
+"Install Helper Again…" = "התקנת כלי העזר מחדש…";
+"Show Helper in Finder" = "הצגת כלי העזר ב-Finder";
+"Installed" = "מותקן";
+"Needs an update" = "נדרש עדכון";
+"Not installed" = "לא מותקן";
+"Custom commands" = "פקודות מותאמות אישית";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "פקודות המעטפת שלך פועלות באמצעות תסריט קטן ש-macOS שומר בתיקיה שרק לך יש אפשרות להוסיף אליה פריטים. לפני שהתסריט יועבר לשם, Right Shortcuts יבקש את אישורך.";
+"Your custom commands need it before they can run." = "הפקודות המותאמות אישית שלך זקוקות לו כדי לפעול.";
+"Custom Command…" = "פקודה מותאמת אישית…";
+"New Command" = "פקודה חדשה";
+"Empty script" = "תסריט ריק";
+"Runs your own shell script." = "הרצת תסריט מעטפת משלך.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "כלי העזר לפקודות לא הגיב. יש להתקין אותו מחדש בהגדרות של Right Shortcuts.";
+"In the background" = "ברקע";
+"In a Terminal window" = "בחלון של המסוף";

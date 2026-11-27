@@ -25,7 +25,7 @@ public struct FileTemplate: Codable, Identifiable, Hashable, Sendable {
         id: String = UUID().uuidString,
         name: String,
         fileExtension: String,
-        baseName: String = "Untitled",
+        baseName: String = FileTemplate.defaultBaseName,
         symbol: String = "doc",
         isEnabled: Bool = true,
         source: Source,
@@ -47,10 +47,21 @@ public struct FileTemplate: Codable, Identifiable, Hashable, Sendable {
         if case .text = source { true } else { false }
     }
 
-    public var defaultFileName: String {
-        FileNaming.fileName(base: baseName, pathExtension: fileExtension)
+    /// The name to show. A built-in template the user hasn't renamed follows the app's language.
+    public var displayName: String {
+        Self.builtins.contains { $0.id == id && $0.name == name } ? Localized.text(name) : name
     }
 
+    /// The file name without extension to show and use. The untouched default follows the app's language.
+    public var displayBaseName: String {
+        baseName == Self.defaultBaseName ? String(localized: "Untitled") : baseName
+    }
+
+    public var defaultFileName: String {
+        FileNaming.fileName(base: displayBaseName, pathExtension: fileExtension)
+    }
+
+    public static let defaultBaseName = "Untitled"
     static let builtinPrefix = "builtin."
 }
 

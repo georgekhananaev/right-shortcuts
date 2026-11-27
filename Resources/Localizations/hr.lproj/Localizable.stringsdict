@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopirana je %1$lld putanja</string>
+			<key>few</key>
+			<string>Kopirane su %1$lld putanje</string>
+			<key>other</key>
+			<string>Kopirano je %1$lld putanja</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopiran je %1$lld naziv</string>
+			<key>few</key>
+			<string>Kopirana su %1$lld naziva</string>
+			<key>other</key>
+			<string>Kopirano je %1$lld naziva</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopiran je sadržaj %1$lld datoteke</string>
+			<key>few</key>
+			<string>Kopiran je sadržaj %1$lld datoteke</string>
+			<key>other</key>
+			<string>Kopiran je sadržaj %1$lld datoteka</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld datoteka sada se može pokrenuti</string>
+			<key>few</key>
+			<string>%1$lld datoteke sada se mogu pokrenuti</string>
+			<key>other</key>
+			<string>%1$lld datoteka sada se može pokrenuti</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld stavka sada je skrivena</string>
+			<key>few</key>
+			<string>%1$lld stavke sada su skrivene</string>
+			<key>other</key>
+			<string>%1$lld stavki sada je skriveno</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld stavka ponovno je vidljiva</string>
+			<key>few</key>
+			<string>%1$lld stavke ponovno su vidljive</string>
+			<key>other</key>
+			<string>%1$lld stavki ponovno je vidljivo</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Premještanje %1$lld stavke u mapu „%2$@”</string>
+			<key>few</key>
+			<string>Premještanje %1$lld stavke u mapu „%2$@”</string>
+			<key>other</key>
+			<string>Premještanje %1$lld stavki u mapu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopiranje %1$lld stavke u mapu „%2$@”</string>
+			<key>few</key>
+			<string>Kopiranje %1$lld stavke u mapu „%2$@”</string>
+			<key>other</key>
+			<string>Kopiranje %1$lld stavki u mapu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld stavka premještena je u mapu „%2$@”</string>
+			<key>few</key>
+			<string>%1$lld stavke premještene su u mapu „%2$@”</string>
+			<key>other</key>
+			<string>%1$lld stavki premješteno je u mapu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld stavka kopirana je u mapu „%2$@”</string>
+			<key>few</key>
+			<string>%1$lld stavke kopirane su u mapu „%2$@”</string>
+			<key>other</key>
+			<string>%1$lld stavki kopirano je u mapu „%2$@”</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Brisanje %1$lld stavke</string>
+			<key>few</key>
+			<string>Brisanje %1$lld stavke</string>
+			<key>other</key>
+			<string>Brisanje %1$lld stavki</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Obrisana je %1$lld stavka</string>
+			<key>few</key>
+			<string>Obrisane su %1$lld stavke</string>
+			<key>other</key>
+			<string>Obrisano je %1$lld stavki</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld mapa koju ste odabrali.</string>
+			<key>few</key>
+			<string>%1$lld mape koje ste odabrali.</string>
+			<key>other</key>
+			<string>%1$lld mapa koje ste odabrali.</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Uključeno: %1$lld</string>
+			<key>few</key>
+			<string>Uključeno: %1$lld</string>
+			<key>other</key>
+			<string>Uključeno: %1$lld</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld mapa</string>
+			<key>few</key>
+			<string>%1$lld mape</string>
+			<key>other</key>
+			<string>%1$lld mapa</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Želite li trajno obrisati %1$lld stavku?</string>
+			<key>few</key>
+			<string>Želite li trajno obrisati %1$lld stavke?</string>
+			<key>other</key>
+			<string>Želite li trajno obrisati %1$lld stavki?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ i još %2$lld</string>
+			<key>few</key>
+			<string>%1$@ i još %2$lld</string>
+			<key>other</key>
+			<string>%1$@ i još %2$lld</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

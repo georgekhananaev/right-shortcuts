@@ -3,24 +3,20 @@ import Observation
 import RightShortcutsActions
 import RightShortcutsCore
 
-/// What the sandbox lets the app do, and the questions that widen it: which folders it may
-/// work in, and whether it may run custom commands.
+/// What the sandbox lets the app do, and the questions that widen it: which folders it may work in.
 @MainActor
 @Observable
 final class AccessController {
     enum Problem: LocalizedError {
         case notCovered(needed: String, chosen: String)
-        case wrongScriptsFolder
-        case helperUnavailable
+        case wholeDisk
 
         var errorDescription: String? {
             switch self {
             case .notCovered(let needed, let chosen):
-                "“\(chosen)” doesn’t include “\(needed)”, so nothing was changed."
-            case .wrongScriptsFolder:
-                "The command helper only works in the folder that opens. Try again without choosing another folder."
-            case .helperUnavailable:
-                "The command helper is missing from this copy of Right Shortcuts. Install the app again."
+                String(localized: "“\(chosen)” doesn’t include “\(needed)”, so nothing was changed.")
+            case .wholeDisk:
+                String(localized: "Right Shortcuts doesn’t work with the startup disk as a whole. Choose your home folder or another folder instead.")
             }
         }
     }
@@ -29,10 +25,15 @@ final class AccessController {
     private(set) var folders: [String] = []
     /// Allowed folders that can't be reached right now, such as on a drive that isn't connected.
     private(set) var unavailableFolders: [String] = []
-    private(set) var helperState: HelperScript.State = .missing
+
+    #if DIRECT_DOWNLOAD
+    /// Whether the command helper is installed. The Finder extension needs to know.
+    @ObservationIgnored var canRunCommands = false {
+        didSet { if canRunCommands != oldValue { update() } }
+    }
+    #endif
 
     @ObservationIgnored private let grants = FolderGrants()
-    @ObservationIgnored private let helper = AccessController.makeHelper()
     @ObservationIgnored private var published = SharedFiles.hostAccess.load()
 
     init() {
@@ -45,9 +46,10 @@ final class AccessController {
         }
     }
 
-    var worksEverywhere: Bool { grants.covers("/") }
+    /// Whether the home folder, and so Desktop, Documents, Downloads and the rest, is allowed.
+    var coversHomeFolder: Bool { grants.covers(UserHome.path) }
 
-    /// Looks again at drives that came or went and at the installed helper.
+    /// Looks again at drives that came or went.
     func refresh() {
         grants.refresh()
         update()
@@ -55,20 +57,23 @@ final class AccessController {
 
     // MARK: - Folders
 
-    /// From settings: asks for the whole disk, which covers every folder and drive in one step.
-    func allowEverywhere() {
-        attempt {
-            try requestAccess(covering: [], startingAt: "/", forFinderClick: false,
-                              message: "Choose your disk to let Right Shortcuts work in every folder. "
-                                  + "It only touches files when you pick one of its menu items.")
+    /// From settings: asks for the home folder, which covers the user's own folders in one step.
+    func allowHomeFolder() {
+        ToastCenter.shared.reportingFailure {
+            try requestAccess(
+                covering: [], startingAt: UserHome.path, forFinderClick: false,
+                message: String(localized: "Click Allow to let Right Shortcuts work in your home folder: Desktop, Documents, Downloads and everything else in it. It only touches files when you pick one of its menu items.")
+            )
         }
     }
 
     /// From settings: asks for one more folder of the user's choice.
     func allowAnotherFolder() {
-        attempt {
-            try requestAccess(covering: [], startingAt: UserHome.path, forFinderClick: false,
-                              message: "Choose a folder Right Shortcuts may work in, including everything inside it.")
+        ToastCenter.shared.reportingFailure {
+            try requestAccess(
+                covering: [], startingAt: UserHome.path, forFinderClick: false,
+                message: String(localized: "Choose a folder Right Shortcuts may work in, including everything inside it.")
+            )
         }
     }
 
@@ -88,29 +93,32 @@ final class AccessController {
         }
     }
 
-    /// After a click in Finder: makes sure the app may work on `paths`, asking for the folder
-    /// that holds them when it may not yet.
+    /// After a click in Finder: makes sure the app may work on `paths`, asking for the folders
+    /// that hold them when it may not yet.
     /// - Throws: `CancellationError` if the user closed the picker, or the reason it didn't help.
     func ensureAccess(to paths: [String]) throws {
         let missing = paths.filter { !grants.covers($0) }
-        guard let first = missing.first, var start = PathMatching.commonAncestor(of: missing) else { return }
-        // Ask for no more than the action needs: the folder itself, or the one holding the file.
-        if !FileOperations.isFolder(start) { start = (start as NSString).deletingLastPathComponent }
-        let name = FileManager.default.displayName(atPath: first)
-        try requestAccess(
-            covering: missing,
-            startingAt: start,
-            forFinderClick: true,
-            message: "Right Shortcuts needs your permission to work with “\(name)”. Allow this folder, "
-                + "or choose your disk in the sidebar to allow every folder at once."
-        )
+        let requests = PathMatching.foldersToRequest(for: missing, isDirectory: FileOperations.isFolder, home: UserHome.path)
+        for folder in requests {
+            // An earlier answer may already cover this one.
+            let waiting = missing.filter { PathMatching.isPath($0, inside: folder) && !grants.covers($0) }
+            guard let first = waiting.first else { continue }
+            let name = FileManager.default.displayName(atPath: first)
+            try requestAccess(
+                covering: waiting, startingAt: folder, forFinderClick: true,
+                message: String(localized: "Right Shortcuts needs your permission to work with “\(name)”. Click Allow to let it use this folder.")
+            )
+        }
     }
 
     private func requestAccess(covering paths: [String], startingAt start: String, forFinderClick: Bool,
                                message: String) throws {
-        let panel = Panels.folderPicker(message: message, prompt: "Allow",
+        // The app never asks for the startup disk as a whole, and doesn't take it when offered.
+        guard start != "/" else { throw Problem.wholeDisk }
+        let panel = Panels.folderPicker(message: message, prompt: String(localized: "Allow"),
                                         startingAt: URL(fileURLWithPath: start, isDirectory: true))
         guard let chosen = Panels.run(panel, forFinderClick: forFinderClick) else { throw CancellationError() }
+        guard chosen.standardizedFileURL.path != "/" else { throw Problem.wholeDisk }
 
         try grants.add(chosen)
         update()
@@ -120,75 +128,33 @@ final class AccessController {
         }
     }
 
-    // MARK: - Command helper
-
-    /// The folder macOS runs this app's scripts from.
-    var scriptsFolder: URL? { helper?.installed.deletingLastPathComponent() }
-
-    /// After a click in Finder: the helper, ready to run commands. Asks to install it first when needed.
-    func ensureHelper() throws -> HelperScript {
-        guard let helper else { throw Problem.helperUnavailable }
-        if helper.state != .installed { try installHelper(forFinderClick: true) }
-        return helper
-    }
-
-    /// Shows the scripts folder and installs the helper there once the user agrees.
-    /// macOS only lets an app add scripts to that folder with the user's say-so.
-    private func installHelper(forFinderClick: Bool) throws {
-        guard let helper, let folder = scriptsFolder else { throw Problem.helperUnavailable }
-        let panel = Panels.folderPicker(
-            message: "Custom commands run through a small helper script that macOS keeps in this folder. "
-                + "Click Install to add it here.",
-            prompt: "Install",
-            startingAt: folder
-        )
-        guard let chosen = Panels.run(panel, forFinderClick: forFinderClick) else { throw CancellationError() }
-        guard chosen.standardizedFileURL.path == folder.standardizedFileURL.path else { throw Problem.wrongScriptsFolder }
-
-        try helper.install()
-        update()
-    }
-
-    /// For buttons in settings: installs the helper and shows what went wrong, if anything.
-    func installHelperFromSettings() {
-        attempt { try installHelper(forFinderClick: false) }
-    }
-
-    /// Runs a step the user started from settings. Closing the picker is not a problem worth reporting.
-    private func attempt(_ step: () throws -> Void) {
-        do {
-            try step()
-        } catch is CancellationError {
-            return
-        } catch {
-            Log.app.error("Access change failed: \(error.localizedDescription, privacy: .public)")
-            ToastCenter.shared.show(error.localizedDescription, symbol: "exclamationmark.triangle.fill", style: .failure)
-        }
-    }
-
-    /// The names of the standard folders a cloud service keeps in sync. Finder shows no
-    /// extension menus in those, which is worth telling the user before they wonder.
+    /// The names of the standard folders a cloud service keeps in sync, as Finder shows them.
+    /// Finder shows no extension menus in those, which is worth telling the user before they wonder.
     static func cloudSyncedHomeFolders() -> [String] {
-        ["Desktop", "Documents"].filter { CloudFolders.isSynced((UserHome.path as NSString).appendingPathComponent($0)) }
+        ["Desktop", "Documents"]
+            .map { (UserHome.path as NSString).appendingPathComponent($0) }
+            .filter(CloudFolders.isSynced)
+            .map(FileManager.default.displayName(atPath:))
     }
 
     // MARK: - Plumbing
-
-    private static func makeHelper() -> HelperScript? {
-        guard let bundled = Bundle.main.url(forResource: "CommandHelper", withExtension: "txt"),
-              let folder = try? FileManager.default.url(for: .applicationScriptsDirectory, in: .userDomainMask,
-                                                        appropriateFor: nil, create: true) else { return nil }
-        // The bundled copy is plain text so no build tool compiles it; macOS runs it as an AppleScript once installed.
-        return HelperScript(bundled: bundled, installed: folder.appendingPathComponent("Right Shortcuts Commands.applescript"))
-    }
 
     /// Refreshes what the interface shows and tells the Finder extension when something changed.
     private func update() {
         folders = grants.folders
         unavailableFolders = grants.unavailableFolders
-        helperState = helper?.state ?? .missing
+        #if DEBUG
+        if ScreenshotArguments.pane != nil {
+            folders = ScreenshotArguments.sampleFolders
+            return
+        }
+        #endif
 
-        let current = HostAccess(folders: grants.availableFolders, canRunCommands: helperState == .installed)
+        #if DIRECT_DOWNLOAD
+        let current = HostAccess(folders: grants.availableFolders, canRunCommands: canRunCommands)
+        #else
+        let current = HostAccess(folders: grants.availableFolders)
+        #endif
         guard current != published else { return }
         do {
             try SharedFiles.hostAccess.save(current)

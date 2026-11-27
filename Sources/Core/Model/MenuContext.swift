@@ -17,19 +17,19 @@ public enum MenuContext: String, Codable, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .files: "Files"
-        case .folders: "Folders"
-        case .background: "Background"
-        case .toolbar: "Toolbar"
+        case .files: String(localized: "Files")
+        case .folders: String(localized: "Folders")
+        case .background: String(localized: "Background")
+        case .toolbar: String(localized: "Toolbar")
         }
     }
 
     public var explanation: String {
         switch self {
-        case .files: "When you right-click a file"
-        case .folders: "When you right-click a folder"
-        case .background: "When you right-click empty space in a window"
-        case .toolbar: "In the Right Shortcuts toolbar button"
+        case .files: String(localized: "When you right-click a file")
+        case .folders: String(localized: "When you right-click a folder")
+        case .background: String(localized: "When you right-click empty space in a window")
+        case .toolbar: String(localized: "In the Right Shortcuts toolbar button")
         }
     }
 

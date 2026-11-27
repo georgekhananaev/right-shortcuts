@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ failed: %@";
+"exit code %d" = "exit code %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "The command helper only works in the folder that opens. Try again without choosing another folder.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "The command helper is missing from this copy of Right Shortcuts. Install the app again.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here.";
+"Install" = "Install";
+"%@ finished" = "%@ finished";
+"Script" = "Script";
+"Run" = "Run";
+"Commands need a small helper installed once before they can run." = "Commands need a small helper installed once before they can run.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line.";
+"Update…" = "Update…";
+"Install…" = "Install…";
+"Command helper" = "Command helper";
+"Install Helper…" = "Install Helper…";
+"Install Helper Again…" = "Install Helper Again…";
+"Show Helper in Finder" = "Show Helper in Finder";
+"Installed" = "Installed";
+"Needs an update" = "Needs an update";
+"Not installed" = "Not installed";
+"Custom commands" = "Custom commands";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there.";
+"Your custom commands need it before they can run." = "Your custom commands need it before they can run.";
+"Custom Command…" = "Custom Command…";
+"New Command" = "New Command";
+"Empty script" = "Empty script";
+"Runs your own shell script." = "Runs your own shell script.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "The command helper didn’t answer. Install it again in Right Shortcuts settings.";
+"In the background" = "In the background";
+"In a Terminal window" = "In a Terminal window";

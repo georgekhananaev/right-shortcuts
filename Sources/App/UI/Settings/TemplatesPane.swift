@@ -86,7 +86,7 @@ struct TemplatesPane: View {
             importError = nil
             editing = EditTarget(id: template.id)
         } catch {
-            importError = "Couldn’t add “\(url.lastPathComponent)”: \(error.localizedDescription)"
+            importError = String(localized: "Couldn’t add “\(url.lastPathComponent)”: \(error.localizedDescription)")
         }
     }
 
@@ -106,7 +106,7 @@ private struct TemplateRow: View {
             HStack(spacing: 12) {
                 FileTypeIcon(fileExtension: template.fileExtension, size: 30)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(template.name)
+                    Text(template.displayName)
                         .fontWeight(.medium)
                     Text("Creates \(template.defaultFileName)")
                         .font(.caption)
@@ -120,8 +120,8 @@ private struct TemplateRow: View {
             }
             .buttonStyle(.borderless)
             .help("Edit")
-            .accessibilityLabel("Edit \(template.name)")
-            Toggle("Show \(template.name)", isOn: $template.isEnabled)
+            .accessibilityLabel("Edit \(template.displayName)")
+            Toggle("Show \(template.displayName)", isOn: $template.isEnabled)
                 .toggleStyle(.switch)
                 .controlSize(.small)
                 .labelsHidden()
@@ -150,7 +150,7 @@ private struct TemplateEditor: View {
             HStack(spacing: 14) {
                 FileTypeIcon(fileExtension: draft.fileExtension, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(draft.name.isEmpty ? "Template" : draft.name)
+                    Text(draft.name.isEmpty ? String(localized: "Template") : draft.displayName)
                         .font(.system(size: 18, weight: .semibold))
                     Text("New files are named \(draft.defaultFileName)")
                         .foregroundStyle(.secondary)
@@ -161,12 +161,12 @@ private struct TemplateEditor: View {
 
             Form {
                 Section {
-                    TextField("Menu title", text: $draft.name)
-                    TextField("File name", text: $draft.baseName)
+                    TextField("Menu title", text: shownText(\.name, as: \.displayName))
+                    TextField("File name", text: shownText(\.baseName, as: \.displayBaseName))
                     if draft.isTextBased {
                         TextField("Extension", text: $draft.fileExtension)
                     } else {
-                        LabeledContent("Extension", value: draft.fileExtension.isEmpty ? "None" : draft.fileExtension)
+                        LabeledContent("Extension", value: draft.fileExtension.isEmpty ? String(localized: "None") : draft.fileExtension)
                     }
                     Toggle("Make the file executable", isOn: $draft.makesExecutable)
                 }
@@ -212,6 +212,12 @@ private struct TemplateEditor: View {
     private var isInvalid: Bool {
         draft.name.trimmingCharacters(in: .whitespaces).isEmpty
             || FileNaming.problem(with: draft.defaultFileName) != nil
+    }
+
+    /// Shows a built-in name in the user's language until they type their own.
+    private func shownText(_ stored: WritableKeyPath<FileTemplate, String>,
+                           as shown: KeyPath<FileTemplate, String>) -> Binding<String> {
+        Binding(get: { draft[keyPath: shown] }, set: { draft[keyPath: stored] = $0 })
     }
 
     private var symbolBinding: Binding<String?> {

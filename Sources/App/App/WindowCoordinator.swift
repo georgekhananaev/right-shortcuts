@@ -1,4 +1,5 @@
 import AppKit
+import RightShortcutsCore
 import SwiftUI
 
 /// Owns the settings and onboarding windows. The Dock icon shows only while one is open.
@@ -11,6 +12,18 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     private var settingsWindow: NSWindow?
     private var onboardingWindow: NSWindow?
 
+    #if DIRECT_DOWNLOAD
+    private let commandHelper: CommandHelperController
+
+    init(model: AppModel, extensionController: ExtensionController, loginItem: LoginItemController,
+         access: AccessController, commandHelper: CommandHelperController) {
+        self.model = model
+        self.extensionController = extensionController
+        self.loginItem = loginItem
+        self.access = access
+        self.commandHelper = commandHelper
+    }
+    #else
     init(model: AppModel, extensionController: ExtensionController, loginItem: LoginItemController,
          access: AccessController) {
         self.model = model
@@ -18,6 +31,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
         self.loginItem = loginItem
         self.access = access
     }
+    #endif
 
     /// The window to show when the user opens the app: the welcome flow until it is done, then settings.
     func showMainWindow() {
@@ -65,7 +79,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             style: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
         )
         window.contentMinSize = NSSize(width: 860, height: 580)
-        window.title = "Right Shortcuts"
+        window.title = AppIdentity.displayName
         window.toolbarStyle = .unified
         window.toolbar = NSToolbar(identifier: "settings")
         window.titleVisibility = .hidden
@@ -79,7 +93,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             size: NSSize(width: 620, height: 540),
             style: [.titled, .closable, .fullSizeContentView]
         )
-        window.title = "Welcome to Right Shortcuts"
+        window.title = String(localized: "Welcome to Right Shortcuts")
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -92,6 +106,9 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             .environment(extensionController)
             .environment(loginItem)
             .environment(access)
+            #if DIRECT_DOWNLOAD
+            .environment(commandHelper)
+            #endif
         let controller = NSHostingController(rootView: root)
         // The window owns its size. Letting SwiftUI report a minimum size makes lists claim
         // the height of all their rows, which pushes the content out of the window.

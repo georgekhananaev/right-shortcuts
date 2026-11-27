@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ ವಿಫಲವಾಗಿದೆ: %@";
+"exit code %d" = "ಎಕ್ಸಿಟ್ ಕೋಡ್ %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "ಕಮಾಂಡ್ ಹೆಲ್ಪರ್ ತಾನಾಗಿ ತೆರೆಯುವ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಬೇರೆ ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts ನ ಈ ಪ್ರತಿಯಲ್ಲಿ ಕಮಾಂಡ್ ಹೆಲ್ಪರ್ ಇಲ್ಲ. ಆ್ಯಪ್ ಅನ್ನು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "ಕಸ್ಟಮ್ ಕಮಾಂಡ್‌ಗಳು ಒಂದು ಚಿಕ್ಕ ಹೆಲ್ಪರ್ ಸ್ಕ್ರಿಪ್ಟ್ ಮೂಲಕ ರನ್ ಆಗುತ್ತವೆ; macOS ಅದನ್ನು ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಲು “ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ” ಕ್ಲಿಕ್ ಮಾಡಿ.";
+"Install" = "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ";
+"%@ finished" = "%@ ಪೂರ್ಣಗೊಂಡಿದೆ";
+"Script" = "ಸ್ಕ್ರಿಪ್ಟ್";
+"Run" = "ರನ್ ಮಾಡಿ";
+"Commands need a small helper installed once before they can run." = "ಕಮಾಂಡ್‌ಗಳು ರನ್ ಆಗುವ ಮೊದಲು ಒಂದು ಚಿಕ್ಕ ಹೆಲ್ಪರ್ ಅನ್ನು ಒಮ್ಮೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕು.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "ಪ್ರಸ್ತುತ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ zsh ಮೂಲಕ ರನ್ ಆಗುತ್ತದೆ. ಆಯ್ಕೆಮಾಡಿದ ಐಟಂಗಳು \"$@\" ಆಗಿ ಬರುತ್ತವೆ. $RS_DIR ನಲ್ಲಿ ಫೋಲ್ಡರ್ ಇರುತ್ತದೆ ಮತ್ತು $RS_PATHS ನಲ್ಲಿ ಪ್ರತಿ ಪಥ ತನ್ನದೇ ಸಾಲಿನಲ್ಲಿ ಇರುತ್ತದೆ.";
+"Update…" = "ಅಪ್‌ಡೇಟ್ ಮಾಡಿ…";
+"Install…" = "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ…";
+"Command helper" = "ಕಮಾಂಡ್ ಹೆಲ್ಪರ್";
+"Install Helper…" = "ಹೆಲ್ಪರ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ…";
+"Install Helper Again…" = "ಹೆಲ್ಪರ್ ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ…";
+"Show Helper in Finder" = "ಹೆಲ್ಪರ್ ಅನ್ನು Finder ನಲ್ಲಿ ತೋರಿಸಿ";
+"Installed" = "ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ";
+"Needs an update" = "ಅಪ್‌ಡೇಟ್ ಬೇಕಾಗಿದೆ";
+"Not installed" = "ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ";
+"Custom commands" = "ಕಸ್ಟಮ್ ಕಮಾಂಡ್‌ಗಳು";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ನಿಮ್ಮ ಶೆಲ್ ಕಮಾಂಡ್‌ಗಳು ಒಂದು ಚಿಕ್ಕ ಸ್ಕ್ರಿಪ್ಟ್ ಮೂಲಕ ರನ್ ಆಗುತ್ತವೆ. macOS ಅದನ್ನು ನೀವು ಮಾತ್ರ ಏನನ್ನಾದರೂ ಸೇರಿಸಬಹುದಾದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದನ್ನು ಅಲ್ಲಿ ಇಡುವ ಮೊದಲು Right Shortcuts ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.";
+"Your custom commands need it before they can run." = "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಕಮಾಂಡ್‌ಗಳು ರನ್ ಆಗಲು ಇದು ಬೇಕು.";
+"Custom Command…" = "ಕಸ್ಟಮ್ ಕಮಾಂಡ್…";
+"New Command" = "ಹೊಸ ಕಮಾಂಡ್";
+"Empty script" = "ಖಾಲಿ ಸ್ಕ್ರಿಪ್ಟ್";
+"Runs your own shell script." = "ನಿಮ್ಮದೇ ಶೆಲ್ ಸ್ಕ್ರಿಪ್ಟ್ ಅನ್ನು ರನ್ ಮಾಡುತ್ತದೆ.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "ಕಮಾಂಡ್ ಹೆಲ್ಪರ್ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ. Right Shortcuts ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.";
+"In the background" = "ಹಿನ್ನೆಲೆಯಲ್ಲಿ";
+"In a Terminal window" = "Terminal ವಿಂಡೋದಲ್ಲಿ";

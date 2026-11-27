@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ a eșuat: %@";
+"exit code %d" = "cod de ieșire %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Utilitarul pentru comenzi funcționează doar în dosarul care se deschide. Încercați din nou, fără a alege alt dosar.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Utilitarul pentru comenzi lipsește din această copie a aplicației Right Shortcuts. Instalați din nou aplicația.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Comenzile personalizate rulează printr-un mic script utilitar, pe care macOS îl păstrează în acest dosar. Faceți clic pe Instalați pentru a-l adăuga aici.";
+"Install" = "Instalați";
+"%@ finished" = "%@ s-a încheiat";
+"Script" = "Script";
+"Run" = "Rulare";
+"Commands need a small helper installed once before they can run." = "Pentru a putea rula, comenzile au nevoie de un mic utilitar, care se instalează o singură dată.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Rulează cu zsh în dosarul curent. Articolele selectate sosesc ca \"$@\". $RS_DIR conține dosarul, iar $RS_PATHS listează fiecare cale pe o linie separată.";
+"Update…" = "Actualizați…";
+"Install…" = "Instalați…";
+"Command helper" = "Utilitar pentru comenzi";
+"Install Helper…" = "Instalați utilitarul…";
+"Install Helper Again…" = "Reinstalați utilitarul…";
+"Show Helper in Finder" = "Afișați utilitarul în Finder";
+"Installed" = "Instalat";
+"Needs an update" = "Necesită actualizare";
+"Not installed" = "Neinstalat";
+"Custom commands" = "Comenzi personalizate";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Comenzile dvs. shell rulează printr-un mic script, pe care macOS îl păstrează într-un dosar în care doar dvs. puteți adăuga fișiere. Right Shortcuts vă întreabă înainte de a-l pune acolo.";
+"Your custom commands need it before they can run." = "Comenzile dvs. personalizate au nevoie de el pentru a putea rula.";
+"Custom Command…" = "Comandă personalizată…";
+"New Command" = "Comandă nouă";
+"Empty script" = "Script gol";
+"Runs your own shell script." = "Rulează propriul dvs. script shell.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Utilitarul pentru comenzi nu a răspuns. Instalați-l din nou din configurările Right Shortcuts.";
+"In the background" = "În fundal";
+"In a Terminal window" = "Într-o fereastră Terminal";

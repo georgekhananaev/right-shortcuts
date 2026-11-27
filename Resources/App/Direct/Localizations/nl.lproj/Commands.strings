@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ is mislukt: %@";
+"exit code %d" = "exitcode %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Het hulpscript werkt alleen in de map die wordt geopend. Probeer het opnieuw zonder een andere map te kiezen.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Het hulpscript ontbreekt in deze kopie van Right Shortcuts. Installeer de app opnieuw.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Aangepaste commando’s worden uitgevoerd via een klein hulpscript dat macOS in deze map bewaart. Klik op ‘Installeer’ om het hier toe te voegen.";
+"Install" = "Installeer";
+"%@ finished" = "%@ is voltooid";
+"Script" = "Script";
+"Run" = "Uitvoeren";
+"Commands need a small helper installed once before they can run." = "Commando’s werken pas nadat er eenmalig een klein hulpscript is geïnstalleerd.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Wordt met zsh uitgevoerd in de huidige map. Geselecteerde onderdelen komen binnen als \"$@\". $RS_DIR bevat de map en $RS_PATHS bevat alle paden, elk op een eigen regel.";
+"Update…" = "Werk bij…";
+"Install…" = "Installeer…";
+"Command helper" = "Hulpscript voor commando’s";
+"Install Helper…" = "Installeer hulpscript…";
+"Install Helper Again…" = "Installeer hulpscript opnieuw…";
+"Show Helper in Finder" = "Toon hulpscript in Finder";
+"Installed" = "Geïnstalleerd";
+"Needs an update" = "Update nodig";
+"Not installed" = "Niet geïnstalleerd";
+"Custom commands" = "Aangepaste commando’s";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Je shellcommando’s worden uitgevoerd via een klein script dat macOS bewaart in een map waaraan alleen jij iets kunt toevoegen. Right Shortcuts vraagt om toestemming voordat het script daar wordt geplaatst.";
+"Your custom commands need it before they can run." = "Nodig om je aangepaste commando’s te kunnen uitvoeren.";
+"Custom Command…" = "Aangepast commando…";
+"New Command" = "Nieuw commando";
+"Empty script" = "Leeg script";
+"Runs your own shell script." = "Voert je eigen shellscript uit.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Het hulpscript reageert niet. Installeer het opnieuw in de instellingen van Right Shortcuts.";
+"In the background" = "Op de achtergrond";
+"In a Terminal window" = "In een Terminal-venster";

@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "فشل تنفيذ \"%@\": %@";
+"exit code %d" = "رمز الخروج %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "لا يعمل مساعد الأوامر إلا في المجلد الذي يُفتح. حاول مرة أخرى دون اختيار مجلد آخر.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "مساعد الأوامر غير موجود في هذه النسخة من Right Shortcuts. ثبّت التطبيق من جديد.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "تعمل الأوامر المخصصة عبر برنامج نصي مساعد صغير يحتفظ به macOS في هذا المجلد. انقر على \"تثبيت\" لإضافته هنا.";
+"Install" = "تثبيت";
+"%@ finished" = "اكتمل تنفيذ \"%@\"";
+"Script" = "البرنامج النصي";
+"Run" = "التشغيل";
+"Commands need a small helper installed once before they can run." = "تحتاج الأوامر إلى تثبيت مساعد صغير مرة واحدة قبل أن تتمكن من العمل.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "يعمل عبر zsh في المجلد الحالي. تصل العناصر المحددة في \"$@\". يحتوي $RS_DIR على المجلد، ويسرد $RS_PATHS كل مسار في سطر مستقل.";
+"Update…" = "تحديث…";
+"Install…" = "تثبيت…";
+"Command helper" = "مساعد الأوامر";
+"Install Helper…" = "تثبيت المساعد…";
+"Install Helper Again…" = "إعادة تثبيت المساعد…";
+"Show Helper in Finder" = "إظهار المساعد في فايندر";
+"Installed" = "مثبّت";
+"Needs an update" = "يحتاج إلى تحديث";
+"Not installed" = "غير مثبّت";
+"Custom commands" = "الأوامر المخصصة";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "تعمل أوامر Shell الخاصة بك عبر برنامج نصي صغير يحتفظ به macOS في مجلد لا يستطيع أحد سواك الإضافة إليه. يطلب Right Shortcuts إذنك قبل وضعه هناك.";
+"Your custom commands need it before they can run." = "تحتاج أوامرك المخصصة إليه قبل أن تتمكن من العمل.";
+"Custom Command…" = "أمر مخصص…";
+"New Command" = "أمر جديد";
+"Empty script" = "برنامج نصي فارغ";
+"Runs your own shell script." = "يشغّل برنامج Shell النصي الخاص بك.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "لم يستجب مساعد الأوامر. ثبّته من جديد في إعدادات Right Shortcuts.";
+"In the background" = "في الخلفية";
+"In a Terminal window" = "في نافذة الوحدة الطرفية";

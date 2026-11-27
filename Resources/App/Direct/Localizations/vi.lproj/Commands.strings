@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ không thành công: %@";
+"exit code %d" = "mã thoát %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Trình trợ giúp lệnh chỉ hoạt động trong thư mục được mở ra. Hãy thử lại mà không chọn thư mục khác.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Bản Right Shortcuts này thiếu trình trợ giúp lệnh. Hãy cài đặt lại ứng dụng.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Lệnh tùy chỉnh chạy thông qua một tập lệnh trợ giúp nhỏ mà macOS lưu trong thư mục này. Bấm Cài đặt để thêm tập lệnh vào đây.";
+"Install" = "Cài đặt";
+"%@ finished" = "%@ đã hoàn tất";
+"Script" = "Tập lệnh";
+"Run" = "Chạy";
+"Commands need a small helper installed once before they can run." = "Cần cài đặt một trình trợ giúp nhỏ, chỉ một lần, thì các lệnh mới chạy được.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Chạy bằng zsh trong thư mục hiện tại. Các mục đã chọn được truyền vào dưới dạng \"$@\". $RS_DIR chứa thư mục và $RS_PATHS liệt kê mỗi đường dẫn trên một dòng riêng.";
+"Update…" = "Cập nhật…";
+"Install…" = "Cài đặt…";
+"Command helper" = "Trình trợ giúp lệnh";
+"Install Helper…" = "Cài đặt trình trợ giúp…";
+"Install Helper Again…" = "Cài đặt lại trình trợ giúp…";
+"Show Helper in Finder" = "Hiển thị trình trợ giúp trong Finder";
+"Installed" = "Đã cài đặt";
+"Needs an update" = "Cần cập nhật";
+"Not installed" = "Chưa cài đặt";
+"Custom commands" = "Lệnh tùy chỉnh";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Các lệnh shell của bạn chạy thông qua một tập lệnh nhỏ mà macOS lưu trong một thư mục chỉ bạn mới có thể thêm tệp vào. Right Shortcuts sẽ hỏi trước khi đặt tập lệnh vào đó.";
+"Your custom commands need it before they can run." = "Các lệnh tùy chỉnh của bạn cần có trình trợ giúp này thì mới chạy được.";
+"Custom Command…" = "Lệnh tùy chỉnh…";
+"New Command" = "Lệnh mới";
+"Empty script" = "Tập lệnh trống";
+"Runs your own shell script." = "Chạy tập lệnh shell của riêng bạn.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Trình trợ giúp lệnh không phản hồi. Hãy cài đặt lại trình trợ giúp trong phần cài đặt của Right Shortcuts.";
+"In the background" = "Trong nền";
+"In a Terminal window" = "Trong cửa sổ Terminal";

@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ విఫలమైంది: %@";
+"exit code %d" = "ఎగ్జిట్ కోడ్ %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "కమాండ్ హెల్పర్ తెరుచుకునే ఫోల్డర్‌లో మాత్రమే పని చేస్తుంది. వేరే ఫోల్డర్‌ను ఎంచుకోకుండా మళ్లీ ప్రయత్నించండి.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "ఈ Right Shortcuts కాపీలో కమాండ్ హెల్పర్ లేదు. యాప్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "కస్టమ్ కమాండ్‌లు ఒక చిన్న హెల్పర్ స్క్రిప్ట్ ద్వారా రన్ అవుతాయి; macOS దాన్ని ఈ ఫోల్డర్‌లో ఉంచుతుంది. దాన్ని ఇక్కడ చేర్చడానికి “ఇన్‌స్టాల్ చేయండి”ని క్లిక్ చేయండి.";
+"Install" = "ఇన్‌స్టాల్ చేయండి";
+"%@ finished" = "%@ పూర్తయింది";
+"Script" = "స్క్రిప్ట్";
+"Run" = "రన్ అయ్యే చోటు";
+"Commands need a small helper installed once before they can run." = "కమాండ్‌లు రన్ కావాలంటే ముందుగా ఒక చిన్న హెల్పర్‌ను ఒకసారి ఇన్‌స్టాల్ చేయాలి.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "ప్రస్తుత ఫోల్డర్‌లో zshతో రన్ అవుతుంది. ఎంచుకున్న ఐటెమ్‌లు \"$@\" రూపంలో అందుతాయి. $RS_DIR ఫోల్డర్‌ను సూచిస్తుంది, $RS_PATHS ప్రతి పాత్‌ను ఒక్కో లైన్‌లో ఇస్తుంది.";
+"Update…" = "అప్‌డేట్ చేయండి…";
+"Install…" = "ఇన్‌స్టాల్ చేయండి…";
+"Command helper" = "కమాండ్ హెల్పర్";
+"Install Helper…" = "హెల్పర్‌ను ఇన్‌స్టాల్ చేయండి…";
+"Install Helper Again…" = "హెల్పర్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి…";
+"Show Helper in Finder" = "హెల్పర్‌ను Finderలో చూపండి";
+"Installed" = "ఇన్‌స్టాల్ అయింది";
+"Needs an update" = "అప్‌డేట్ అవసరం";
+"Not installed" = "ఇన్‌స్టాల్ కాలేదు";
+"Custom commands" = "కస్టమ్ కమాండ్‌లు";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "మీ షెల్ కమాండ్‌లు ఒక చిన్న స్క్రిప్ట్ ద్వారా రన్ అవుతాయి. macOS దాన్ని మీరు మాత్రమే ఫైల్‌లు చేర్చగల ఫోల్డర్‌లో ఉంచుతుంది. దాన్ని అక్కడ పెట్టే ముందు Right Shortcuts మిమ్మల్ని అడుగుతుంది.";
+"Your custom commands need it before they can run." = "మీ కస్టమ్ కమాండ్‌లు రన్ కావాలంటే ఇది అవసరం.";
+"Custom Command…" = "కస్టమ్ కమాండ్…";
+"New Command" = "కొత్త కమాండ్";
+"Empty script" = "ఖాళీ స్క్రిప్ట్";
+"Runs your own shell script." = "మీ సొంత షెల్ స్క్రిప్ట్‌ను రన్ చేస్తుంది.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "కమాండ్ హెల్పర్ స్పందించలేదు. Right Shortcuts సెట్టింగ్‌లలో దాన్ని మళ్లీ ఇన్‌స్టాల్ చేయండి.";
+"In the background" = "బ్యాక్‌గ్రౌండ్‌లో";
+"In a Terminal window" = "Terminal విండోలో";

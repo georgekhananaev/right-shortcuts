@@ -121,7 +121,8 @@ struct HostAccessTests {
     }
 
     @Test func commandsNeedTheHelperNotFolderAccess() {
-        let command = config.items.first { if case .command = $0.kind { true } else { false } }!
+        let command = MenuItem(kind: .command(command: CustomCommand(name: "Example", script: "true")))
+        let config = AppConfig.makeDefault(homeDirectory: "/Users/me", apps: [], extraItems: [command])
         let click = ActionRequest(target: ActionTarget(itemID: command.id), location: .items,
                                   targetPath: "/Users/me/Docs", selectedPaths: ["/Users/me/Docs/a.txt"])
         #expect(config.pathsNeedingAccess(for: click) { _ in false }.isEmpty)

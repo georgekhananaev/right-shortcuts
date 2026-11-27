@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@が失敗しました: %@";
+"exit code %d" = "終了コード%d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "コマンドヘルパーは、最初に表示されるフォルダでのみ動作します。ほかのフォルダを選ばずに、もう一度やり直してください。";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "このRight Shortcutsにはコマンドヘルパーが含まれていません。アプリをインストールし直してください。";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "カスタムコマンドは、macOSがこのフォルダに保管する小さなヘルパースクリプトを通じて実行されます。“インストール”をクリックすると、ここに追加されます。";
+"Install" = "インストール";
+"%@ finished" = "%@が完了しました";
+"Script" = "スクリプト";
+"Run" = "実行";
+"Commands need a small helper installed once before they can run." = "コマンドを実行するには、最初に一度だけ小さなヘルパーをインストールする必要があります。";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "現在のフォルダでzshを使って実行されます。選択した項目は\"$@\"として渡されます。$RS_DIRにはフォルダが、$RS_PATHSにはすべてのパスが1行に1つずつ入ります。";
+"Update…" = "アップデート…";
+"Install…" = "インストール…";
+"Command helper" = "コマンドヘルパー";
+"Install Helper…" = "ヘルパーをインストール…";
+"Install Helper Again…" = "ヘルパーを再インストール…";
+"Show Helper in Finder" = "ヘルパーをFinderに表示";
+"Installed" = "インストール済み";
+"Needs an update" = "アップデートが必要";
+"Not installed" = "未インストール";
+"Custom commands" = "カスタムコマンド";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "シェルコマンドは小さなスクリプトを通じて実行されます。このスクリプトは、自分だけが項目を追加できるフォルダにmacOSが保管します。Right Shortcutsは、スクリプトを追加する前に確認します。";
+"Your custom commands need it before they can run." = "カスタムコマンドの実行に必要です。";
+"Custom Command…" = "カスタムコマンド…";
+"New Command" = "新規コマンド";
+"Empty script" = "空のスクリプト";
+"Runs your own shell script." = "自分で書いたシェルスクリプトを実行します。";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "コマンドヘルパーが応答しませんでした。Right Shortcutsの設定でインストールし直してください。";
+"In the background" = "バックグラウンドで";
+"In a Terminal window" = "ターミナルウインドウで";

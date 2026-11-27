@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Falha ao executar %@: %@";
+"exit code %d" = "código de saída %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "O auxiliar de comandos só funciona na pasta que se abre. Tente de novo sem escolher outra pasta.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "O auxiliar de comandos não está presente nesta cópia do Right Shortcuts. Instale o app novamente.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Os comandos personalizados são executados por meio de um pequeno script auxiliar que o macOS mantém nesta pasta. Clique em Instalar para adicioná-lo aqui.";
+"Install" = "Instalar";
+"%@ finished" = "%@ concluído";
+"Script" = "Script";
+"Run" = "Executar";
+"Commands need a small helper installed once before they can run." = "Para serem executados, os comandos precisam de um pequeno auxiliar, instalado uma única vez.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Executado com zsh na pasta atual. Os itens selecionados chegam como \"$@\". $RS_DIR contém a pasta e $RS_PATHS lista cada caminho em uma linha.";
+"Update…" = "Atualizar…";
+"Install…" = "Instalar…";
+"Command helper" = "Auxiliar de comandos";
+"Install Helper…" = "Instalar Auxiliar…";
+"Install Helper Again…" = "Instalar Auxiliar Novamente…";
+"Show Helper in Finder" = "Mostrar Auxiliar no Finder";
+"Installed" = "Instalado";
+"Needs an update" = "Precisa de atualização";
+"Not installed" = "Não instalado";
+"Custom commands" = "Comandos personalizados";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Seus comandos de shell são executados por meio de um pequeno script que o macOS mantém em uma pasta à qual só você pode adicionar arquivos. O Right Shortcuts pergunta antes de colocá-lo lá.";
+"Your custom commands need it before they can run." = "Seus comandos personalizados precisam dele para serem executados.";
+"Custom Command…" = "Comando Personalizado…";
+"New Command" = "Novo Comando";
+"Empty script" = "Script vazio";
+"Runs your own shell script." = "Executa seu próprio script de shell.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "O auxiliar de comandos não respondeu. Instale-o novamente nos ajustes do Right Shortcuts.";
+"In the background" = "Em segundo plano";
+"In a Terminal window" = "Em uma janela do Terminal";

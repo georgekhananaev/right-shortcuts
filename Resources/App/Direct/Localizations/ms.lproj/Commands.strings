@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ gagal: %@";
+"exit code %d" = "kod keluar %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pembantu perintah hanya berfungsi dalam folder yang terbuka. Cuba lagi tanpa memilih folder lain.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Pembantu perintah tiada dalam salinan Right Shortcuts ini. Pasang semula app ini.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Perintah tersuai dijalankan melalui skrip pembantu kecil yang disimpan oleh macOS dalam folder ini. Klik Pasang untuk menambahnya di sini.";
+"Install" = "Pasang";
+"%@ finished" = "%@ selesai";
+"Script" = "Skrip";
+"Run" = "Jalankan";
+"Commands need a small helper installed once before they can run." = "Sebelum perintah boleh dijalankan, satu pembantu kecil perlu dipasang sekali sahaja.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Dijalankan dengan zsh dalam folder semasa. Item yang dipilih dihantar sebagai \"$@\". $RS_DIR mengandungi folder, manakala $RS_PATHS menyenaraikan setiap laluan pada barisnya sendiri.";
+"Update…" = "Kemas Kini…";
+"Install…" = "Pasang…";
+"Command helper" = "Pembantu perintah";
+"Install Helper…" = "Pasang Pembantu…";
+"Install Helper Again…" = "Pasang Semula Pembantu…";
+"Show Helper in Finder" = "Tunjukkan Pembantu dalam Finder";
+"Installed" = "Dipasang";
+"Needs an update" = "Perlu dikemas kini";
+"Not installed" = "Tidak dipasang";
+"Custom commands" = "Perintah tersuai";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Perintah cangkerang anda dijalankan melalui skrip kecil yang disimpan oleh macOS dalam folder yang hanya boleh ditambah isinya oleh anda. Right Shortcuts akan bertanya sebelum meletakkannya di situ.";
+"Your custom commands need it before they can run." = "Perintah tersuai anda memerlukannya sebelum boleh dijalankan.";
+"Custom Command…" = "Perintah Tersuai…";
+"New Command" = "Perintah Baharu";
+"Empty script" = "Skrip kosong";
+"Runs your own shell script." = "Menjalankan skrip cangkerang anda sendiri.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Pembantu perintah tidak memberi respons. Pasang semula pembantu itu dalam seting Right Shortcuts.";
+"In the background" = "Di latar belakang";
+"In a Terminal window" = "Dalam tetingkap Terminal";

@@ -1,4 +1,5 @@
 import AppKit
+import RightShortcutsCore
 import SwiftUI
 
 /// Short confirmation messages near the bottom of the screen, like "Path copied".
@@ -48,6 +49,19 @@ final class ToastCenter {
             try? await Task.sleep(for: .seconds(style == .failure ? 4 : 1.6))
             guard !Task.isCancelled else { return }
             self?.dismiss()
+        }
+    }
+
+    /// Runs a step the user started from settings and shows what went wrong, if anything.
+    /// Closing a picker is not a problem worth reporting.
+    func reportingFailure(_ step: () throws -> Void) {
+        do {
+            try step()
+        } catch is CancellationError {
+            return
+        } catch {
+            Log.app.error("A settings change failed: \(error.localizedDescription, privacy: .public)")
+            show(error.localizedDescription, symbol: "exclamationmark.triangle.fill", style: .failure)
         }
     }
 

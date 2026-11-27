@@ -2,7 +2,9 @@
 # Builds "build/Right Shortcuts.app" with the Finder extension inside, signed and ready to run.
 #
 # Environment overrides:
-#   VERSION        marketing version (default 1.0.0)
+#   EDITION        "direct" (default) has custom commands, like the download from GitHub;
+#                  "store" leaves them out, like the Mac App Store edition
+#   VERSION        marketing version (default 1.1.0)
 #   BUILD_NUMBER   build number (default: timestamp)
 #   SIGN_IDENTITY  codesigning identity (default: first Developer ID Application or Apple Development identity)
 #   UNIVERSAL=1    build for Apple silicon and Intel
@@ -14,7 +16,8 @@ cd "$ROOT"
 APP_NAME="Right Shortcuts"
 BUNDLE_ID="com.georgekhananaev.RightShortcuts"
 EXT_NAME="RightShortcutsFinderExtension"
-VERSION="${VERSION:-1.0.0}"
+EDITION="${EDITION:-direct}"
+VERSION="${VERSION:-1.1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-$(date +%Y%m%d%H%M)}"
 OUT="$ROOT/build"
 APP="$OUT/$APP_NAME.app"
@@ -48,11 +51,12 @@ else
 fi
 
 # ---------- Compile ----------
-step "Compiling ($([[ "${UNIVERSAL:-0}" == 1 ]] && echo universal || uname -m))"
-ARCH_FLAGS=()
-[[ "${UNIVERSAL:-0}" == 1 ]] && ARCH_FLAGS=(--arch arm64 --arch x86_64)
-swift build -c release "${ARCH_FLAGS[@]}"
-BIN="$(swift build -c release "${ARCH_FLAGS[@]}" --show-bin-path)"
+step "Compiling the $EDITION edition ($([[ "${UNIVERSAL:-0}" == 1 ]] && echo universal || uname -m))"
+BUILD_FLAGS=(-c release)
+[[ "${UNIVERSAL:-0}" == 1 ]] && BUILD_FLAGS+=(--arch arm64 --arch x86_64)
+[[ "$EDITION" == direct ]] && BUILD_FLAGS+=(-Xswiftc -DDIRECT_DOWNLOAD)
+swift build "${BUILD_FLAGS[@]}"
+BIN="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)"
 
 # ---------- Bundle ----------
 step "Assembling $APP_NAME.app"
@@ -79,8 +83,12 @@ step "Copying resources"
 cp -R Resources/App/Bundle/. "$APP/Contents/Resources/"
 mkdir -p "$APPEX/Contents/Resources"
 cp -R Resources/FinderExtension/Bundle/. "$APPEX/Contents/Resources/"
-find "$APP" -name .DS_Store -delete
+# The app and the extension show the same texts, so both get every translation.
+cp -R Resources/Localizations/. "$APP/Contents/Resources/"
+cp -R Resources/Localizations/. "$APPEX/Contents/Resources/"
 scripts/pack-templates.sh "$APP/Contents/Resources/Templates"
+[[ "$EDITION" == direct ]] && scripts/add-direct-extras.sh "$APP/Contents/Resources" "$APP/Contents/Info.plist"
+find "$APP" -name .DS_Store -delete
 
 # ---------- Sign ----------
 step "Signing with: $IDENTITY"
@@ -92,4 +100,4 @@ codesign "${SIGN_FLAGS[@]}" --entitlements "$OUT/signing/extension.entitlements"
 codesign "${SIGN_FLAGS[@]}" --entitlements "$OUT/signing/app.entitlements" "$APP"
 codesign --verify --strict --deep "$APP"
 
-step "Built $APP (version $VERSION, build $BUILD_NUMBER)"
+step "Built $APP ($EDITION edition, version $VERSION, build $BUILD_NUMBER)"

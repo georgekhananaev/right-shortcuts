@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ विफल रहा : %@";
+"exit code %d" = "एग्ज़िट कोड %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "कमांड हेल्पर केवल उसी फ़ोल्डर में काम करता है जो अपने आप खुलता है। कोई दूसरा फ़ोल्डर चुने बिना फिर से कोशिश करें।";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts की इस कॉपी में कमांड हेल्पर नहीं है। ऐप को फिर से इंस्टॉल करें।";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "कस्टम कमांड एक छोटी हेल्पर स्क्रिप्ट के ज़रिए चलते हैं, जिसे macOS इस फ़ोल्डर में रखता है। इसे यहाँ जोड़ने के लिए “इंस्टॉल करें” पर क्लिक करें।";
+"Install" = "इंस्टॉल करें";
+"%@ finished" = "%@ पूरा हुआ";
+"Script" = "स्क्रिप्ट";
+"Run" = "चलाएँ";
+"Commands need a small helper installed once before they can run." = "कमांड चलाने से पहले एक छोटा हेल्पर एक बार इंस्टॉल करना होता है।";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "वर्तमान फ़ोल्डर में zsh से चलती है। चयनित आइटम \"$@\" के रूप में मिलते हैं। $RS_DIR में फ़ोल्डर होता है और $RS_PATHS में हर पाथ अलग पंक्ति में।";
+"Update…" = "अपडेट करें…";
+"Install…" = "इंस्टॉल करें…";
+"Command helper" = "कमांड हेल्पर";
+"Install Helper…" = "हेल्पर इंस्टॉल करें…";
+"Install Helper Again…" = "हेल्पर फिर से इंस्टॉल करें…";
+"Show Helper in Finder" = "हेल्पर Finder में दिखाएँ";
+"Installed" = "इंस्टॉल किया गया";
+"Needs an update" = "अपडेट करना आवश्यक";
+"Not installed" = "इंस्टॉल नहीं है";
+"Custom commands" = "कस्टम कमांड";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "आपके शेल कमांड एक छोटी स्क्रिप्ट के ज़रिए चलते हैं, जिसे macOS ऐसे फ़ोल्डर में रखता है जिसमें केवल आप कुछ जोड़ सकते हैं। Right Shortcuts इसे वहाँ रखने से पहले पूछता है।";
+"Your custom commands need it before they can run." = "आपके कस्टम कमांड इसके बिना नहीं चल सकते हैं।";
+"Custom Command…" = "कस्टम कमांड…";
+"New Command" = "नया कमांड";
+"Empty script" = "ख़ाली स्क्रिप्ट";
+"Runs your own shell script." = "आपकी अपनी शेल स्क्रिप्ट चलाता है।";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "कमांड हेल्पर से कोई जवाब नहीं मिला। Right Shortcuts की सेटिंग में इसे फिर से इंस्टॉल करें।";
+"In the background" = "बैकग्राउंड में";
+"In a Terminal window" = "टर्मिनल विंडो में";

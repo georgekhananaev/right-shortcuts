@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ misslyckades: %@";
+"exit code %d" = "avslutningskod %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Kommandohjälparen fungerar bara i mappen som öppnas. Försök igen utan att välja en annan mapp.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Kommandohjälparen saknas i det här exemplaret av Right Shortcuts. Installera appen igen.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Egna kommandon körs via ett litet hjälpskript som macOS förvarar i den här mappen. Klicka på Installera för att lägga till det här.";
+"Install" = "Installera";
+"%@ finished" = "%@ har slutförts";
+"Script" = "Skript";
+"Run" = "Kör";
+"Commands need a small helper installed once before they can run." = "Innan kommandon kan köras behöver ett litet hjälpskript installeras, en gång för alla.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Körs med zsh i den aktuella mappen. Markerade objekt skickas som \"$@\". $RS_DIR innehåller mappen och $RS_PATHS listar varje sökväg på en egen rad.";
+"Update…" = "Uppdatera…";
+"Install…" = "Installera…";
+"Command helper" = "Kommandohjälpare";
+"Install Helper…" = "Installera hjälparen…";
+"Install Helper Again…" = "Installera hjälparen igen…";
+"Show Helper in Finder" = "Visa hjälparen i Finder";
+"Installed" = "Installerad";
+"Needs an update" = "Behöver uppdateras";
+"Not installed" = "Inte installerad";
+"Custom commands" = "Egna kommandon";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Dina skalkommandon körs via ett litet skript som macOS förvarar i en mapp som bara du kan lägga till något i. Right Shortcuts frågar innan skriptet läggs dit.";
+"Your custom commands need it before they can run." = "Dina egna kommandon behöver den för att kunna köras.";
+"Custom Command…" = "Eget kommando…";
+"New Command" = "Nytt kommando";
+"Empty script" = "Tomt skript";
+"Runs your own shell script." = "Kör ditt eget skalskript.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Kommandohjälparen svarade inte. Installera den igen i inställningarna för Right Shortcuts.";
+"In the background" = "I bakgrunden";
+"In a Terminal window" = "I ett Terminal-fönster";

@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld paths copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопирован %1$lld путь</string>
+			<key>few</key>
+			<string>Скопировано %1$lld пути</string>
+			<key>many</key>
+			<string>Скопировано %1$lld путей</string>
+			<key>other</key>
+			<string>Скопировано %1$lld пути</string>
+		</dict>
+	</dict>
+	<key>%lld names copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопировано %1$lld имя</string>
+			<key>few</key>
+			<string>Скопировано %1$lld имени</string>
+			<key>many</key>
+			<string>Скопировано %1$lld имен</string>
+			<key>other</key>
+			<string>Скопировано %1$lld имени</string>
+		</dict>
+	</dict>
+	<key>Contents of %lld files copied</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопировано содержимое %1$lld файла</string>
+			<key>few</key>
+			<string>Скопировано содержимое %1$lld файлов</string>
+			<key>many</key>
+			<string>Скопировано содержимое %1$lld файлов</string>
+			<key>other</key>
+			<string>Скопировано содержимое %1$lld файла</string>
+		</dict>
+	</dict>
+	<key>%lld files can now run</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld файл теперь можно запускать</string>
+			<key>few</key>
+			<string>%1$lld файла теперь можно запускать</string>
+			<key>many</key>
+			<string>%1$lld файлов теперь можно запускать</string>
+			<key>other</key>
+			<string>%1$lld файла теперь можно запускать</string>
+		</dict>
+	</dict>
+	<key>%lld items are now hidden</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скрыт %1$lld объект</string>
+			<key>few</key>
+			<string>Скрыто %1$lld объекта</string>
+			<key>many</key>
+			<string>Скрыто %1$lld объектов</string>
+			<key>other</key>
+			<string>Скрыто %1$lld объекта</string>
+		</dict>
+	</dict>
+	<key>%lld items are visible again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld объект снова виден</string>
+			<key>few</key>
+			<string>%1$lld объекта снова видны</string>
+			<key>many</key>
+			<string>%1$lld объектов снова видны</string>
+			<key>other</key>
+			<string>%1$lld объекта снова видны</string>
+		</dict>
+	</dict>
+	<key>Moving %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Перемещение %1$lld объекта в папку «%2$@»</string>
+			<key>few</key>
+			<string>Перемещение %1$lld объектов в папку «%2$@»</string>
+			<key>many</key>
+			<string>Перемещение %1$lld объектов в папку «%2$@»</string>
+			<key>other</key>
+			<string>Перемещение %1$lld объекта в папку «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Copying %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Копирование %1$lld объекта в папку «%2$@»</string>
+			<key>few</key>
+			<string>Копирование %1$lld объектов в папку «%2$@»</string>
+			<key>many</key>
+			<string>Копирование %1$lld объектов в папку «%2$@»</string>
+			<key>other</key>
+			<string>Копирование %1$lld объекта в папку «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Перемещен %1$lld объект в папку «%2$@»</string>
+			<key>few</key>
+			<string>Перемещено %1$lld объекта в папку «%2$@»</string>
+			<key>many</key>
+			<string>Перемещено %1$lld объектов в папку «%2$@»</string>
+			<key>other</key>
+			<string>Перемещено %1$lld объекта в папку «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Copied %lld items to %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Скопирован %1$lld объект в папку «%2$@»</string>
+			<key>few</key>
+			<string>Скопировано %1$lld объекта в папку «%2$@»</string>
+			<key>many</key>
+			<string>Скопировано %1$lld объектов в папку «%2$@»</string>
+			<key>other</key>
+			<string>Скопировано %1$lld объекта в папку «%2$@»</string>
+		</dict>
+	</dict>
+	<key>Deleting %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Удаление %1$lld объекта</string>
+			<key>few</key>
+			<string>Удаление %1$lld объектов</string>
+			<key>many</key>
+			<string>Удаление %1$lld объектов</string>
+			<key>other</key>
+			<string>Удаление %1$lld объекта</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Удален %1$lld объект</string>
+			<key>few</key>
+			<string>Удалено %1$lld объекта</string>
+			<key>many</key>
+			<string>Удалено %1$lld объектов</string>
+			<key>other</key>
+			<string>Удалено %1$lld объекта</string>
+		</dict>
+	</dict>
+	<key>%lld folders you chose.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>В %1$lld выбранной папке.</string>
+			<key>few</key>
+			<string>В %1$lld выбранных папках.</string>
+			<key>many</key>
+			<string>В %1$lld выбранных папках.</string>
+			<key>other</key>
+			<string>В %1$lld выбранной папки.</string>
+		</dict>
+	</dict>
+	<key>%lld on</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Включено: %1$lld</string>
+			<key>few</key>
+			<string>Включено: %1$lld</string>
+			<key>many</key>
+			<string>Включено: %1$lld</string>
+			<key>other</key>
+			<string>Включено: %1$lld</string>
+		</dict>
+	</dict>
+	<key>%lld folders</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld папка</string>
+			<key>few</key>
+			<string>%1$lld папки</string>
+			<key>many</key>
+			<string>%1$lld папок</string>
+			<key>other</key>
+			<string>%1$lld папки</string>
+		</dict>
+	</dict>
+	<key>Delete %lld items permanently?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Удалить %1$lld объект навсегда?</string>
+			<key>few</key>
+			<string>Удалить %1$lld объекта навсегда?</string>
+			<key>many</key>
+			<string>Удалить %1$lld объектов навсегда?</string>
+			<key>other</key>
+			<string>Удалить %1$lld объекта навсегда?</string>
+		</dict>
+	</dict>
+	<key>%@ and %lld more</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%2$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$@ и еще %2$lld</string>
+			<key>few</key>
+			<string>%1$@ и еще %2$lld</string>
+			<key>many</key>
+			<string>%1$@ и еще %2$lld</string>
+			<key>other</key>
+			<string>%1$@ и еще %2$lld</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

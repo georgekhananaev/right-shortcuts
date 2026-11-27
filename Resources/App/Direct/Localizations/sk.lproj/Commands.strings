@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Príkaz %@ zlyhal: %@";
+"exit code %d" = "návratový kód %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pomocný skript funguje len v priečinku, ktorý sa otvorí. Skúste to znova a nevyberajte iný priečinok.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "V tejto kópii Right Shortcuts chýba pomocný skript. Nainštalujte aplikáciu znova.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Vlastné príkazy sa spúšťajú cez malý pomocný skript, ktorý macOS uchováva v tomto priečinku. Kliknutím na Inštalovať ho sem pridáte.";
+"Install" = "Inštalovať";
+"%@ finished" = "Príkaz %@ sa dokončil";
+"Script" = "Skript";
+"Run" = "Spúšťať";
+"Commands need a small helper installed once before they can run." = "Príkazy potrebujú malý pomocný skript, ktorý stačí nainštalovať raz.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Spúšťa sa v zsh v aktuálnom priečinku. Označené položky dostane ako \"$@\". $RS_DIR obsahuje priečinok a $RS_PATHS všetky cesty, každú na samostatnom riadku.";
+"Update…" = "Aktualizovať…";
+"Install…" = "Inštalovať…";
+"Command helper" = "Pomocný skript";
+"Install Helper…" = "Inštalovať pomocný skript…";
+"Install Helper Again…" = "Znova inštalovať pomocný skript…";
+"Show Helper in Finder" = "Zobraziť pomocný skript vo Finderi";
+"Installed" = "Nainštalovaný";
+"Needs an update" = "Vyžaduje aktualizáciu";
+"Not installed" = "Nenainštalovaný";
+"Custom commands" = "Vlastné príkazy";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Vaše shellové príkazy sa spúšťajú cez malý skript, ktorý macOS uchováva v priečinku, kam môžete pridávať iba vy. Right Shortcuts sa pred jeho uložením opýta.";
+"Your custom commands need it before they can run." = "Vaše vlastné príkazy ho potrebujú, aby sa dali spustiť.";
+"Custom Command…" = "Vlastný príkaz…";
+"New Command" = "Nový príkaz";
+"Empty script" = "Prázdny skript";
+"Runs your own shell script." = "Spustí váš vlastný shellový skript.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Pomocný skript neodpovedal. Nainštalujte ho znova v nastaveniach Right Shortcuts.";
+"In the background" = "Na pozadí";
+"In a Terminal window" = "V okne Terminálu";

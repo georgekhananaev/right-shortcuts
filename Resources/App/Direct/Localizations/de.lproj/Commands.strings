@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ ist fehlgeschlagen: %@";
+"exit code %d" = "Exit-Code %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Das Hilfsskript funktioniert nur in dem Ordner, der sich öffnet. Versuch es erneut, ohne einen anderen Ordner auszuwählen.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "In dieser Kopie von Right Shortcuts fehlt das Hilfsskript. Installiere die App neu.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Eigene Befehle laufen über ein kleines Hilfsskript, das macOS in diesem Ordner aufbewahrt. Klicke auf „Installieren“, um es hier hinzuzufügen.";
+"Install" = "Installieren";
+"%@ finished" = "%@ abgeschlossen";
+"Script" = "Skript";
+"Run" = "Ausführen";
+"Commands need a small helper installed once before they can run." = "Befehle benötigen ein kleines Hilfsskript, das einmalig installiert werden muss.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Wird mit zsh im aktuellen Ordner ausgeführt. Ausgewählte Objekte werden als \"$@\" übergeben. $RS_DIR enthält den Ordner, $RS_PATHS alle Pfade – jeden in einer eigenen Zeile.";
+"Update…" = "Aktualisieren …";
+"Install…" = "Installieren …";
+"Command helper" = "Hilfsskript";
+"Install Helper…" = "Hilfsskript installieren …";
+"Install Helper Again…" = "Hilfsskript erneut installieren …";
+"Show Helper in Finder" = "Hilfsskript im Finder zeigen";
+"Installed" = "Installiert";
+"Needs an update" = "Aktualisierung erforderlich";
+"Not installed" = "Nicht installiert";
+"Custom commands" = "Eigene Befehle";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Deine Shell-Befehle laufen über ein kleines Skript, das macOS in einem Ordner aufbewahrt, in den nur du etwas legen kannst. Right Shortcuts fragt nach, bevor es das Skript dort ablegt.";
+"Your custom commands need it before they can run." = "Ohne es können deine eigenen Befehle nicht ausgeführt werden.";
+"Custom Command…" = "Eigener Befehl …";
+"New Command" = "Neuer Befehl";
+"Empty script" = "Leeres Skript";
+"Runs your own shell script." = "Führt dein eigenes Shell-Skript aus.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Das Hilfsskript hat nicht reagiert. Installiere es in den Einstellungen von Right Shortcuts erneut.";
+"In the background" = "Im Hintergrund";
+"In a Terminal window" = "In einem Terminal-Fenster";

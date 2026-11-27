@@ -20,37 +20,37 @@ public enum BuiltinAction: String, Codable, CaseIterable, Identifiable, Sendable
 
     public var title: String {
         switch self {
-        case .newFile: "New File"
-        case .copyPath: "Copy Path"
-        case .copyName: "Copy Name"
-        case .copyPathAs: "Copy Path As"
-        case .copyContents: "Copy Contents"
-        case .copyTo: "Copy To"
-        case .moveTo: "Move To"
-        case .goTo: "Go To"
-        case .makeExecutable: "Make Executable"
-        case .hide: "Hide"
-        case .unhide: "Unhide"
-        case .airDrop: "AirDrop"
-        case .deletePermanently: "Delete Permanently"
+        case .newFile: String(localized: "New File")
+        case .copyPath: String(localized: "Copy Path")
+        case .copyName: String(localized: "Copy Name")
+        case .copyPathAs: String(localized: "Copy Path As")
+        case .copyContents: String(localized: "Copy Contents")
+        case .copyTo: String(localized: "Copy To")
+        case .moveTo: String(localized: "Move To")
+        case .goTo: String(localized: "Go To")
+        case .makeExecutable: String(localized: "Make Executable")
+        case .hide: String(localized: "Hide")
+        case .unhide: String(localized: "Unhide")
+        case .airDrop: String(localized: "AirDrop")
+        case .deletePermanently: String(localized: "Delete Permanently")
         }
     }
 
     public var summary: String {
         switch self {
-        case .newFile: "Create a new file from one of your templates."
-        case .copyPath: "Copy the full path of the selected items."
-        case .copyName: "Copy only the file or folder name."
-        case .copyPathAs: "Copy the path in another format: with ~, quoted for the shell, as a file URL and more."
-        case .copyContents: "Copy the text inside a file to the clipboard."
-        case .copyTo: "Copy the selected items to one of your quick folders."
-        case .moveTo: "Move the selected items to one of your quick folders."
-        case .goTo: "Open one of your quick folders in Finder."
-        case .makeExecutable: "Let scripts run, like chmod +x."
-        case .hide: "Hide items in Finder."
-        case .unhide: "Make hidden items visible again."
-        case .airDrop: "Send the selected items with AirDrop."
-        case .deletePermanently: "Delete right away, skipping the Trash. Always asks first."
+        case .newFile: String(localized: "Create a new file from one of your templates.")
+        case .copyPath: String(localized: "Copy the full path of the selected items.")
+        case .copyName: String(localized: "Copy only the file or folder name.")
+        case .copyPathAs: String(localized: "Copy the path in another format: with ~, quoted for the shell, as a file URL and more.")
+        case .copyContents: String(localized: "Copy the text inside a file to the clipboard.")
+        case .copyTo: String(localized: "Copy the selected items to one of your quick folders.")
+        case .moveTo: String(localized: "Move the selected items to one of your quick folders.")
+        case .goTo: String(localized: "Open one of your quick folders in Finder.")
+        case .makeExecutable: String(localized: "Let scripts run, like chmod +x.")
+        case .hide: String(localized: "Hide items in Finder.")
+        case .unhide: String(localized: "Make hidden items visible again.")
+        case .airDrop: String(localized: "Send the selected items with AirDrop.")
+        case .deletePermanently: String(localized: "Delete right away, skipping the Trash. Always asks first.")
         }
     }
 

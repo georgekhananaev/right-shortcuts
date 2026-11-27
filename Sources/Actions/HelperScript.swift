@@ -1,3 +1,4 @@
+#if DIRECT_DOWNLOAD
 import CoreServices
 import Foundation
 import RightShortcutsCore
@@ -25,7 +26,8 @@ public struct HelperScript: Sendable {
         case unreadableResult
 
         public var errorDescription: String? {
-            "The command helper didn’t answer. Install it again in Right Shortcuts settings."
+            String(localized: "The command helper didn’t answer. Install it again in Right Shortcuts settings.",
+                   table: Localized.commandsTable)
         }
     }
 
@@ -104,3 +106,4 @@ extension HelperScript {
         }
     }
 }
+#endif

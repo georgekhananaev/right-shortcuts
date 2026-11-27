@@ -97,14 +97,14 @@ public enum MenuResolver {
 
         switch action {
         case .newFile:
-            return config.templates.filter(\.isEnabled).map { entry($0.id, $0.name, $0.symbol) }
+            return config.templates.filter(\.isEnabled).map { entry($0.id, $0.displayName, $0.symbol) }
         case .copyPathAs:
             return CopyFormat.allCases.map { entry($0.rawValue, $0.title, nil) }
         case .goTo:
             return config.quickFolders.map { entry($0.id.uuidString, $0.name, "folder") }
         case .copyTo, .moveTo:
             let folders = config.quickFolders.map { entry($0.id.uuidString, $0.name, "folder") }
-            let choose = entry(ActionTarget.chooseFolderOption, "Choose Folder…", "folder.badge.questionmark")
+            let choose = entry(ActionTarget.chooseFolderOption, String(localized: "Choose Folder…"), "folder.badge.questionmark")
             return folders.isEmpty ? [choose] : folders + [.separator(id: "\(prefix).sep"), choose]
         default:
             return []

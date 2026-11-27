@@ -14,18 +14,19 @@ enum Diagnostics {
     }
 
     /// Asks where to save and writes the report there.
+    /// The report itself is in English, for whoever reads it when helping.
     static func export(model: AppModel, access: AccessController, extensionIsOn: Bool) {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "Right Shortcuts Diagnostics.txt"
         // Otherwise the panel reopens wherever the last picker was, which can be an odd place.
         panel.directoryURL = URL(fileURLWithPath: UserHome.path, isDirectory: true).appendingPathComponent("Desktop")
-        panel.message = "The report lists your settings and recent activity. It can include names of files from error messages."
+        panel.message = String(localized: "The report lists your settings and recent activity. It can include names of files from error messages.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try Data(report(model: model, access: access, extensionIsOn: extensionIsOn).utf8).write(to: url)
             NSWorkspace.shared.activateFileViewerSelecting([url])
         } catch {
-            ToastCenter.shared.show("The report couldn’t be saved: \(error.localizedDescription)",
+            ToastCenter.shared.show(String(localized: "The report couldn’t be saved: \(error.localizedDescription)"),
                                     symbol: "exclamationmark.triangle.fill", style: .failure)
         }
     }
@@ -51,7 +52,7 @@ enum Diagnostics {
             "Templates on: \(config.templates.filter(\.isEnabled).count) of \(config.templates.count)",
             "Allowed folders: \(access.folders.isEmpty ? "none" : access.folders.joined(separator: ", "))",
             "Not reachable now: \(access.unavailableFolders.isEmpty ? "none" : access.unavailableFolders.joined(separator: ", "))",
-            "Command helper: \(access.helperState)",
+            "Edition: \(Edition.hasCustomCommands ? "direct download" : "Mac App Store")",
             "Last save error: \(model.saveError ?? "none")",
             "",
             "Recent activity (this session)",

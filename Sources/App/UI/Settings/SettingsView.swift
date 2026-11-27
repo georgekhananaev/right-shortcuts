@@ -12,12 +12,12 @@ enum SettingsPane: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .overview: "Overview"
-        case .menu: "Menu Items"
-        case .templates: "New File"
-        case .locations: "Folders"
-        case .general: "General"
-        case .about: "About"
+        case .overview: String(localized: "Overview")
+        case .menu: String(localized: "Menu Items")
+        case .templates: String(localized: "New File")
+        case .locations: String(localized: "Folders")
+        case .general: String(localized: "General")
+        case .about: String(localized: "About")
         }
     }
 
@@ -70,6 +70,9 @@ struct SettingsView: View {
         }
         .hidingToolbarTitle()
         .tint(.brand)
+        #if !DIRECT_DOWNLOAD
+        .modifier(ReviewPromptModifier())
+        #endif
     }
 
     private var selection: Binding<SettingsPane?> {

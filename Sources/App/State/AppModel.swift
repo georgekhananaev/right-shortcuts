@@ -43,10 +43,14 @@ final class AppModel {
             if stored.isFromNewerVersion {
                 // Saving from this version would drop the newer settings, so keep a copy of them first.
                 let backup = try? SharedFiles.config.backUp(label: "newer", removingOriginal: false)
-                startupNotice = "Your settings come from a newer version of Right Shortcuts. "
-                    + "A copy is saved as \(backup?.lastPathComponent ?? "a backup") next to the settings file."
+                startupNotice = String(localized: "Your settings come from a newer version of Right Shortcuts. A copy is saved as “\(Self.name(of: backup))” next to the settings file.")
             }
             var updated = stored.reconciled()
+            if !Edition.hasCustomCommands, updated.items.contains(where: \.isCommand) {
+                // This edition can't run commands. They stay in a copy for the edition that can.
+                _ = try? SharedFiles.config.backUp(label: "commands", removingOriginal: false)
+                updated = updated.withoutCommands()
+            }
             updated.schemaVersion = AppConfig.currentSchemaVersion
             config = updated
             // Write only when something changed; otherwise leave the file untouched.
@@ -55,8 +59,7 @@ final class AppModel {
             let backup = try? SharedFiles.config.backUp(label: "damaged", removingOriginal: true)
             config = Self.freshConfig()
             saveNow()
-            startupNotice = "Your settings file couldn’t be read, so Right Shortcuts started with the defaults. "
-                + "The old file is saved as \(backup?.lastPathComponent ?? "a backup") next to the new one."
+            startupNotice = String(localized: "Your settings file couldn’t be read, so Right Shortcuts started with the defaults. The old file is saved as “\(Self.name(of: backup))” next to the new one.")
         case .none:
             config = Self.freshConfig()
             saveNow()
@@ -64,7 +67,13 @@ final class AppModel {
     }
 
     static func freshConfig() -> AppConfig {
-        AppConfig.makeDefault(homeDirectory: UserHome.path, apps: AppCatalog.defaultApps())
+        AppConfig.makeDefault(homeDirectory: UserHome.path, apps: AppCatalog.defaultApps(),
+                              extraItems: Edition.extraDefaultItems)
+    }
+
+    /// The file name of a backup, or a stand-in when the copy couldn't be made.
+    private static func name(of backup: URL?) -> String {
+        backup?.lastPathComponent ?? "config.json"
     }
 
     func resetToDefaults() {

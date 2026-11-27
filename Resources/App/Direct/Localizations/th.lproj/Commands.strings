@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ ล้มเหลว: %@";
+"exit code %d" = "รหัสออก %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "ตัวช่วยคำสั่งใช้งานได้เฉพาะในโฟลเดอร์ที่เปิดขึ้นเท่านั้น ลองอีกครั้งโดยไม่ต้องเลือกโฟลเดอร์อื่น";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts ชุดนี้ไม่มีตัวช่วยคำสั่ง ให้ติดตั้งแอปใหม่อีกครั้ง";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "คำสั่งที่กำหนดเองทำงานผ่านสคริปต์ตัวช่วยขนาดเล็กที่ macOS เก็บไว้ในโฟลเดอร์นี้ คลิก “ติดตั้ง” เพื่อเพิ่มไว้ที่นี่";
+"Install" = "ติดตั้ง";
+"%@ finished" = "%@ เสร็จสิ้นแล้ว";
+"Script" = "สคริปต์";
+"Run" = "สั่งทำงาน";
+"Commands need a small helper installed once before they can run." = "ต้องติดตั้งตัวช่วยขนาดเล็กหนึ่งครั้งก่อน คำสั่งจึงจะทำงานได้";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "สั่งทำงานด้วย zsh ในโฟลเดอร์ปัจจุบัน รายการที่เลือกจะถูกส่งมาเป็น \"$@\" โดย $RS_DIR เก็บโฟลเดอร์ และ $RS_PATHS แสดงเส้นทางทั้งหมดบรรทัดละหนึ่งเส้นทาง";
+"Update…" = "อัปเดต…";
+"Install…" = "ติดตั้ง…";
+"Command helper" = "ตัวช่วยคำสั่ง";
+"Install Helper…" = "ติดตั้งตัวช่วย…";
+"Install Helper Again…" = "ติดตั้งตัวช่วยอีกครั้ง…";
+"Show Helper in Finder" = "แสดงตัวช่วยใน Finder";
+"Installed" = "ติดตั้งแล้ว";
+"Needs an update" = "ต้องอัปเดต";
+"Not installed" = "ยังไม่ได้ติดตั้ง";
+"Custom commands" = "คำสั่งที่กำหนดเอง";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "คำสั่งเชลล์ของคุณทำงานผ่านสคริปต์ขนาดเล็กที่ macOS เก็บไว้ในโฟลเดอร์ซึ่งมีเพียงคุณเท่านั้นที่เพิ่มไฟล์ได้ Right Shortcuts จะถามก่อนวางสคริปต์ไว้ที่นั่น";
+"Your custom commands need it before they can run." = "คำสั่งที่กำหนดเองของคุณต้องมีตัวช่วยนี้ก่อนจึงจะทำงานได้";
+"Custom Command…" = "คำสั่งที่กำหนดเอง…";
+"New Command" = "คำสั่งใหม่";
+"Empty script" = "สคริปต์เปล่า";
+"Runs your own shell script." = "สั่งทำงานเชลล์สคริปต์ของคุณเอง";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "ตัวช่วยคำสั่งไม่ตอบสนอง ให้ติดตั้งอีกครั้งในการตั้งค่า Right Shortcuts";
+"In the background" = "ในเบื้องหลัง";
+"In a Terminal window" = "ในหน้าต่างเทอร์มินัล";

@@ -48,6 +48,10 @@ public struct MenuItem: Codable, Identifiable, Hashable, Sendable {
 
     public var isSeparator: Bool { kind == .separator }
 
+    public var isCommand: Bool {
+        if case .command = kind { true } else { false }
+    }
+
     public var builtinAction: BuiltinAction? {
         if case .builtin(let action) = kind { action } else { nil }
     }
@@ -84,9 +88,9 @@ extension MenuItem.Kind {
     public var defaultTitle: String {
         switch self {
         case .builtin(let action): action.title
-        case .openWith(let app): "Open in \(app.appName)"
+        case .openWith(let app): String(localized: "Open in \(app.appName)")
         case .command(let command): command.name
-        case .separator: "Separator"
+        case .separator: String(localized: "Separator")
         }
     }
 
@@ -148,9 +152,9 @@ public enum OpenTarget: String, Codable, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .automatic: "Automatic"
-        case .items: "The selected items"
-        case .folder: "The enclosing folder"
+        case .automatic: String(localized: "Automatic")
+        case .items: String(localized: "The selected items")
+        case .folder: String(localized: "The enclosing folder")
         }
     }
 }
@@ -174,11 +178,15 @@ public enum RunMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case terminal
 
     public var id: String { rawValue }
+}
 
+#if DIRECT_DOWNLOAD
+extension RunMode {
     public var title: String {
         switch self {
-        case .background: "In the background"
-        case .terminal: "In a Terminal window"
+        case .background: String(localized: "In the background", table: Localized.commandsTable)
+        case .terminal: String(localized: "In a Terminal window", table: Localized.commandsTable)
         }
     }
 }
+#endif

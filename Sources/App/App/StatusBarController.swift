@@ -40,18 +40,18 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(status)
 
         if !extensionController.isEnabled {
-            menu.addItem(item("Turn On Finder Extension…", #selector(enableExtension)))
+            menu.addItem(item(String(localized: "Turn On Finder Extension…"), #selector(enableExtension)))
         }
-        menu.addItem(item(model.config.isPaused ? "Resume" : "Pause", #selector(togglePause)))
+        menu.addItem(item(model.config.isPaused ? String(localized: "Resume") : String(localized: "Pause"), #selector(togglePause)))
         menu.addItem(.separator())
-        menu.addItem(item("Settings…", #selector(openSettings), key: ","))
+        menu.addItem(item(String(localized: "Settings…"), #selector(openSettings), key: ","))
         menu.addItem(.separator())
-        menu.addItem(item("Quit Right Shortcuts", #selector(quit), key: "q"))
+        menu.addItem(item(String(localized: "Quit Right Shortcuts"), #selector(quit), key: "q"))
     }
 
     private var statusTitle: String {
-        if !extensionController.isEnabled { return "Finder extension is off" }
-        return model.config.isPaused ? "Paused" : "Active in Finder"
+        if !extensionController.isEnabled { return String(localized: "Finder extension is off") }
+        return model.config.isPaused ? String(localized: "Paused") : String(localized: "Active in Finder")
     }
 
     private func item(_ title: String, _ action: Selector, key: String = "") -> NSMenuItem {

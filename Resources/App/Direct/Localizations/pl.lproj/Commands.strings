@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Polecenie „%@” nie powiodło się: %@";
+"exit code %d" = "kod wyjścia %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Skrypt pomocniczy działa tylko w folderze, który się otwiera. Spróbuj ponownie, nie wybierając innego folderu.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "W tej kopii Right Shortcuts brakuje skryptu pomocniczego. Zainstaluj aplikację ponownie.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Własne polecenia działają za pośrednictwem małego skryptu pomocniczego, który macOS przechowuje w tym folderze. Kliknij w Instaluj, aby go tutaj dodać.";
+"Install" = "Instaluj";
+"%@ finished" = "Zakończono polecenie „%@”";
+"Script" = "Skrypt";
+"Run" = "Uruchamiaj";
+"Commands need a small helper installed once before they can run." = "Aby polecenia mogły działać, trzeba jednorazowo zainstalować mały skrypt pomocniczy.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Uruchamiany w zsh w bieżącym folderze. Zaznaczone rzeczy są przekazywane jako \"$@\". $RS_DIR zawiera folder, a $RS_PATHS – wszystkie ścieżki, każdą w osobnym wierszu.";
+"Update…" = "Uaktualnij…";
+"Install…" = "Instaluj…";
+"Command helper" = "Skrypt pomocniczy";
+"Install Helper…" = "Instaluj skrypt pomocniczy…";
+"Install Helper Again…" = "Instaluj ponownie skrypt pomocniczy…";
+"Show Helper in Finder" = "Pokaż skrypt pomocniczy w Finderze";
+"Installed" = "Zainstalowany";
+"Needs an update" = "Wymaga uaktualnienia";
+"Not installed" = "Niezainstalowany";
+"Custom commands" = "Własne polecenia";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Twoje polecenia powłoki działają za pośrednictwem małego skryptu, który macOS przechowuje w folderze, do którego tylko Ty możesz coś dodać. Right Shortcuts zapyta, zanim go tam umieści.";
+"Your custom commands need it before they can run." = "Bez niego Twoje własne polecenia nie będą działać.";
+"Custom Command…" = "Własne polecenie…";
+"New Command" = "Nowe polecenie";
+"Empty script" = "Pusty skrypt";
+"Runs your own shell script." = "Uruchamia Twój własny skrypt powłoki.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Skrypt pomocniczy nie odpowiedział. Zainstaluj go ponownie w ustawieniach Right Shortcuts.";
+"In the background" = "W tle";
+"In a Terminal window" = "W oknie Terminala";

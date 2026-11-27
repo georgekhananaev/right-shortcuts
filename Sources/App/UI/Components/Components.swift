@@ -87,8 +87,8 @@ extension MenuItem {
 
 /// Title, explanation and an optional trailing control at the top of a pane.
 struct PaneHeader<Accessory: View>: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     @ViewBuilder var accessory: Accessory
 
     var body: some View {
@@ -110,7 +110,7 @@ struct PaneHeader<Accessory: View>: View {
 }
 
 extension PaneHeader where Accessory == EmptyView {
-    init(title: String, subtitle: String) {
+    init(title: LocalizedStringKey, subtitle: LocalizedStringKey) {
         self.init(title: title, subtitle: subtitle) { EmptyView() }
     }
 }
@@ -157,7 +157,7 @@ enum Pickers {
 
     /// Asks for one or more folders.
     static func folders(message: String) -> [String] {
-        let panel = Panels.folderPicker(message: message, prompt: "Add", startingAt: home,
+        let panel = Panels.folderPicker(message: message, prompt: String(localized: "Add"), startingAt: home,
                                         allowsMultiple: true, canCreateFolders: true)
         return panel.runModal() == .OK ? panel.urls.map(\.path) : []
     }
@@ -169,8 +169,8 @@ enum Pickers {
         panel.allowedContentTypes = [.application]
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        panel.message = "Choose an app to open files and folders with."
-        panel.prompt = "Choose"
+        panel.message = String(localized: "Choose an app to open files and folders with.")
+        panel.prompt = String(localized: "Choose")
         return panel.runModal() == .OK ? panel.url : nil
     }
 
@@ -181,25 +181,52 @@ enum Pickers {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
         panel.treatsFilePackagesAsDirectories = false
-        panel.message = "Choose a file. New files will start as a copy of it."
-        panel.prompt = "Add Template"
+        panel.message = String(localized: "Choose a file. New files will start as a copy of it.")
+        panel.prompt = String(localized: "Add Template")
         return panel.runModal() == .OK ? panel.url : nil
     }
 }
 
 /// Section footer text, aligned with the rows above it.
 struct FooterText: View {
-    let text: String
+    private let text: Text
 
-    init(_ text: String) {
-        self.text = text
+    /// A fixed text, looked up in the app's translations.
+    init(_ key: LocalizedStringKey) {
+        text = Text(key)
+    }
+
+    /// A text that is already in the user's language.
+    init(verbatim string: String) {
+        text = Text(verbatim: string)
     }
 
     var body: some View {
-        Text(text)
+        text
             .multilineTextAlignment(.leading)
             .padding(.leading, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// An icon tile with a title and a line of explanation, for the rows in Overview.
+struct SetupRowLabel: View {
+    let title: String
+    let detail: String
+    let symbol: String
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 12) {
+            IconTile(symbol: symbol, color: color, size: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

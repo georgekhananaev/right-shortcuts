@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Η εντολή «%@» απέτυχε: %@";
+"exit code %d" = "κωδικός εξόδου %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Το βοηθητικό εντολών λειτουργεί μόνο στον φάκελο που ανοίγει. Δοκιμάστε ξανά χωρίς να επιλέξετε άλλον φάκελο.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Το βοηθητικό εντολών λείπει από αυτό το αντίγραφο του Right Shortcuts. Εγκαταστήστε ξανά την εφαρμογή.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Οι προσαρμοσμένες εντολές εκτελούνται μέσω ενός μικρού βοηθητικού σκριπτ που το macOS διατηρεί σε αυτόν τον φάκελο. Κάντε κλικ στην «Εγκατάσταση» για να προστεθεί εδώ.";
+"Install" = "Εγκατάσταση";
+"%@ finished" = "Η εντολή «%@» ολοκληρώθηκε";
+"Script" = "Σκριπτ";
+"Run" = "Εκτέλεση";
+"Commands need a small helper installed once before they can run." = "Για να εκτελούνται οι εντολές, πρέπει να εγκατασταθεί μία φορά ένα μικρό βοηθητικό.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Εκτελείται με zsh στον τρέχοντα φάκελο. Τα επιλεγμένα στοιχεία περνούν ως \"$@\". Το $RS_DIR περιέχει τον φάκελο και το $RS_PATHS όλες τις διαδρομές, μία ανά γραμμή.";
+"Update…" = "Ενημέρωση…";
+"Install…" = "Εγκατάσταση…";
+"Command helper" = "Βοηθητικό εντολών";
+"Install Helper…" = "Εγκατάσταση βοηθητικού…";
+"Install Helper Again…" = "Επανεγκατάσταση βοηθητικού…";
+"Show Helper in Finder" = "Εμφάνιση βοηθητικού στο Finder";
+"Installed" = "Εγκατεστημένο";
+"Needs an update" = "Χρειάζεται ενημέρωση";
+"Not installed" = "Μη εγκατεστημένο";
+"Custom commands" = "Προσαρμοσμένες εντολές";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Οι εντολές κελύφους σας εκτελούνται μέσω ενός μικρού σκριπτ που το macOS διατηρεί σε έναν φάκελο όπου μόνο εσείς μπορείτε να προσθέσετε αρχεία. Το Right Shortcuts ρωτά πριν το τοποθετήσει εκεί.";
+"Your custom commands need it before they can run." = "Οι προσαρμοσμένες εντολές σας το χρειάζονται για να εκτελεστούν.";
+"Custom Command…" = "Προσαρμοσμένη εντολή…";
+"New Command" = "Νέα εντολή";
+"Empty script" = "Κενό σκριπτ";
+"Runs your own shell script." = "Εκτελεί το δικό σας σκριπτ κελύφους.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Το βοηθητικό εντολών δεν ανταποκρίθηκε. Εγκαταστήστε το ξανά στις ρυθμίσεις του Right Shortcuts.";
+"In the background" = "Στο παρασκήνιο";
+"In a Terminal window" = "Σε παράθυρο του Τερματικού";

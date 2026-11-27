@@ -112,7 +112,7 @@ public enum FileTransfer {
                 try FileManager.default.moveItem(at: item, to: target)
                 return target
             case let code:
-                throw FileOperations.Failure.couldNotMove(name: name, reason: String(cString: strerror(code)))
+                throw FileOperations.Failure.couldNotMove(name: name, reason: FileOperations.reason(for: code))
             }
         }
     }
@@ -204,7 +204,7 @@ public enum FileTransfer {
         try control.checkCancelled()
         throw FileOperations.Failure.couldNotCopy(
             name: observer.failure?.name ?? source.lastPathComponent,
-            reason: String(cString: strerror(code))
+            reason: FileOperations.reason(for: code)
         )
     }
 }

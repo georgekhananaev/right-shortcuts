@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "Не вдалося виконати «%@»: %@";
+"exit code %d" = "код завершення %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Помічник команд працює лише в папці, що відкривається. Спробуйте ще раз, не обираючи іншої папки.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "У цій копії Right Shortcuts бракує помічника команд. Інсталюйте програму знову.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Власні команди виконуються через невеликий допоміжний скрипт, який macOS зберігає в цій папці. Клацніть «Інсталювати», щоб додати його сюди.";
+"Install" = "Інсталювати";
+"%@ finished" = "Команду «%@» виконано";
+"Script" = "Скрипт";
+"Run" = "Запускати";
+"Commands need a small helper installed once before they can run." = "Щоб команди могли виконуватися, потрібно один раз інсталювати невеликий помічник.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Виконується в zsh у поточній папці. Вибрані елементи передаються як \"$@\". $RS_DIR містить папку, а $RS_PATHS — усі шляхи, кожен в окремому рядку.";
+"Update…" = "Оновити…";
+"Install…" = "Інсталювати…";
+"Command helper" = "Помічник команд";
+"Install Helper…" = "Інсталювати помічник…";
+"Install Helper Again…" = "Інсталювати помічник знову…";
+"Show Helper in Finder" = "Показати помічник у Finder";
+"Installed" = "Інстальовано";
+"Needs an update" = "Потребує оновлення";
+"Not installed" = "Не інстальовано";
+"Custom commands" = "Власні команди";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Ваші команди оболонки виконуються через невеликий скрипт, який macOS зберігає в папці, куди додавати файли можете лише ви. Перш ніж покласти його туди, Right Shortcuts запитає дозволу.";
+"Your custom commands need it before they can run." = "Без нього ваші власні команди не зможуть виконуватися.";
+"Custom Command…" = "Власна команда…";
+"New Command" = "Нова команда";
+"Empty script" = "Порожній скрипт";
+"Runs your own shell script." = "Виконує ваш власний скрипт оболонки.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Помічник команд не відповів. Інсталюйте його знову в параметрах Right Shortcuts.";
+"In the background" = "У фоновому режимі";
+"In a Terminal window" = "У вікні Термінала";

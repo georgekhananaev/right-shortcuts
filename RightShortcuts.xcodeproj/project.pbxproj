@@ -71,6 +71,12 @@
 			path = Resources/FinderExtension/Bundle;
 			sourceTree = "<group>";
 		};
+		A10000000000000000000030 /* Localizations */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = Localizations;
+			path = Resources/Localizations;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,6 +107,7 @@
 				A10000000000000000000013 /* Finder Extension */,
 				A10000000000000000000014 /* App Resources */,
 				A10000000000000000000015 /* Finder Extension Resources */,
+				A10000000000000000000030 /* Localizations */,
 				A10000000000000000000019 /* Settings Files */,
 				A1000000000000000000001A /* Products */,
 			);
@@ -138,6 +145,7 @@
 				A1000000000000000000001E /* Resources */,
 				A1000000000000000000001F /* Pack Office Templates */,
 				A1000000000000000000000C /* Embed Foundation Extensions */,
+				A10000000000000000000031 /* Add Direct Download Extras */,
 			);
 			buildRules = (
 			);
@@ -147,6 +155,7 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000012 /* App */,
 				A10000000000000000000014 /* App Resources */,
+				A10000000000000000000030 /* Localizations */,
 			);
 			name = "Right Shortcuts";
 			packageProductDependencies = (
@@ -172,6 +181,7 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000013 /* Finder Extension */,
 				A10000000000000000000015 /* Finder Extension Resources */,
+				A10000000000000000000030 /* Localizations */,
 			);
 			name = "Right Shortcuts Finder Extension";
 			packageProductDependencies = (
@@ -205,6 +215,55 @@
 			knownRegions = (
 				en,
 				Base,
+				ar,
+				bn,
+				ca,
+				cs,
+				da,
+				de,
+				el,
+				"en-AU",
+				"en-CA",
+				"en-GB",
+				es,
+				"es-419",
+				fi,
+				fr,
+				"fr-CA",
+				gu,
+				he,
+				hi,
+				hr,
+				hu,
+				id,
+				it,
+				ja,
+				kn,
+				ko,
+				ml,
+				mr,
+				ms,
+				nb,
+				nl,
+				or,
+				pa,
+				pl,
+				"pt-BR",
+				"pt-PT",
+				ro,
+				ru,
+				sk,
+				sl,
+				sv,
+				ta,
+				te,
+				th,
+				tr,
+				uk,
+				ur,
+				vi,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = A10000000000000000000018;
 			minimizedProjectReferenceProxies = 1;
@@ -259,6 +318,25 @@
 			shellPath = /bin/sh;
 			shellScript = "# Zips the Word, Excel and PowerPoint template sources into real documents.\n\"$SRCROOT/scripts/pack-templates.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Templates\"\n";
 		};
+		A10000000000000000000031 /* Add Direct Download Extras */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Add Direct Download Extras";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The edition from GitHub is built with the DIRECT_DOWNLOAD compilation condition (see the Makefile).\n# It adds the helper for custom commands; the Mac App Store edition gets none of it.\ncase \" $SWIFT_ACTIVE_COMPILATION_CONDITIONS \" in\n  *\" DIRECT_DOWNLOAD \"*) \"$SRCROOT/scripts/add-direct-extras.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\" \"$TARGET_BUILD_DIR/$INFOPLIST_PATH\" ;;\nesac\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -296,7 +374,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = F58P5D34H9;
@@ -305,7 +383,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -323,7 +401,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = F58P5D34H9;
@@ -331,7 +409,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 6.0;

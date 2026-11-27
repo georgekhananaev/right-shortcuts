@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ ਨਾਕਾਮ ਰਹੀ: %@";
+"exit code %d" = "ਐਗਜ਼ਿਟ ਕੋਡ %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "ਕਮਾਂਡ ਹੈਲਪਰ ਸਿਰਫ਼ ਉਸੇ ਫੋਲਡਰ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ ਜੋ ਆਪਣੇ-ਆਪ ਖੁੱਲ੍ਹਦਾ ਹੈ। ਕੋਈ ਹੋਰ ਫੋਲਡਰ ਚੁਣੇ ਬਿਨਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts ਦੀ ਇਸ ਕਾਪੀ ਵਿੱਚ ਕਮਾਂਡ ਹੈਲਪਰ ਨਹੀਂ ਹੈ। ਐਪ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ।";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "ਕਸਟਮ ਕਮਾਂਡਾਂ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਹੈਲਪਰ ਸਕ੍ਰਿਪਟ ਰਾਹੀਂ ਚੱਲਦੀਆਂ ਹਨ, ਜਿਸ ਨੂੰ macOS ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਰੱਖਦਾ ਹੈ। ਇਸ ਨੂੰ ਇੱਥੇ ਜੋੜਨ ਲਈ “ਇੰਸਟਾਲ ਕਰੋ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ।";
+"Install" = "ਇੰਸਟਾਲ ਕਰੋ";
+"%@ finished" = "%@ ਪੂਰੀ ਹੋ ਗਈ";
+"Script" = "ਸਕ੍ਰਿਪਟ";
+"Run" = "ਚਲਾਓ";
+"Commands need a small helper installed once before they can run." = "ਕਮਾਂਡਾਂ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਹੈਲਪਰ ਇੱਕ ਵਾਰ ਇੰਸਟਾਲ ਕਰਨਾ ਪੈਂਦਾ ਹੈ।";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "ਮੌਜੂਦਾ ਫੋਲਡਰ ਵਿੱਚ zsh ਨਾਲ ਚੱਲਦੀ ਹੈ। ਚੁਣੀਆਂ ਆਈਟਮਾਂ \"$@\" ਵਜੋਂ ਮਿਲਦੀਆਂ ਹਨ। $RS_DIR ਵਿੱਚ ਫੋਲਡਰ ਹੁੰਦਾ ਹੈ ਅਤੇ $RS_PATHS ਵਿੱਚ ਹਰ ਪਾਥ ਵੱਖਰੀ ਲਾਈਨ ’ਤੇ ਹੁੰਦਾ ਹੈ।";
+"Update…" = "ਅੱਪਡੇਟ ਕਰੋ…";
+"Install…" = "ਇੰਸਟਾਲ ਕਰੋ…";
+"Command helper" = "ਕਮਾਂਡ ਹੈਲਪਰ";
+"Install Helper…" = "ਹੈਲਪਰ ਇੰਸਟਾਲ ਕਰੋ…";
+"Install Helper Again…" = "ਹੈਲਪਰ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ…";
+"Show Helper in Finder" = "ਹੈਲਪਰ Finder ਵਿੱਚ ਦਿਖਾਓ";
+"Installed" = "ਇੰਸਟਾਲ ਹੈ";
+"Needs an update" = "ਅੱਪਡੇਟ ਦੀ ਲੋੜ ਹੈ";
+"Not installed" = "ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ";
+"Custom commands" = "ਕਸਟਮ ਕਮਾਂਡਾਂ";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ਤੁਹਾਡੀਆਂ ਸ਼ੈੱਲ ਕਮਾਂਡਾਂ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਸਕ੍ਰਿਪਟ ਰਾਹੀਂ ਚੱਲਦੀਆਂ ਹਨ, ਜਿਸ ਨੂੰ macOS ਅਜਿਹੇ ਫੋਲਡਰ ਵਿੱਚ ਰੱਖਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਤੁਸੀਂ ਕੁਝ ਜੋੜ ਸਕਦੇ ਹੋ। ਇਸ ਨੂੰ ਉੱਥੇ ਰੱਖਣ ਤੋਂ ਪਹਿਲਾਂ Right Shortcuts ਪੁੱਛਦਾ ਹੈ।";
+"Your custom commands need it before they can run." = "ਤੁਹਾਡੀਆਂ ਕਸਟਮ ਕਮਾਂਡਾਂ ਇਸ ਤੋਂ ਬਿਨਾਂ ਨਹੀਂ ਚੱਲ ਸਕਦੀਆਂ।";
+"Custom Command…" = "ਕਸਟਮ ਕਮਾਂਡ…";
+"New Command" = "ਨਵੀਂ ਕਮਾਂਡ";
+"Empty script" = "ਖ਼ਾਲੀ ਸਕ੍ਰਿਪਟ";
+"Runs your own shell script." = "ਤੁਹਾਡੀ ਆਪਣੀ ਸ਼ੈੱਲ ਸਕ੍ਰਿਪਟ ਚਲਾਉਂਦੀ ਹੈ।";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "ਕਮਾਂਡ ਹੈਲਪਰ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। Right Shortcuts ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ।";
+"In the background" = "ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ";
+"In a Terminal window" = "Terminal ਵਿੰਡੋ ਵਿੱਚ";

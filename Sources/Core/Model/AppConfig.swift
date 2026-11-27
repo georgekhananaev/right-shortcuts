@@ -17,8 +17,8 @@ public enum MenuLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .submenu: "Grouped in a submenu"
-        case .inline: "Directly in the menu"
+        case .submenu: String(localized: "Grouped in a submenu")
+        case .inline: String(localized: "Directly in the menu")
         }
     }
 }
@@ -48,7 +48,8 @@ public struct AppConfig: Codable, Equatable, Sendable {
     /// - Parameters:
     ///   - homeDirectory: Used for the default quick folders.
     ///   - apps: Apps to offer as "Open in …" items, most important first.
-    public static func makeDefault(homeDirectory: String, apps: [OpenWithApp]) -> AppConfig {
+    ///   - extraItems: Items added after the built-in ones, such as example commands.
+    public static func makeDefault(homeDirectory: String, apps: [OpenWithApp], extraItems: [MenuItem] = []) -> AppConfig {
         var config = AppConfig()
         let appItems = apps.map { MenuItem(kind: .openWith(app: $0)) }
         config.items = [MenuItem.builtin(.newFile), .separator()]
@@ -57,36 +58,12 @@ public struct AppConfig: Codable, Equatable, Sendable {
             + [.builtin(.copyPath), .builtin(.copyName), .builtin(.copyPathAs), .builtin(.copyContents), .separator()]
             + [.builtin(.copyTo), .builtin(.moveTo), .builtin(.goTo), .separator()]
             + [.builtin(.makeExecutable), .builtin(.hide), .builtin(.unhide), .builtin(.airDrop), .builtin(.deletePermanently)]
-            + [.separator()]
-            + exampleCommands
+            + (extraItems.isEmpty ? [] : [.separator()] + extraItems)
         config.quickFolders = ["Desktop", "Documents", "Downloads"].map {
             QuickFolder(path: (homeDirectory as NSString).appendingPathComponent($0))
         }
         return config
     }
-
-    /// Commands that show what custom scripts can do. Off until the user turns them on.
-    public static let exampleCommands: [MenuItem] = [
-        MenuItem(
-            kind: .command(command: CustomCommand(
-                name: "Copy SHA-256 Checksum",
-                script: #"shasum -a 256 "$@" | awk '{print $1}' | pbcopy"#
-            )),
-            customSymbol: "number.square",
-            isEnabled: false,
-            contexts: [.files, .toolbar]
-        ),
-        MenuItem(
-            kind: .command(command: CustomCommand(
-                name: "Convert to PNG",
-                script: #"for f in "$@"; do sips -s format png "$f" --out "${f%.*}.png"; done"#
-            )),
-            customSymbol: "photo",
-            isEnabled: false,
-            contexts: [.files, .toolbar],
-            fileExtensions: ["jpg", "jpeg", "heic", "tiff", "webp", "gif", "bmp"]
-        ),
-    ]
 
     /// Adds built-in actions and templates that a newer version introduced, so upgrades
     /// never hide new features. New entries are appended switched off.
@@ -111,6 +88,13 @@ public struct AppConfig: Codable, Equatable, Sendable {
     /// would drop settings this version doesn't know about.
     public var isFromNewerVersion: Bool {
         schemaVersion > AppConfig.currentSchemaVersion
+    }
+
+    /// The same settings without custom commands, for the edition that can't run them.
+    public func withoutCommands() -> AppConfig {
+        var copy = self
+        copy.items.removeAll(where: \.isCommand)
+        return copy
     }
 
     /// Whether the path sits inside one of the excluded folders.

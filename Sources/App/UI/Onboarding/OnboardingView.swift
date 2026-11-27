@@ -68,7 +68,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 14) {
                 feature("doc.badge.plus", .orange, "New files in a click", "Text, Markdown, Word, Excel, scripts or your own templates.")
                 feature("terminal", .indigo, "Open in your tools", "Terminal, VS Code, Cursor, Zed or any app you like.")
-                feature("doc.on.clipboard", .blue, "Copy, move and more", "Copy paths, send to favorite folders, hide items or run scripts.")
+                feature("doc.on.clipboard", .blue, "Copy, move and more", "Copy paths, send files to favorite folders, hide items and more.")
             }
             .padding(.top, 10)
         }
@@ -119,17 +119,19 @@ struct OnboardingView: View {
 
             if access.folders.isEmpty {
                 Button {
-                    access.allowEverywhere()
+                    access.allowHomeFolder()
                 } label: {
-                    Text("Allow Every Folder…").frame(minWidth: 200)
+                    Text("Allow Home Folder…").frame(minWidth: 200)
                 }
                 .controlSize(.large)
                 .buttonStyle(.borderedProminent)
                 .padding(.top, 6)
-                Text("Choose your disk in the window that opens. One step, and it works on every folder and drive.")
+                Text("Click Allow in the window that opens. That covers Desktop, Documents, Downloads and your other folders.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Button("Choose Specific Folders…") { access.allowAnotherFolder() }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 420)
+                Button("Choose Other Folders…") { access.allowAnotherFolder() }
                     .buttonStyle(.link)
                 Text("Or skip this. Right Shortcuts then asks for each folder the first time you use it there.")
                     .font(.caption)
@@ -137,25 +139,20 @@ struct OnboardingView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 420)
             } else {
-                Label(access.worksEverywhere ? "Right Shortcuts can work in every folder" : allowedSummary,
-                      systemImage: "checkmark.circle.fill")
+                Label(allowedSummary, systemImage: "checkmark.circle.fill")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.green)
                     .multilineTextAlignment(.center)
                     .padding(.top, 8)
-                if !access.worksEverywhere {
-                    Button("Allow Another Folder…") { access.allowAnotherFolder() }
-                        .buttonStyle(.link)
-                    Button("Allow Every Folder Instead…") { access.allowEverywhere() }
-                        .buttonStyle(.link)
-                }
+                Button("Allow Another Folder…") { access.allowAnotherFolder() }
+                    .buttonStyle(.link)
             }
         }
     }
 
     private var allowedSummary: String {
         let names = access.folders.map { FileManager.default.displayName(atPath: $0) }
-        return "Allowed: " + names.joined(separator: ", ")
+        return String(localized: "Allowed: \(names.formatted(.list(type: .and)))")
     }
 
     private var coverageStep: some View {
@@ -179,7 +176,7 @@ struct OnboardingView: View {
                         FolderRow(path: path) { model.config.watchedFolders.removeAll { $0 == path } }
                     }
                     Button {
-                        let picked = Pickers.folders(message: "Choose folders where the menu should appear.")
+                        let picked = Pickers.folders(message: String(localized: "Choose folders where the menu should appear."))
                         let existing = Set(model.config.watchedFolders)
                         model.config.watchedFolders += picked.filter { !existing.contains($0) }
                     } label: {
@@ -223,7 +220,7 @@ struct OnboardingView: View {
 
     // MARK: - Pieces
 
-    private func switchRow(_ title: String, isOn: Binding<Bool>) -> some View {
+    private func switchRow(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title)
             Spacer()
@@ -265,7 +262,7 @@ struct OnboardingView: View {
         .background(.bar)
     }
 
-    private var primaryTitle: String {
+    private var primaryTitle: LocalizedStringKey {
         switch step {
         case .welcome: "Get Started"
         case .finderExtension: extensionController.isEnabled ? "Continue" : "Skip for Now"
@@ -280,7 +277,7 @@ struct OnboardingView: View {
         withAnimation(.snappy(duration: 0.3)) { step = next }
     }
 
-    private func feature(_ symbol: String, _ color: Color, _ title: String, _ detail: String) -> some View {
+    private func feature(_ symbol: String, _ color: Color, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
         HStack(spacing: 14) {
             IconTile(symbol: symbol, color: color, size: 34)
             VStack(alignment: .leading, spacing: 2) {
@@ -292,7 +289,8 @@ struct OnboardingView: View {
         }
     }
 
-    private func coverageCard(_ coverage: Coverage, symbol: String, title: String, detail: String) -> some View {
+    private func coverageCard(_ coverage: Coverage, symbol: String, title: LocalizedStringKey,
+                              detail: LocalizedStringKey) -> some View {
         let isSelected = model.config.coverage == coverage
         return Button {
             model.config.coverage = coverage

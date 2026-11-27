@@ -8,7 +8,6 @@ struct MenuItemEditor: View {
     let onSave: (MenuItem) -> Void
     let onRemove: () -> Void
     @Environment(\.dismiss) private var dismiss
-    @Environment(AccessController.self) private var access
 
     init(item: MenuItem, isNew: Bool, onSave: @escaping (MenuItem) -> Void, onRemove: @escaping () -> Void) {
         _draft = State(initialValue: item)
@@ -28,10 +27,15 @@ struct MenuItemEditor: View {
                 switch draft.kind {
                 case .openWith(let app):
                     appSection(app)
+                #if DIRECT_DOWNLOAD
                 case .command(let command):
-                    commandSection(command)
+                    CommandScriptSection(command: command) { draft.kind = .command(command: $0) }
                 case .builtin, .separator:
                     EmptyView()
+                #else
+                case .builtin, .separator, .command:
+                    EmptyView()
+                #endif
                 }
                 if case .openWith = draft.kind {} else {
                     Section("Icon") {
@@ -105,7 +109,7 @@ struct MenuItemEditor: View {
                     }
                 }
             }
-            Picker("Open", selection: Binding(
+            Picker("What to open", selection: Binding(
                 get: { app.target },
                 set: { target in
                     var updated = app
@@ -117,50 +121,11 @@ struct MenuItemEditor: View {
             }
             if app.target == .automatic {
                 Text(KnownApps.isTerminal(bundleID: app.bundleID)
-                     ? "\(app.appName) is a terminal, so it gets the folder. Selected files open their enclosing folder."
-                     : "\(app.appName) gets the selected items, or the current folder when nothing is selected.")
+                     ? String(localized: "\(app.appName) is a terminal, so it gets the folder. Selected files open their enclosing folder.")
+                     : String(localized: "\(app.appName) gets the selected items, or the current folder when nothing is selected."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-        }
-    }
-
-    private func commandSection(_ command: CustomCommand) -> some View {
-        Section {
-            TextEditor(text: Binding(
-                get: { command.script },
-                set: { script in
-                    var updated = command
-                    updated.script = script
-                    draft.kind = .command(command: updated)
-                }
-            ))
-            .font(.system(.body, design: .monospaced))
-            .frame(minHeight: 120)
-            .accessibilityLabel("Script")
-            Picker("Run", selection: Binding(
-                get: { command.runMode },
-                set: { mode in
-                    var updated = command
-                    updated.runMode = mode
-                    draft.kind = .command(command: updated)
-                }
-            )) {
-                ForEach(RunMode.allCases) { Text($0.title).tag($0) }
-            }
-            if access.helperState != .installed {
-                LabeledContent {
-                    Button(access.helperState == .outdated ? "Update…" : "Install…") { access.installHelperFromSettings() }
-                } label: {
-                    Label("Commands need a small helper installed once before they can run.",
-                          systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
-                }
-            }
-        } header: {
-            Text("Script")
-        } footer: {
-            FooterText("Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line.")
         }
     }
 
@@ -190,9 +155,13 @@ struct MenuItemEditor: View {
     private var kindDescription: String {
         switch draft.kind {
         case .builtin(let action): action.summary
-        case .openWith(let app): "Opens items with \(app.appName)."
-        case .command: "Runs your own shell script."
-        case .separator: "A line between groups of items."
+        case .openWith(let app): String(localized: "Opens items with \(app.appName).")
+        case .separator: String(localized: "A line between groups of items.")
+        #if DIRECT_DOWNLOAD
+        case .command: CustomCommand.explanation
+        #else
+        case .command: ""
+        #endif
         }
     }
 
@@ -249,7 +218,7 @@ struct SymbolPicker: View {
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 6) {
-            cell(symbol: defaultSymbol, value: nil, label: "Default icon")
+            cell(symbol: defaultSymbol, value: nil, label: String(localized: "Default icon"))
             ForEach(Self.symbols.filter { $0 != defaultSymbol }, id: \.self) { symbol in
                 cell(symbol: symbol, value: symbol, label: symbol)
             }

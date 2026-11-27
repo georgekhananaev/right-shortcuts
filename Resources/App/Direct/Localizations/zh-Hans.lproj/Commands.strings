@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "“%@”运行失败：%@";
+"exit code %d" = "退出代码%d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "命令辅助脚本只能放在自动打开的那个文件夹里。请重试，不要改选其他文件夹。";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "这份Right Shortcuts中缺少命令辅助脚本。请重新安装App。";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "自定义命令需要通过一个小型辅助脚本来运行，macOS会将它存放在此文件夹中。点按“安装”即可将它添加到这里。";
+"Install" = "安装";
+"%@ finished" = "“%@”已完成";
+"Script" = "脚本";
+"Run" = "运行方式";
+"Commands need a small helper installed once before they can run." = "命令需要先安装一次小型辅助脚本才能运行。";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "在当前文件夹中用zsh运行。所选项目以\"$@\"传入；$RS_DIR是文件夹路径，$RS_PATHS则每行列出一个路径。";
+"Update…" = "更新…";
+"Install…" = "安装…";
+"Command helper" = "命令辅助脚本";
+"Install Helper…" = "安装辅助脚本…";
+"Install Helper Again…" = "重新安装辅助脚本…";
+"Show Helper in Finder" = "在访达中显示辅助脚本";
+"Installed" = "已安装";
+"Needs an update" = "需要更新";
+"Not installed" = "未安装";
+"Custom commands" = "自定义命令";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "你的Shell命令通过一个小脚本运行，macOS将它存放在一个只有你才能添加内容的文件夹中。Right Shortcuts放入之前会先询问你。";
+"Your custom commands need it before they can run." = "你的自定义命令需要它才能运行。";
+"Custom Command…" = "自定义命令…";
+"New Command" = "新命令";
+"Empty script" = "空白脚本";
+"Runs your own shell script." = "运行你自己的Shell脚本。";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "命令辅助脚本没有响应。请在Right Shortcuts设置中重新安装。";
+"In the background" = "在后台";
+"In a Terminal window" = "在终端窗口中";

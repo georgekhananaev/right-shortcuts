@@ -1,0 +1,32 @@
+/* The texts for custom commands, which only the edition downloaded from GitHub has. */
+
+"%@ failed: %@" = "%@ mislykkedes: %@";
+"exit code %d" = "afslutningskode %d";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Kommandohjælperen virker kun i den mappe, der åbnes. Prøv igen uden at vælge en anden mappe.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Kommandohjælperen mangler i denne kopi af Right Shortcuts. Installer appen igen.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Egne kommandoer afvikles via en lille hjælpeinstruks, som macOS opbevarer i denne mappe. Klik på Installer for at tilføje den her.";
+"Install" = "Installer";
+"%@ finished" = "%@ er færdig";
+"Script" = "Instruks";
+"Run" = "Afvikl";
+"Commands need a small helper installed once before they can run." = "Kommandoer kræver, at en lille hjælper installeres én gang, før de kan afvikles.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Afvikles med zsh i den aktuelle mappe. De valgte emner overføres som \"$@\". $RS_DIR indeholder mappen, og $RS_PATHS indeholder alle stier på hver sin linje.";
+"Update…" = "Opdater…";
+"Install…" = "Installer…";
+"Command helper" = "Kommandohjælper";
+"Install Helper…" = "Installer hjælper…";
+"Install Helper Again…" = "Installer hjælper igen…";
+"Show Helper in Finder" = "Vis hjælper i Finder";
+"Installed" = "Installeret";
+"Needs an update" = "Skal opdateres";
+"Not installed" = "Ikke installeret";
+"Custom commands" = "Egne kommandoer";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Dine shell-kommandoer afvikles via en lille instruks, som macOS opbevarer i en mappe, kun du kan føje noget til. Right Shortcuts spørger, før instruksen lægges der.";
+"Your custom commands need it before they can run." = "Dine egne kommandoer kan ikke afvikles uden den.";
+"Custom Command…" = "Egen kommando…";
+"New Command" = "Ny kommando";
+"Empty script" = "Tom instruks";
+"Runs your own shell script." = "Afvikler din egen shell-instruks.";
+"The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Kommandohjælperen svarede ikke. Installer den igen i indstillingerne til Right Shortcuts.";
+"In the background" = "I baggrunden";
+"In a Terminal window" = "I et Terminal-vindue";
