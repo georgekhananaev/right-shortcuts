@@ -16,6 +16,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - A permission for the whole startup disk saved by version 1.0.0 is removed when the app starts, and the app says so once. Allow your home folder instead.
 - New File also shows when you right-click a file and creates the new file in the same folder. If you changed where New File appears, your choice is kept.
 - Opening more than five items at once in an app, such as Terminal, asks first.
+- The App Store name no longer uses Apple's “Finder” trademark: it is “Right Shortcuts: Context Menu” in English, with a matching name in every language (Mac App Store edition).
 ### Fixed
 - Settings and the menu bar no longer say the Finder extension is off while its menu works, which macOS sometimes reported after a reinstall.
 - Icons in Finder's right-click menu stay readable in Dark Mode instead of showing dark on a dark menu.
