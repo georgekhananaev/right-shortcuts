@@ -162,6 +162,9 @@ final class ActionRunner {
         }
         try TemplateWriter.write(template, to: destination,
                                  bundledTemplates: Bundle.main.resourceURL?.appendingPathComponent("Templates"))
+        // Finder doesn't always notice a new file in an open window by itself (seen on macOS 26, even
+        // for files made in Terminal). Selecting it makes Finder show it, like its own New Folder does.
+        NSWorkspace.shared.activateFileViewerSelecting([destination])
         if model.config.openCreatedFile {
             NSWorkspace.shared.open(destination)
         } else {

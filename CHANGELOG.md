@@ -23,3 +23,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - Longer messages, such as notices at startup, stay on screen long enough to read.
 - Deleting the extension when naming a new file no longer leaves a file that opens nowhere: “Report” for a Word document becomes “Report.docx”.
 - VoiceOver no longer reads the icons in the menu preview as unrelated words like “Junk” or “Radio”.
+- A new file shows up in Finder right away: New File selects it in its folder's window, even when Finder hadn't noticed the change.
