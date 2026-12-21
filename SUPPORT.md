@@ -29,7 +29,7 @@ Right Shortcuts doesn't take access to the startup disk as a whole. If you choos
 
 ### Where are custom commands?
 
-Custom commands, your own shell scripts in the menu, are part of the copy you download from [GitHub](https://github.com/georgekhananaev/right-shortcuts/releases/latest). The Mac App Store edition doesn't have them, because they need a helper script outside the app, which the App Store doesn't allow. If you move from the download to the App Store edition, your commands leave the menu; a copy of your settings with the commands is kept next to the settings file.
+Custom commands, your own shell scripts in the menu, exist only in the copy built from this project's GitHub page. The Mac App Store edition doesn't include them. If you move from that copy to the App Store edition, your commands leave the menu; a copy of your settings with the commands is kept next to the settings file.
 
 ### A custom command doesn't run
 
