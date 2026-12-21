@@ -26,3 +26,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - VoiceOver no longer reads the icons in the menu preview as unrelated words like “Junk” or “Radio”.
 - A new file shows up in Finder right away: New File selects it in its folder's window, even when Finder hadn't noticed the change.
 - Adding a quick folder refuses the startup disk as a whole, as the access window already did, also when it is picked as “Macintosh HD” under Volumes.
+- The app has a menu bar while one of its windows is open, so ⌘Q, ⌘W and copy and paste work in Settings.

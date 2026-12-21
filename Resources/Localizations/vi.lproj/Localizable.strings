@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Sẽ được lưu thành “%@”.";
 "Names that start with a dot are hidden in Finder." = "Các tên bắt đầu bằng dấu chấm sẽ bị ẩn trong Finder.";
 "Each folder opens in its own window." = "Mỗi thư mục sẽ mở trong một cửa sổ riêng.";
+"About %@" = "Giới thiệu về %@";
+"Hide %@" = "Ẩn %@";
+"Hide Others" = "Ẩn các mục khác";
+"Show All" = "Hiển thị tất cả";
+"Undo" = "Hoàn tác";
+"Redo" = "Làm lại";
+"Cut" = "Cắt";
+"Copy" = "Sao chép";
+"Paste" = "Dán";
+"Select All" = "Chọn tất cả";
+"Window" = "Cửa sổ";
+"Minimize" = "Thu nhỏ";
+"Close" = "Đóng";

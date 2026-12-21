@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "سيتم الحفظ باسم \"%@\".";
 "Names that start with a dot are hidden in Finder." = "الأسماء التي تبدأ بنقطة تكون مخفية في Finder.";
 "Each folder opens in its own window." = "يُفتح كل مجلد في نافذة خاصة به.";
+"About %@" = "حول %@";
+"Hide %@" = "إخفاء %@";
+"Hide Others" = "إخفاء الآخرين";
+"Show All" = "إظهار الكل";
+"Undo" = "تراجع";
+"Redo" = "إعادة";
+"Cut" = "قص";
+"Copy" = "نسخ";
+"Paste" = "لصق";
+"Select All" = "تحديد الكل";
+"Window" = "نافذة";
+"Minimize" = "تصغير";
+"Close" = "إغلاق";

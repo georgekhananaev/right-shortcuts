@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "“%@”として保存されます。";
 "Names that start with a dot are hidden in Finder." = "ピリオドで始まる名前はFinderで非表示になります。";
 "Each folder opens in its own window." = "フォルダごとに別のウインドウで開きます。";
+"About %@" = "%@について";
+"Hide %@" = "%@を非表示";
+"Hide Others" = "ほかを非表示";
+"Show All" = "すべてを表示";
+"Undo" = "取り消す";
+"Redo" = "やり直す";
+"Cut" = "カット";
+"Copy" = "コピー";
+"Paste" = "ペースト";
+"Select All" = "すべてを選択";
+"Window" = "ウインドウ";
+"Minimize" = "しまう";
+"Close" = "閉じる";

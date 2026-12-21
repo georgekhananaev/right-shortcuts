@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "จะบันทึกเป็น “%@”";
 "Names that start with a dot are hidden in Finder." = "ชื่อที่ขึ้นต้นด้วยจุดจะถูกซ่อนใน Finder";
 "Each folder opens in its own window." = "แต่ละโฟลเดอร์จะเปิดในหน้าต่างของตัวเอง";
+"About %@" = "เกี่ยวกับ %@";
+"Hide %@" = "ซ่อน %@";
+"Hide Others" = "ซ่อนอื่นๆ";
+"Show All" = "แสดงทั้งหมด";
+"Undo" = "เลิกทำ";
+"Redo" = "ทำซ้ำ";
+"Cut" = "ตัด";
+"Copy" = "คัดลอก";
+"Paste" = "วาง";
+"Select All" = "เลือกทั้งหมด";
+"Window" = "หน้าต่าง";
+"Minimize" = "ย่อเก็บ";
+"Close" = "ปิด";

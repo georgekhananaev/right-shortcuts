@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "“%@” या नावाने सेव्ह होईल.";
 "Names that start with a dot are hidden in Finder." = "बिंदूने सुरू होणारी नावे Finder मध्ये लपलेली असतात.";
 "Each folder opens in its own window." = "प्रत्येक फोल्डर स्वतंत्र विंडोमध्ये उघडेल.";
+"About %@" = "%@ विषयी";
+"Hide %@" = "%@ लपवा";
+"Hide Others" = "इतर लपवा";
+"Show All" = "सर्व दाखवा";
+"Undo" = "पूर्ववत करा";
+"Redo" = "पुन्हा करा";
+"Cut" = "कट करा";
+"Copy" = "कॉपी करा";
+"Paste" = "पेस्ट करा";
+"Select All" = "सर्व निवडा";
+"Window" = "विंडो";
+"Minimize" = "लहान करा";
+"Close" = "बंद करा";

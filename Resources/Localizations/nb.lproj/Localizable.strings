@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Lagres som «%@».";
 "Names that start with a dot are hidden in Finder." = "Navn som starter med punktum, er skjult i Finder.";
 "Each folder opens in its own window." = "Hver mappe åpnes i sitt eget vindu.";
+"About %@" = "Om %@";
+"Hide %@" = "Skjul %@";
+"Hide Others" = "Skjul andre";
+"Show All" = "Vis alle";
+"Undo" = "Angre";
+"Redo" = "Gjør om";
+"Cut" = "Klipp ut";
+"Copy" = "Kopier";
+"Paste" = "Lim inn";
+"Select All" = "Velg alle";
+"Window" = "Vindu";
+"Minimize" = "Minimer";
+"Close" = "Lukk";

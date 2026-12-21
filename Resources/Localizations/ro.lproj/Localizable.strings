@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Va fi salvat ca „%@”.";
 "Names that start with a dot are hidden in Finder." = "Numele care încep cu punct sunt ascunse în Finder.";
 "Each folder opens in its own window." = "Fiecare dosar se deschide în propria fereastră.";
+"About %@" = "Despre %@";
+"Hide %@" = "Ascunde %@";
+"Hide Others" = "Ascunde celelalte";
+"Show All" = "Afișează tot";
+"Undo" = "Anulează";
+"Redo" = "Refă";
+"Cut" = "Decupează";
+"Copy" = "Copiază";
+"Paste" = "Lipește";
+"Select All" = "Selectează tot";
+"Window" = "Fereastră";
+"Minimize" = "Minimizează";
+"Close" = "Închide";

@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Tallennetaan nimellä ”%@”.";
 "Names that start with a dot are hidden in Finder." = "Pisteellä alkavat nimet ovat Finderissa piilossa.";
 "Each folder opens in its own window." = "Jokainen kansio avautuu omaan ikkunaansa.";
+"About %@" = "Tietoja: %@";
+"Hide %@" = "Kätke %@";
+"Hide Others" = "Kätke muut";
+"Show All" = "Näytä kaikki";
+"Undo" = "Kumoa";
+"Redo" = "Tee uudelleen";
+"Cut" = "Leikkaa";
+"Copy" = "Kopioi";
+"Paste" = "Liitä";
+"Select All" = "Valitse kaikki";
+"Window" = "Ikkuna";
+"Minimize" = "Minimoi";
+"Close" = "Sulje";

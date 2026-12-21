@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "“%@” নামে সেভ হবে।";
 "Names that start with a dot are hidden in Finder." = "বিন্দু দিয়ে শুরু হওয়া নাম Finder-এ লুকানো থাকে।";
 "Each folder opens in its own window." = "প্রতিটি ফোল্ডার আলাদা উইন্ডোতে খুলবে।";
+"About %@" = "%@ সম্পর্কে";
+"Hide %@" = "%@ লুকান";
+"Hide Others" = "অন্যগুলি লুকান";
+"Show All" = "সব দেখান";
+"Undo" = "পূর্বাবস্থায় ফেরান";
+"Redo" = "আবার করুন";
+"Cut" = "কাট করুন";
+"Copy" = "কপি করুন";
+"Paste" = "পেস্ট করুন";
+"Select All" = "সব নির্বাচন করুন";
+"Window" = "উইন্ডো";
+"Minimize" = "ছোট করুন";
+"Close" = "বন্ধ করুন";

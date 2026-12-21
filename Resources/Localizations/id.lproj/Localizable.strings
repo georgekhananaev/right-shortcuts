@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Akan disimpan sebagai “%@”.";
 "Names that start with a dot are hidden in Finder." = "Nama yang diawali titik disembunyikan di Finder.";
 "Each folder opens in its own window." = "Setiap folder terbuka di jendelanya sendiri.";
+"About %@" = "Tentang %@";
+"Hide %@" = "Sembunyikan %@";
+"Hide Others" = "Sembunyikan yang Lain";
+"Show All" = "Tampilkan Semua";
+"Undo" = "Batalkan";
+"Redo" = "Ulangi";
+"Cut" = "Potong";
+"Copy" = "Salin";
+"Paste" = "Tempel";
+"Select All" = "Pilih Semua";
+"Window" = "Jendela";
+"Minimize" = "Minimalkan";
+"Close" = "Tutup";

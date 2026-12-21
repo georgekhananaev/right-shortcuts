@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Wordt bewaard als ‘%@’.";
 "Names that start with a dot are hidden in Finder." = "Namen die met een punt beginnen, zijn verborgen in de Finder.";
 "Each folder opens in its own window." = "Elke map opent in een eigen venster.";
+"About %@" = "Over %@";
+"Hide %@" = "Verberg %@";
+"Hide Others" = "Verberg andere";
+"Show All" = "Toon alles";
+"Undo" = "Maak ongedaan";
+"Redo" = "Opnieuw";
+"Cut" = "Knip";
+"Copy" = "Kopieer";
+"Paste" = "Plak";
+"Select All" = "Selecteer alles";
+"Window" = "Venster";
+"Minimize" = "Minimaliseer";
+"Close" = "Sluit";

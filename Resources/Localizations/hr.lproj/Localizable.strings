@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Spremit će se kao „%@”.";
 "Names that start with a dot are hidden in Finder." = "Nazivi koji počinju točkom skriveni su u Finderu.";
 "Each folder opens in its own window." = "Svaka se mapa otvara u zasebnom prozoru.";
+"About %@" = "O aplikaciji %@";
+"Hide %@" = "Sakrij %@";
+"Hide Others" = "Sakrij ostale";
+"Show All" = "Prikaži sve";
+"Undo" = "Poništi";
+"Redo" = "Ponovi";
+"Cut" = "Izreži";
+"Copy" = "Kopiraj";
+"Paste" = "Zalijepi";
+"Select All" = "Odaberi sve";
+"Window" = "Prozor";
+"Minimize" = "Smanji";
+"Close" = "Zatvori";

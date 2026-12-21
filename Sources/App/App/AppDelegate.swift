@@ -16,10 +16,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var windows = WindowCoordinator(model: model, extensionController: extensionController,
                                                  loginItem: loginItem, access: access)
     #endif
+    private lazy var mainMenu = MainMenu(windows: windows)
     private lazy var statusBar = StatusBarController(model: model, extensionController: extensionController, windows: windows)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Diagnostics.start()
+        mainMenu.install()
         #if DIRECT_DOWNLOAD
         runner.commandHelper = commandHelper
         #endif

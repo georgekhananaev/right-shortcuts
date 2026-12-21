@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "“%@” எனச் சேமிக்கப்படும்.";
 "Names that start with a dot are hidden in Finder." = "புள்ளியில் தொடங்கும் பெயர்கள் Finder-இல் மறைந்திருக்கும்.";
 "Each folder opens in its own window." = "ஒவ்வொரு கோப்புறையும் தனிச் சாளரத்தில் திறக்கும்.";
+"About %@" = "%@ பற்றி";
+"Hide %@" = "%@-ஐ மறை";
+"Hide Others" = "மற்றவற்றை மறை";
+"Show All" = "அனைத்தையும் காட்டு";
+"Undo" = "செயல்தவிர்";
+"Redo" = "மீண்டும் செய்";
+"Cut" = "வெட்டு";
+"Copy" = "நகலெடு";
+"Paste" = "ஒட்டு";
+"Select All" = "அனைத்தையும் தேர்ந்தெடு";
+"Window" = "சாளரம்";
+"Minimize" = "சிறிதாக்கு";
+"Close" = "மூடு";

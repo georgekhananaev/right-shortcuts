@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Mentés ezen a néven: „%@”.";
 "Names that start with a dot are hidden in Finder." = "A ponttal kezdődő nevek rejtve vannak a Finderben.";
 "Each folder opens in its own window." = "Minden mappa külön ablakban nyílik meg.";
+"About %@" = "A(z) %@ névjegye";
+"Hide %@" = "A(z) %@ elrejtése";
+"Hide Others" = "A többi elrejtése";
+"Show All" = "Az összes megjelenítése";
+"Undo" = "Visszavonás";
+"Redo" = "Újra";
+"Cut" = "Kivágás";
+"Copy" = "Másolás";
+"Paste" = "Beillesztés";
+"Select All" = "Összes kijelölése";
+"Window" = "Ablak";
+"Minimize" = "Kicsinyítés";
+"Close" = "Bezárás";

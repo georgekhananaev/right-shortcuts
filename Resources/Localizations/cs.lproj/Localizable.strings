@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Uloží se jako „%@“.";
 "Names that start with a dot are hidden in Finder." = "Názvy začínající tečkou jsou ve Finderu skryté.";
 "Each folder opens in its own window." = "Každá složka se otevře ve vlastním okně.";
+"About %@" = "O aplikaci %@";
+"Hide %@" = "Skrýt %@";
+"Hide Others" = "Skrýt ostatní";
+"Show All" = "Zobrazit vše";
+"Undo" = "Zpět";
+"Redo" = "Znovu";
+"Cut" = "Vyjmout";
+"Copy" = "Kopírovat";
+"Paste" = "Vložit";
+"Select All" = "Vybrat vše";
+"Window" = "Okno";
+"Minimize" = "Minimalizovat";
+"Close" = "Zavřít";

@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "Будет сохранен как «%@».";
 "Names that start with a dot are hidden in Finder." = "Имена, начинающиеся с точки, скрыты в Finder.";
 "Each folder opens in its own window." = "Каждая папка откроется в отдельном окне.";
+"About %@" = "О программе %@";
+"Hide %@" = "Скрыть %@";
+"Hide Others" = "Скрыть остальные";
+"Show All" = "Показать все";
+"Undo" = "Отменить";
+"Redo" = "Повторить";
+"Cut" = "Вырезать";
+"Copy" = "Скопировать";
+"Paste" = "Вставить";
+"Select All" = "Выбрать все";
+"Window" = "Окно";
+"Minimize" = "Свернуть";
+"Close" = "Закрыть";

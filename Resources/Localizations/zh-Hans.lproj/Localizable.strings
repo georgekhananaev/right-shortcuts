@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "将存储为“%@”。";
 "Names that start with a dot are hidden in Finder." = "以句点开头的名称会在访达中隐藏。";
 "Each folder opens in its own window." = "每个文件夹都会在单独的窗口中打开。";
+"About %@" = "关于%@";
+"Hide %@" = "隐藏%@";
+"Hide Others" = "隐藏其他";
+"Show All" = "全部显示";
+"Undo" = "撤销";
+"Redo" = "重做";
+"Cut" = "剪切";
+"Copy" = "拷贝";
+"Paste" = "粘贴";
+"Select All" = "全选";
+"Window" = "窗口";
+"Minimize" = "最小化";
+"Close" = "关闭";

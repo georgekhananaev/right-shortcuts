@@ -333,3 +333,16 @@
 "Will be saved as “%@”." = "“%@” olarak kaydedilecek.";
 "Names that start with a dot are hidden in Finder." = "Nokta ile başlayan adlar Finder’da gizlidir.";
 "Each folder opens in its own window." = "Her klasör kendi penceresinde açılır.";
+"About %@" = "%@ Hakkında";
+"Hide %@" = "%@ Uygulamasını Gizle";
+"Hide Others" = "Diğerlerini Gizle";
+"Show All" = "Tümünü Göster";
+"Undo" = "Geri Al";
+"Redo" = "Yinele";
+"Cut" = "Kes";
+"Copy" = "Kopyala";
+"Paste" = "Yapıştır";
+"Select All" = "Tümünü Seç";
+"Window" = "Pencere";
+"Minimize" = "Küçült";
+"Close" = "Kapat";
