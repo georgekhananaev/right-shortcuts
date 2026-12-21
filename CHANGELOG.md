@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 ## [Unreleased]
 
 ### Added
+### Changed
+### Fixed
+
+## [1.1.0] - 2026-12-21
+
+### Added
 - Right Shortcuts comes in 50 languages and follows the language of your Mac, with right-to-left layout for Arabic, Hebrew and Urdu.
 - A Rate Right Shortcuts link in About, and now and then Apple's rating window once the app has done its work for you a while (Mac App Store edition only).
 - The App Store page and its screenshots are in all 50 languages (Mac App Store edition).
