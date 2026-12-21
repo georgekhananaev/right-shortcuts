@@ -4,6 +4,11 @@ import RightShortcutsCore
 /// The folders the user allowed the app to work in. A sandboxed app can only reach folders the
 /// user picked, and keeps that permission across restarts as security-scoped bookmarks.
 public final class FolderGrants {
+    public enum GrantError: Error {
+        /// The startup disk as a whole is never allowed (App Review Guideline 2.4.5(v)).
+        case startupDisk
+    }
+
     private struct Entry {
         var path: String
         var bookmark: Data
@@ -47,8 +52,10 @@ public final class FolderGrants {
     }
 
     /// Remembers a folder the user just picked. Folders inside it no longer need their own entry.
+    /// Every way of allowing a folder ends here, so the startup disk is refused here too.
     public func add(_ url: URL) throws {
         let folder = url.standardizedFileURL
+        guard !PathMatching.isStartupDisk(folder.path) else { throw GrantError.startupDisk }
         guard !covers(folder.path) else { return }
         let bookmark = try folder.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil,
                                                relativeTo: nil)

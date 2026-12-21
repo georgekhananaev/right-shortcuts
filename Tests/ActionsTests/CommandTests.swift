@@ -209,6 +209,21 @@ struct FolderGrantsTests {
         #expect(!FolderGrants(defaults: defaults).droppedStartupDisk, "the notice shows only once")
     }
 
+    /// A quick folder picked in settings is remembered without the checks of the access window,
+    /// so the refusal has to sit in `add` itself.
+    @Test func theStartupDiskIsNeverAdded() throws {
+        defer { cleanUp() }
+        let projects = try box.folder("Projects")
+        let grants = FolderGrants(defaults: defaults)
+        try grants.add(URL(fileURLWithPath: projects, isDirectory: true))
+        #expect(throws: FolderGrants.GrantError.self) { try grants.add(URL(fileURLWithPath: "/", isDirectory: true)) }
+        #expect(throws: FolderGrants.GrantError.self) {
+            try grants.add(URL(fileURLWithPath: "/System/Volumes/Data", isDirectory: true))
+        }
+        #expect(grants.folders == [projects])
+        #expect(!grants.covers("/Library/Preferences"))
+    }
+
     @Test func ordinaryPermissionsAreLeftAlone() throws {
         defer { cleanUp() }
         let projects = try box.folder("Projects")

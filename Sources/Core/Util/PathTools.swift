@@ -72,7 +72,10 @@ public enum PathMatching {
     /// True for the startup disk as a whole, under either of the names macOS gives it.
     /// Apple doesn't allow an App Store app to work on all of it (Guideline 2.4.5(v)).
     public static func isStartupDisk(_ path: String) -> Bool {
-        ["/", "/System/Volumes/Data"].contains(normalized(path))
+        let names = ["/", "/System/Volumes/Data"]
+        // "/Volumes/Macintosh HD" is a link to "/", so the place a link leads to counts too.
+        return names.contains(normalized(path))
+            || names.contains(URL(fileURLWithPath: path).resolvingSymlinksInPath().path)
     }
 
     /// The deepest folder that holds every path, or nil for an empty list.
