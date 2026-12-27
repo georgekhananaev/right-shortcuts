@@ -345,15 +345,17 @@ struct FileTransferTests {
     }
 
     /// The user has two versions of the first item to look at, whatever happens to the next one.
-    @Test func keptOriginalsAreNamedWhenTheMoveStopsLater() throws {
-        let first = try box.file("Source/first.bin", data: Data(count: 3_000_000))
-        let second = try box.file("Source/second.bin", data: Data(count: 3_000_000))
+    /// Some disks copy 3 MB in several steps, others in one, as 1 MiB usually is.
+    @Test(arguments: [1 << 20, 3_000_000]) func keptOriginalsAreNamedWhenTheMoveStopsLater(size: Int) throws {
+        let first = try box.file("Source/first.bin", data: Data(count: size))
+        let second = try box.file("Source/second.bin", data: Data(count: size))
         let control = OperationControl()
+        var isEdited = false
         let error = #expect(throws: StoppedTransfer.self) {
             try FileTransfer.run([first, second], to: destination, move: true, homeDirectory: box.path("Home"),
                                  treatsDisksAsDifferent: true, control: control) { [box] progress in
-                if progress.completedBytes < 3_000_000 { _ = try? box.file("Source/first.bin", "edited") }
-                if progress.completedBytes > 3_500_000 { control.cancel() }
+                if !isEdited { isEdited = (try? box.file("Source/first.bin", "edited")) != nil }
+                if progress.completedBytes > size { control.cancel() }
             }
         }
         #expect(error?.keptOriginals == ["first.bin"])
