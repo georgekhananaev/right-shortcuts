@@ -161,12 +161,10 @@ public enum FileTransfer {
     /// to replace anything, so a name another app takes at the last moment is skipped, not overwritten.
     @discardableResult
     private static func place(_ item: URL, in folder: URL, named name: String, isFolder: Bool) throws -> URL {
-        let downloadMark: DownloadMark.Properties?
-        do {
-            downloadMark = try DownloadMark.properties(of: item)
-        } catch {
-            throw FileOperations.Failure.couldNotMove(name: name, reason: FileOperations.reason(for: error.code.rawValue))
+        guard !DownloadMark.isHidden(at: item.path) else {
+            throw FileOperations.Failure.couldNotMove(name: name, reason: FileOperations.reason(for: EACCES))
         }
+        let downloadMark = DownloadMark.properties(of: item)
         let target = try rename(item, in: folder, named: name, isFolder: isFolder)
         if let downloadMark { DownloadMark.restore(downloadMark, on: target) }
         return target
@@ -354,6 +352,11 @@ private final class CopyObserver {
         // Read before anything else can change it.
         let code = errno
         if control.isCancelled { return COPYFILE_QUIT }
+        // The copy may be on a disk without access rules, so only the original tells.
+        if stage == COPYFILE_START, [COPYFILE_RECURSE_DIR, COPYFILE_RECURSE_FILE].contains(what), let sourcePath,
+           DownloadMark.isHidden(at: String(cString: sourcePath)) {
+            return stop(at: sourcePath, code: EACCES)
+        }
         switch (what, stage) {
         case (COPYFILE_RECURSE_DIR, COPYFILE_START):
             if let sourcePath { original?.noteFolder(String(cString: sourcePath)) }

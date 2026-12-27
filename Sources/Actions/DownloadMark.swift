@@ -8,17 +8,22 @@ import RightShortcutsCore
 enum DownloadMark {
     typealias Properties = [String: Any]
 
+    private static let name = "com.apple.quarantine"
+
     /// The mark of an item, or nil if it has none or the user has already agreed to open it.
-    /// Throws when an access rule on the item hides whether there is one: a download could come with
-    /// such a rule, and would lose its mark without anyone noticing.
-    static func properties(of url: URL) throws(POSIXError) -> Properties? {
-        var info = stat()
-        guard lstat(url.path, &info) == 0 else { throw lastError }
+    static func properties(of url: URL) -> Properties? {
         // A link has no mark of its own, and what it points to is somewhere else.
-        guard info.st_mode & S_IFMT != S_IFLNK else { return nil }
-        // Any other failure means that the disk has no such marks.
-        if !isThere(url), errno == EACCES || errno == EPERM { throw lastError }
+        guard !isLink(url) else { return nil }
         return try? URL(fileURLWithPath: url.path).resourceValues(forKeys: [.quarantinePropertiesKey]).quarantineProperties
+    }
+
+    /// Whether an access rule hides if an item has a mark. A download could come with such a rule, and
+    /// would lose its mark without anyone noticing.
+    static func isHidden(at path: String) -> Bool {
+        var info = stat()
+        guard lstat(path, &info) != 0 || getxattr(path, name, nil, 0, 0, XATTR_NOFOLLOW) < 0 else { return false }
+        // Any other error means that there is no mark. For the "._" files on a USB stick it is EPERM.
+        return errno == EACCES
     }
 
     /// Puts the mark back on an item that lost it.
@@ -39,8 +44,11 @@ enum DownloadMark {
     }
 
     private static func isThere(_ url: URL) -> Bool {
-        getxattr(url.path, "com.apple.quarantine", nil, 0, 0, XATTR_NOFOLLOW) > 0
+        getxattr(url.path, name, nil, 0, 0, XATTR_NOFOLLOW) > 0
     }
 
-    private static var lastError: POSIXError { POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+    private static func isLink(_ url: URL) -> Bool {
+        var info = stat()
+        return lstat(url.path, &info) == 0 && info.st_mode & S_IFMT == S_IFLNK
+    }
 }
