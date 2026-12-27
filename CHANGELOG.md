@@ -4,8 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Changed
+- New Word documents use A4 or US Letter, whichever is usual in your region.
 ### Fixed
 - Copy To and Move To keep the mark macOS puts on downloaded items. Before, a copied or moved app or installer lost it, and macOS no longer checked it when you first opened it.
+- Cancel in Add Template no longer adds the template.
 
 ## [1.1.1] - 2026-12-27
 

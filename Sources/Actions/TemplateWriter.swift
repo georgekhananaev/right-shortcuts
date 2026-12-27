@@ -15,14 +15,17 @@ public enum TemplateWriter {
     }
 
     /// Creates `destination` from the template. Never overwrites an existing file.
-    /// - Parameter bundledTemplates: The folder holding the templates that ship with the app.
-    public static func write(_ template: FileTemplate, to destination: URL, bundledTemplates: URL?) throws {
+    /// - Parameters:
+    ///   - bundledTemplates: The folder holding the templates that ship with the app.
+    ///   - region: The region set on the Mac, which decides the paper of a Word document.
+    public static func write(_ template: FileTemplate, to destination: URL, bundledTemplates: URL?,
+                             region: Locale.Region? = Locale.current.region) throws {
         let manager = FileManager.default
         switch template.source {
         case .text(let content):
             try Data(content.utf8).write(to: destination, options: .withoutOverwriting)
         case .bundled(let resource):
-            guard let url = bundledTemplates?.appendingPathComponent(resource),
+            guard let url = bundledTemplates?.appendingPathComponent(fileName(of: resource, region: region)),
                   manager.fileExists(atPath: url.path) else { throw Failure.missingResource(resource) }
             try manager.copyItem(at: url, to: destination)
         case .file(let path):
@@ -37,6 +40,18 @@ public enum TemplateWriter {
             remove(destination)
             throw error
         }
+    }
+
+    /// Where US Letter is the usual paper, from the Unicode region data. Everywhere else it is A4.
+    private static let letterRegions: Set<Locale.Region> = [
+        .unitedStates, .canada, .mexico, .belize, .chile, .colombia, .costaRica, .guatemala,
+        .nicaragua, .panama, .philippines, .puertoRico, .elSalvador, .venezuela,
+    ]
+
+    /// Settings only know "Blank.docx". Which of the two documents that is depends on the region.
+    private static func fileName(of resource: String, region: Locale.Region?) -> String {
+        guard resource == "Blank.docx", region.map(letterRegions.contains) != true else { return resource }
+        return "Blank-A4.docx"
     }
 
     /// What a template can carry that says something about the template and not about the new file:
@@ -76,26 +91,29 @@ public enum TemplateWriter {
         }
     }
 
-    /// Copies a file the user picked into `directory` and returns a template for it.
-    public static func importTemplate(from source: URL, into directory: URL) throws -> FileTemplate {
-        let manager = FileManager.default
-        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
-
-        let id = UUID().uuidString
-        let fileExtension = source.pathExtension
-        let stored = directory.appendingPathComponent(FileNaming.fileName(base: id, pathExtension: fileExtension))
-        try manager.copyItem(at: source, to: stored)
-        if FileOperations.isLocked(stored) { try setLocked(false, stored) }
-
-        let baseName = source.deletingPathExtension().lastPathComponent
+    /// A template for a file the user picked. Nothing is copied until `store`.
+    public static func draft(from picked: URL) -> FileTemplate {
+        let baseName = picked.deletingPathExtension().lastPathComponent
         return FileTemplate(
-            id: id,
             name: baseName,
-            fileExtension: fileExtension,
+            fileExtension: picked.pathExtension,
             baseName: baseName,
             symbol: "doc.on.doc",
-            source: .file(path: stored.path)
+            source: .file(path: picked.path)
         )
+    }
+
+    /// Copies the file behind a draft into `directory` and returns the template that uses the copy.
+    public static func store(_ draft: FileTemplate, in directory: URL) throws -> FileTemplate {
+        guard case .file(let picked) = draft.source else { return draft }
+        let manager = FileManager.default
+        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
+        let stored = directory.appendingPathComponent(FileNaming.fileName(base: draft.id, pathExtension: draft.fileExtension))
+        try manager.copyItem(at: URL(fileURLWithPath: picked), to: stored)
+        if FileOperations.isLocked(stored) { try setLocked(false, stored) }
+        var template = draft
+        template.source = .file(path: stored.path)
+        return template
     }
 
     /// Deletes the stored copy of a user template. Files outside `directory` are never touched.

@@ -226,13 +226,36 @@ struct TemplateWriterTests {
         #expect(box.permissions("run.sh") == 0o755)
     }
 
-    @Test func copiesBundledTemplates() throws {
-        try box.file("Bundle/Blank.docx", "docx-bytes")
-        let bundle = box.root.appendingPathComponent("Bundle")
-        let destination = box.root.appendingPathComponent("New.docx")
-        try TemplateWriter.write(template(.bundled(resource: "Blank.docx")), to: destination, bundledTemplates: bundle)
-        #expect(box.text("New.docx") == "docx-bytes")
+    @Test func aDraftCopiesNothingUntilItIsStored() throws {
+        let source = URL(fileURLWithPath: try box.file("Invoice.pages", "pages-bytes"))
+        let library = box.root.appendingPathComponent("Templates", isDirectory: true)
+        var draft = TemplateWriter.draft(from: source)
+        #expect(!box.exists("Templates"))
 
+        draft.name = "My invoice"
+        let stored = try TemplateWriter.store(draft, in: library)
+        #expect(stored.name == "My invoice")
+        #expect(stored.id == draft.id)
+        #expect(box.names("Templates") == [draft.id + ".pages"])
+        #expect(box.text("Invoice.pages") == "pages-bytes", "the picked file stays")
+    }
+
+    @Test(arguments: [("US", "letter"), ("CA", "letter"), ("PH", "letter"), ("DE", "a4"), ("JP", "a4"), ("GB", "a4"), (nil, "a4")])
+    func wordDocumentsUseThePaperOfTheRegion(region: String?, paper: String) throws {
+        try box.file("Bundle/Blank.docx", "letter")
+        try box.file("Bundle/Blank-A4.docx", "a4")
+        try box.file("Bundle/Blank.xlsx", "sheet")
+        let bundle = box.root.appendingPathComponent("Bundle"), region = region.map { Locale.Region($0) }
+        try TemplateWriter.write(template(.bundled(resource: "Blank.docx")), to: box.root.appendingPathComponent("New.docx"),
+                                 bundledTemplates: bundle, region: region)
+        #expect(box.text("New.docx") == paper)
+        try TemplateWriter.write(template(.bundled(resource: "Blank.xlsx")), to: box.root.appendingPathComponent("New.xlsx"),
+                                 bundledTemplates: bundle, region: region)
+        #expect(box.text("New.xlsx") == "sheet")
+    }
+
+    @Test func tellsWhenABundledTemplateIsMissing() throws {
+        let bundle = URL(fileURLWithPath: try box.folder("Bundle"))
         #expect(throws: TemplateWriter.Failure.missingResource("Gone.docx")) {
             try TemplateWriter.write(template(.bundled(resource: "Gone.docx")),
                                      to: box.root.appendingPathComponent("x.docx"), bundledTemplates: bundle)
@@ -282,7 +305,7 @@ struct TemplateWriterTests {
     @Test func aLockedTemplateNeverReplacesAFileAndCanBeRemoved() throws {
         let source = URL(fileURLWithPath: try makeWornTemplate("Old.txt"))
         let library = box.root.appendingPathComponent("Templates", isDirectory: true)
-        let imported = try TemplateWriter.importTemplate(from: source, into: library)
+        let imported = try TemplateWriter.store(TemplateWriter.draft(from: source), in: library)
         guard case .file(let stored) = imported.source else {
             Issue.record("Expected a stored file")
             return
@@ -305,8 +328,9 @@ struct TemplateWriterTests {
         let source = URL(fileURLWithPath: try box.file("Invoice Draft.pages", "pages-bytes"))
         let library = box.root.appendingPathComponent("Templates", isDirectory: true)
 
-        let imported = try TemplateWriter.importTemplate(from: source, into: library)
+        let imported = try TemplateWriter.store(TemplateWriter.draft(from: source), in: library)
         #expect(imported.name == "Invoice Draft")
+        #expect(imported.id != TemplateWriter.draft(from: source).id, "every draft is a template of its own")
         #expect(imported.fileExtension == "pages")
         guard case .file(let stored) = imported.source else {
             Issue.record("Expected a stored file")

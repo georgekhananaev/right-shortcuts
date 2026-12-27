@@ -9,7 +9,10 @@ struct TemplatesPane: View {
     @State private var importError: String?
 
     private struct EditTarget: Identifiable {
-        let id: String
+        let template: FileTemplate
+        var isNew = false
+
+        var id: String { template.id }
     }
 
     var body: some View {
@@ -20,7 +23,7 @@ struct TemplatesPane: View {
                 subtitle: "Pick the kinds of files you can create from the New File submenu. Drag to reorder."
             ) {
                 Button {
-                    addTemplate()
+                    pickTemplate()
                 } label: {
                     Label("Add Template…", systemImage: "plus")
                 }
@@ -45,10 +48,10 @@ struct TemplatesPane: View {
             List {
                 ForEach($model.config.templates) { $template in
                     TemplateRow(template: $template) {
-                        editing = EditTarget(id: template.id)
+                        editing = EditTarget(template: template)
                     }
                     .contextMenu {
-                        Button("Edit…") { editing = EditTarget(id: template.id) }
+                        Button("Edit…") { editing = EditTarget(template: template) }
                         if !template.isBuiltin {
                             Button("Remove", role: .destructive) { remove(template.id) }
                         }
@@ -66,27 +69,30 @@ struct TemplatesPane: View {
                 .padding(.vertical, 12)
         }
         .sheet(item: $editing) { target in
-            if let template = model.config.templates.first(where: { $0.id == target.id }) {
-                TemplateEditor(template: template) { updated in
-                    if let index = model.config.templates.firstIndex(where: { $0.id == updated.id }) {
-                        model.config.templates[index] = updated
-                    }
-                } onRemove: {
-                    remove(target.id)
+            TemplateEditor(template: target.template, isNew: target.isNew) { updated in
+                if target.isNew {
+                    add(updated)
+                } else if let index = model.config.templates.firstIndex(where: { $0.id == updated.id }) {
+                    model.config.templates[index] = updated
                 }
+            } onRemove: {
+                remove(target.id)
             }
         }
     }
 
-    private func addTemplate() {
+    private func pickTemplate() {
         guard let url = Pickers.templateFile() else { return }
+        importError = nil
+        editing = EditTarget(template: TemplateWriter.draft(from: url), isNew: true)
+    }
+
+    /// The picked file is copied only now, so Cancel leaves nothing behind.
+    private func add(_ draft: FileTemplate) {
         do {
-            let template = try TemplateWriter.importTemplate(from: url, into: SharedContainer.templatesURL)
-            model.config.templates.append(template)
-            importError = nil
-            editing = EditTarget(id: template.id)
+            model.config.templates.append(try TemplateWriter.store(draft, in: SharedContainer.templatesURL))
         } catch {
-            importError = String(localized: "Couldn’t add “\(url.lastPathComponent)”: \(error.localizedDescription)")
+            importError = String(localized: "Couldn’t add “\(draft.displayName)”: \(error.localizedDescription)")
         }
     }
 
@@ -135,12 +141,14 @@ private struct TemplateRow: View {
 /// Edits a template's name, default file name and, for text templates, its content.
 private struct TemplateEditor: View {
     @State private var draft: FileTemplate
+    let isNew: Bool
     let onSave: (FileTemplate) -> Void
     let onRemove: () -> Void
     @Environment(\.dismiss) private var dismiss
 
-    init(template: FileTemplate, onSave: @escaping (FileTemplate) -> Void, onRemove: @escaping () -> Void) {
+    init(template: FileTemplate, isNew: Bool, onSave: @escaping (FileTemplate) -> Void, onRemove: @escaping () -> Void) {
         _draft = State(initialValue: template)
+        self.isNew = isNew
         self.onSave = onSave
         self.onRemove = onRemove
     }
@@ -178,6 +186,7 @@ private struct TemplateEditor: View {
                         ))
                         .font(.system(.body, design: .monospaced))
                         .frame(minHeight: 140)
+                        .autocorrectionDisabled()
                         .accessibilityLabel("Template content")
                     }
                 }
@@ -188,7 +197,7 @@ private struct TemplateEditor: View {
             .formStyle(.grouped)
 
             HStack {
-                if !draft.isBuiltin {
+                if !draft.isBuiltin && !isNew {
                     Button("Remove Template", role: .destructive) {
                         onRemove()
                         dismiss()
@@ -197,7 +206,7 @@ private struct TemplateEditor: View {
                 Spacer()
                 Button("Cancel") { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button("Done") {
+                Button(isNew ? "Add Template" : "Done") {
                     onSave(draft)
                     dismiss()
                 }
