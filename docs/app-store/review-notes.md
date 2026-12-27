@@ -3,7 +3,7 @@ Right Shortcuts adds items to Finder's right-click menu. It does this with a Fin
 HOW TO SEE IT
 
 1. Open the app and follow the welcome steps. "Turn On…" opens System Settings. Switch on Right Shortcuts there.
-2. In Finder, open a folder that isn't in iCloud Drive, for example Downloads. Finder shows no extension menus in iCloud Drive or other cloud-synced folders, and Desktop and Documents are often kept there.
+2. In Finder, open a folder that isn't in iCloud Drive, for example Downloads. Finder shows no extension menus in iCloud Drive or other cloud-synced folders, and Desktop and Documents are often kept there. The Services entry described below works there.
 3. Right-click a file, or the empty space of the window, and open Right Shortcuts. The attached picture, review-demo.png, shows this.
 4. Choose Copy Path, or New File and then Text Document. The first action that changes files asks for a folder in the standard open panel.
 
@@ -27,13 +27,12 @@ WHAT IT DOESN'T DO
 
 It makes no network connections and collects no data. There is no account, no ads and nothing to buy. It installs nothing outside itself, has no helper tool and runs no scripts. It opens another app only when the user chooses that app in the menu. Open at login is off until the user switches it on.
 
-NEW IN 1.1.1
+NEW IN 1.1.2
 
-This version fixes problems and adds no new feature or entitlement.
+No new entitlement.
 
-- The app refuses more folders than before: /Applications, /Library, /opt, /private and other users' home folders. A permission for one of them that an earlier version saved is removed at the first start, and the app says so.
-- "Delete Permanently" is now called "Delete Immediately", as in Finder. It still asks first, and it deletes only the items the question named.
-- Move To another drive keeps the original if the file changed while it was being copied.
-- New files made from templates carry today's date.
-- "Quick folders" are now called "Favorite folders".
-- The texts of all 50 languages were reviewed.
+- An entry under Services in Finder's menu opens the same menu for the selected files and folders. It is a standard macOS service (NSServices), needs no extra permission and also works in cloud-synced folders. To see it: right-click a file in Finder, then Services, then Right Shortcuts…
+- New File is also in the menu of the menu bar icon and uses the standard save window.
+- Copied and moved items keep the quarantine mark of a download, so Gatekeeper still checks them.
+- The app gives a reason when macOS asks about Desktop, Documents, Downloads, network or external drives.
+- Since 1.1.1, "Delete Permanently" is called "Delete Immediately", as in Finder, and "Quick folders" are "Favorite folders".
