@@ -55,7 +55,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld ไฟล์สั่งทำงานได้แล้ว</string>
+			<string>สั่งทำงาน %1$lld ไฟล์ได้แล้ว</string>
 		</dict>
 	</dict>
 	<key>%lld items are now hidden</key>
@@ -251,7 +251,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>เปิด %1$lld รายการใน %2$@ ใช่ไหม</string>
+			<string>คุณต้องการเปิด %1$lld รายการใน %2$@ หรือไม่</string>
 		</dict>
 	</dict>
 </dict>

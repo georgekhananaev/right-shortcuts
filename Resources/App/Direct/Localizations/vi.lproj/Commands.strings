@@ -2,14 +2,14 @@
 
 "%@ failed: %@" = "%@ không thành công: %@";
 "exit code %d" = "mã thoát %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "Trình trợ giúp lệnh chỉ hoạt động trong thư mục được mở ra. Hãy thử lại mà không chọn thư mục khác.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Trình trợ giúp lệnh chỉ hoạt động trong thư mục hiện ra lúc đầu. Hãy thử lại và giữ nguyên thư mục đó.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Bản Right Shortcuts này thiếu trình trợ giúp lệnh. Hãy cài đặt lại ứng dụng.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Lệnh tùy chỉnh chạy thông qua một tập lệnh trợ giúp nhỏ mà macOS lưu trong thư mục này. Bấm Cài đặt để thêm tập lệnh vào đây.";
 "Install" = "Cài đặt";
 "%@ finished" = "%@ đã hoàn tất";
 "Script" = "Tập lệnh";
 "Run" = "Chạy";
-"Commands need a small helper installed once before they can run." = "Cần cài đặt một trình trợ giúp nhỏ, chỉ một lần, thì các lệnh mới chạy được.";
+"Commands need a small helper installed once before they can run." = "Để chạy lệnh, bạn cần cài đặt một trình trợ giúp nhỏ. Chỉ cần cài đặt một lần.";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Chạy bằng zsh trong thư mục hiện tại. Các mục đã chọn được truyền vào dưới dạng \"$@\". $RS_DIR chứa thư mục và $RS_PATHS liệt kê mỗi đường dẫn trên một dòng riêng.";
 "Update…" = "Cập nhật…";
 "Install…" = "Cài đặt…";

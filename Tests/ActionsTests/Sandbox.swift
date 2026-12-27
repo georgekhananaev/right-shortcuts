@@ -1,4 +1,5 @@
 import Foundation
+@testable import RightShortcutsActions
 
 /// A throwaway folder tree for one test, removed when the test ends.
 final class Sandbox {
@@ -12,10 +13,11 @@ final class Sandbox {
     }
 
     deinit {
-        // Locked and read-only items would survive a plain delete.
+        // Locked, protected and read-only items would survive a plain delete.
         let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)
         while let item = enumerator?.nextObject() as? URL {
             setLocked(false, item.path)
+            DeletionRules.clear(item.path)
             try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: item.path)
         }
         try? FileManager.default.removeItem(at: root)

@@ -10,7 +10,11 @@ struct OnboardingView: View {
     @Environment(AccessController.self) private var access
     let onFinish: () -> Void
 
-    @State private var step: Step = .welcome
+    /// Kept in the model, so the welcome window opens again where it was closed.
+    private var step: Step {
+        get { model.onboardingStep }
+        nonmutating set { model.onboardingStep = newValue }
+    }
 
     enum Step: Int, CaseIterable {
         case welcome
@@ -151,7 +155,7 @@ struct OnboardingView: View {
     }
 
     private var allowedSummary: String {
-        let names = access.folders.map { FileManager.default.displayName(atPath: $0) }
+        let names = access.folders.map(FinderName.of)
         return String(localized: "Allowed: \(names.formatted(.list(type: .and)))")
     }
 
@@ -254,6 +258,8 @@ struct OnboardingView: View {
                     move(by: 1)
                 }
             }
+            // A button of its own for every step: the ring of keyboard navigation doesn't follow a new width.
+            .id(step)
             .keyboardShortcut(.defaultAction)
             .buttonStyle(.borderedProminent)
             .disabled(step == .coverage && model.config.coverage == .selectedFolders && model.config.watchedFolders.isEmpty)

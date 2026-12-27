@@ -14,7 +14,6 @@ public struct QuickFolder: Codable, Identifiable, Hashable, Sendable {
 
     public var name: String {
         if let customName, !customName.isEmpty { return customName }
-        let last = (path as NSString).lastPathComponent
-        return last.isEmpty ? path : last
+        return FinderName.of(path)
     }
 }

@@ -45,9 +45,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Indholdet af %1$lld arkiv kopieret</string>
+			<string>Indhold af %1$lld arkiv kopieret</string>
 			<key>other</key>
-			<string>Indholdet af %1$lld arkiver kopieret</string>
+			<string>Indhold af %1$lld arkiver kopieret</string>
 		</dict>
 	</dict>
 	<key>%lld files can now run</key>
@@ -285,9 +285,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Åbn %1$lld emne i %2$@?</string>
+			<string>Vil du åbne %1$lld emne i %2$@?</string>
 			<key>other</key>
-			<string>Åbn %1$lld emner i %2$@?</string>
+			<string>Vil du åbne %1$lld emner i %2$@?</string>
 		</dict>
 	</dict>
 </dict>

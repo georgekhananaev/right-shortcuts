@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>ଗୋଟିଏ ଆଇଟମ୍‌କୁ ଲୁଚାଇ ଦିଆଗଲା</string>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ ଲୁଚାଇ ଦିଆଗଲା</string>
 			<key>other</key>
-			<string>%1$lldଟି ଆଇଟମ୍‌କୁ ଲୁଚାଇ ଦିଆଗଲା</string>
+			<string>%1$lldଟି ଆଇଟମ୍ ଲୁଚାଇ ଦିଆଗଲା</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -253,9 +253,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>ଗୋଟିଏ ଆଇଟମ୍‌କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
+			<string>ଗୋଟିଏ ଆଇଟମ୍ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
 			<key>other</key>
-			<string>%1$lldଟି ଆଇଟମ୍‌କୁ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
+			<string>%1$lldଟି ଆଇଟମ୍ ସ୍ଥାୟୀ ଭାବେ ଡିଲିଟ୍ କରିବେ?</string>
 		</dict>
 	</dict>
 	<key>%@ and %lld more</key>

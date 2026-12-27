@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ಐಟಂ ಈಗ ಮರೆಯಾಗಿದೆ</string>
+			<string>%1$lld ಐಟಂ ಮರೆಮಾಡಲಾಗಿದೆ</string>
 			<key>other</key>
-			<string>%1$lld ಐಟಂಗಳು ಈಗ ಮರೆಯಾಗಿವೆ</string>
+			<string>%1$lld ಐಟಂಗಳನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -109,9 +109,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಗೆ ಸರಿಸಲಾಗುತ್ತಿದೆ</string>
+			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗುತ್ತಿದೆ</string>
 			<key>other</key>
-			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಗೆ ಸರಿಸಲಾಗುತ್ತಿದೆ</string>
+			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗುತ್ತಿದೆ</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -125,9 +125,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಗೆ ನಕಲಿಸಲಾಗುತ್ತಿದೆ</string>
+			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ನಕಲಿಸಲಾಗುತ್ತಿದೆ</string>
 			<key>other</key>
-			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಗೆ ನಕಲಿಸಲಾಗುತ್ತಿದೆ</string>
+			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ನಕಲಿಸಲಾಗುತ್ತಿದೆ</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -141,9 +141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
+			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
 			<key>other</key>
-			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
+			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>
@@ -157,9 +157,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
+			<string>%1$lld ಐಟಂ ಅನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
 			<key>other</key>
-			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
+			<string>%1$lld ಐಟಂಗಳನ್ನು %2$@ ಫೋಲ್ಡರ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ</string>
 		</dict>
 	</dict>
 	<key>Deleting %lld items</key>

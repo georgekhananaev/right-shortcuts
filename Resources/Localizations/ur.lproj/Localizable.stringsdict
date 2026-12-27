@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>اب %1$lld آئٹم پوشیدہ ہے</string>
+			<string>%1$lld آئٹم چھپا دیا گیا</string>
 			<key>other</key>
-			<string>اب %1$lld آئٹمز پوشیدہ ہیں</string>
+			<string>%1$lld آئٹمز چھپا دیے گئے</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -269,9 +269,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$@ اور %2$lld مزید</string>
+			<string>‏%1$@ اور %2$lld مزید</string>
 			<key>other</key>
-			<string>%1$@ اور %2$lld مزید</string>
+			<string>‏%1$@ اور %2$lld مزید</string>
 		</dict>
 	</dict>
 	<key>Open %lld items in %@?</key>

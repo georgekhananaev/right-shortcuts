@@ -10,7 +10,7 @@
 "Script" = "Script";
 "Run" = "Executa";
 "Commands need a small helper installed once before they can run." = "Perquè les ordres es puguin executar, primer cal instal·lar un petit auxiliar, una sola vegada.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "S’executa amb zsh a la carpeta actual. Els ítems seleccionats arriben com a \"$@\". $RS_DIR conté la carpeta i $RS_PATHS, tots els camins, un per línia.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "S’executa amb zsh a la carpeta actual. Els ítems seleccionats arriben com a \"$@\". $RS_DIR conté la carpeta i $RS_PATHS, totes les rutes, una per línia.";
 "Update…" = "Actualitza…";
 "Install…" = "Instal·la…";
 "Command helper" = "Auxiliar d’ordres";
@@ -21,12 +21,12 @@
 "Needs an update" = "Cal actualitzar-lo";
 "Not installed" = "No instal·lat";
 "Custom commands" = "Ordres personalitzades";
-"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Les teves ordres de shell s’executen mitjançant un petit script que el macOS guarda en una carpeta on només tu pots afegir coses. El Right Shortcuts et demana permís abans de posar-l’hi.";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Les teves ordres de shell s’executen mitjançant un petit script que el macOS guarda en una carpeta on només tu pots afegir arxius. El Right Shortcuts et demana permís abans de posar-l’hi.";
 "Your custom commands need it before they can run." = "Les teves ordres personalitzades el necessiten per poder-se executar.";
 "Custom Command…" = "Ordre personalitzada…";
 "New Command" = "Nova ordre";
 "Empty script" = "Script buit";
-"Runs your own shell script." = "Executa el teu propi script de shell.";
+"Runs your own shell script." = "Executa un script de shell teu.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "L’auxiliar d’ordres no ha respost. Torna’l a instal·lar a la configuració del Right Shortcuts.";
 "In the background" = "En segon pla";
 "In a Terminal window" = "En una finestra del Terminal";

@@ -285,9 +285,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Megnyit %1$lld elemet a(z) %2$@ appban?</string>
+			<string>Megnyit %1$lld elemet ebben az alkalmazásban: %2$@?</string>
 			<key>other</key>
-			<string>Megnyit %1$lld elemet a(z) %2$@ appban?</string>
+			<string>Megnyit %1$lld elemet ebben az alkalmazásban: %2$@?</string>
 		</dict>
 	</dict>
 </dict>

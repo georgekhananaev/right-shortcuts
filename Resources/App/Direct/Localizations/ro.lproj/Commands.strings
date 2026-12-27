@@ -10,7 +10,7 @@
 "Script" = "Script";
 "Run" = "Rulare";
 "Commands need a small helper installed once before they can run." = "Pentru a putea rula, comenzile au nevoie de un mic utilitar, care se instalează o singură dată.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Rulează cu zsh în dosarul curent. Articolele selectate sosesc ca \"$@\". $RS_DIR conține dosarul, iar $RS_PATHS listează fiecare cale pe o linie separată.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Rulează cu zsh în dosarul curent. Articolele selectate sunt transmise ca \"$@\". $RS_DIR conține dosarul, iar $RS_PATHS listează fiecare cale pe o linie separată.";
 "Update…" = "Actualizați…";
 "Install…" = "Instalați…";
 "Command helper" = "Utilitar pentru comenzi";
@@ -26,7 +26,7 @@
 "Custom Command…" = "Comandă personalizată…";
 "New Command" = "Comandă nouă";
 "Empty script" = "Script gol";
-"Runs your own shell script." = "Rulează propriul dvs. script shell.";
+"Runs your own shell script." = "Rulează un script shell propriu.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Utilitarul pentru comenzi nu a răspuns. Instalați-l din nou din configurările Right Shortcuts.";
 "In the background" = "În fundal";
 "In a Terminal window" = "Într-o fereastră Terminal";

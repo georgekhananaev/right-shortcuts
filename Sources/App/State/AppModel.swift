@@ -22,9 +22,10 @@ final class AppModel {
     }
 
     var selectedPane: SettingsPane = .overview
+    var onboardingStep: OnboardingView.Step = .welcome
     private(set) var saveError: String?
     /// Something to tell the user once the app has started, such as a settings file that couldn't be read.
-    private(set) var startupNotice: String?
+    let startupNotice: String?
 
     @ObservationIgnored var onMenuBarIconChange: (() -> Void)?
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -38,42 +39,27 @@ final class AppModel {
     init() {
         showMenuBarIcon = defaults.object(forKey: Keys.showMenuBarIcon) as? Bool ?? true
         hasCompletedOnboarding = defaults.bool(forKey: Keys.hasCompletedOnboarding)
-        switch SharedFiles.config.read() {
-        case .valid(let stored):
-            if stored.isFromNewerVersion {
-                // Saving from this version would drop the newer settings, so keep a copy of them first.
-                let backup = try? SharedFiles.config.backUp(label: "newer", removingOriginal: false)
-                startupNotice = String(localized: "Your settings come from a newer version of Right Shortcuts. A copy is saved as “\(Self.name(of: backup))” next to the settings file.")
-            }
-            var updated = stored.reconciled()
-            if !Edition.hasCustomCommands, updated.items.contains(where: \.isCommand) {
-                // This edition can't run commands. They stay in a copy for the edition that can.
-                _ = try? SharedFiles.config.backUp(label: "commands", removingOriginal: false)
-                updated = updated.withoutCommands()
-            }
-            updated.schemaVersion = AppConfig.currentSchemaVersion
-            config = updated
-            // Write only when something changed; otherwise leave the file untouched.
-            if config != stored { saveNow() }
-        case .damaged:
-            let backup = try? SharedFiles.config.backUp(label: "damaged", removingOriginal: true)
-            config = Self.freshConfig()
-            saveNow()
-            startupNotice = String(localized: "Your settings file couldn’t be read, so Right Shortcuts started with the defaults. The old file is saved as “\(Self.name(of: backup))” next to the new one.")
-        case .none:
-            config = Self.freshConfig()
-            saveNow()
+        let stored = StoredSettings.load(from: SharedFiles.config, runsCommands: Edition.hasCustomCommands,
+                                         makeDefault: Self.freshConfig)
+        config = stored.config
+        startupNotice = stored.notice.map(Self.text)
+        if stored.needsSaving { saveNow() }
+    }
+
+    private static func text(for notice: StoredSettings.Notice) -> String {
+        switch notice {
+        case .newerVersion(let copy):
+            String(localized: "Your settings come from a newer version of Right Shortcuts. A copy is saved as “\(copy)” next to the settings file.")
+        case .unreadableEntries(let copy):
+            String(localized: "Some of your menu settings couldn’t be read. The old file is saved as “\(copy)” next to the settings file.")
+        case .damaged(let copy):
+            String(localized: "Your settings file couldn’t be read, so Right Shortcuts started with the defaults. The old file is saved as “\(copy)” next to the new one.")
         }
     }
 
     static func freshConfig() -> AppConfig {
         AppConfig.makeDefault(homeDirectory: UserHome.path, apps: AppCatalog.defaultApps(),
                               extraItems: Edition.extraDefaultItems)
-    }
-
-    /// The file name of a backup, or a stand-in when the copy couldn't be made.
-    private static func name(of backup: URL?) -> String {
-        backup?.lastPathComponent ?? "config.json"
     }
 
     func resetToDefaults() {

@@ -75,10 +75,10 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
     private func makeSettingsWindow() -> NSWindow {
         let window = makeWindow(
             content: SettingsView(),
-            size: NSSize(width: 980, height: 660),
+            size: NSSize(width: 1020, height: 660),
             style: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
         )
-        window.contentMinSize = NSSize(width: 860, height: 580)
+        window.contentMinSize = NSSize(width: 890, height: 580)
         window.title = AppIdentity.displayName
         window.toolbarStyle = .unified
         window.toolbar = NSToolbar(identifier: "settings")
@@ -133,5 +133,17 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
             model.flushPendingSave()
             NSApp.setActivationPolicy(.accessory)
         }
+        release(closing)
+    }
+
+    /// Lets go of a closed window. Its views check the extension every other second for as long as they exist.
+    private func release(_ window: NSWindow) {
+        // Forgotten at once, so opening it again in the meantime makes a new one.
+        if window === settingsWindow { settingsWindow = nil }
+        if window === onboardingWindow { onboardingWindow = nil }
+        // The next window can only take over the saved size and place when this one gives up the name.
+        window.setFrameAutosaveName("")
+        // The button that closed the window may still be running, so its views go a moment later.
+        Task { window.contentViewController = nil }
     }
 }

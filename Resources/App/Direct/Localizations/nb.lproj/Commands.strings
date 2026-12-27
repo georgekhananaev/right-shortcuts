@@ -9,7 +9,7 @@
 "%@ finished" = "%@ er ferdig";
 "Script" = "Skript";
 "Run" = "Kjør";
-"Commands need a small helper installed once before they can run." = "Kommandoer trenger et lite hjelpeskript som må installeres én gang før de kan kjøres.";
+"Commands need a small helper installed once before they can run." = "Før du kan kjøre kommandoer, må du installere et lite hjelpeskript. Det gjør du bare én gang.";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Kjøres med zsh i den gjeldende mappen. Markerte objekter sendes inn som \"$@\". $RS_DIR inneholder mappen, og $RS_PATHS har alle banene på hver sin linje.";
 "Update…" = "Oppdater…";
 "Install…" = "Installer…";
@@ -22,11 +22,11 @@
 "Not installed" = "Ikke installert";
 "Custom commands" = "Egendefinerte kommandoer";
 "Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Shell-kommandoene dine kjøres via et lite skript som macOS oppbevarer i en mappe der bare du kan legge til noe. Right Shortcuts spør før skriptet legges der.";
-"Your custom commands need it before they can run." = "De egendefinerte kommandoene dine trenger det for å kunne kjøres.";
+"Your custom commands need it before they can run." = "Uten det kan ikke de egendefinerte kommandoene dine kjøres.";
 "Custom Command…" = "Egendefinert kommando…";
 "New Command" = "Ny kommando";
 "Empty script" = "Tomt skript";
-"Runs your own shell script." = "Kjører ditt eget shell-skript.";
+"Runs your own shell script." = "Kjør ditt eget shell-skript.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Hjelpeskriptet svarte ikke. Installer det på nytt i innstillingene for Right Shortcuts.";
 "In the background" = "I bakgrunnen";
 "In a Terminal window" = "I et Terminal-vindu";

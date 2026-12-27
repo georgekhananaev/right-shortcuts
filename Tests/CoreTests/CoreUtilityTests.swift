@@ -35,6 +35,14 @@ struct PathMatchingTests {
         #expect(!PathMatching.isPath("/Users/meg", inside: "/Users/me"))
         #expect(PathMatching.isPath("/Volumes/Drive", inside: "/"))
     }
+
+    @Test func itemsInsideAnotherOneAreLeftOut() {
+        #expect(PathMatching.withoutNested(["/a/b", "/a/b/x", "/a/b c", "/a/bc/y"]) == ["/a/b", "/a/b c", "/a/bc/y"])
+        #expect(PathMatching.withoutNested(["/a/b/x/deep", "/a/b"]) == ["/a/b"], "whatever comes first")
+        #expect(PathMatching.withoutNested(["/a/b", "/a/b/", "/a/b"]) == ["/a/b"])
+        #expect(PathMatching.withoutNested(["/", "/a"]) == ["/"])
+        #expect(PathMatching.withoutNested([]).isEmpty)
+    }
 }
 
 @Suite("Folders to ask permission for")
@@ -280,6 +288,26 @@ struct NewFileNameTests {
         #expect(FileNaming.newFileName(typed: "notes.txt", templateExtension: "md") == "notes.txt")
     }
 
+    @Test(arguments: ["Report 1.2", "Protokoll 23.12.2026", "Dr.Müller", "1.2-final", "Plan ٢٤.١٢", "Meeting 24.12 Berlin", "Notes."])
+    func anEndingThatIsNoExtensionGetsTheTemplates(_ typed: String) {
+        #expect(FileNaming.newFileName(typed: typed, templateExtension: "docx") == typed + ".docx")
+    }
+
+    @Test(arguments: ["nginx.conf", "main.go", "notes.md", "song.mp3", "archive.tar.gz", "REPORT.DOCX"])
+    func anotherExtensionStaysAsTyped(_ typed: String) {
+        #expect(FileNaming.newFileName(typed: typed, templateExtension: "docx") == typed)
+    }
+
+    @Test func theTemplatesOwnExtensionCountsWhateverItIsMadeOf() {
+        #expect(FileNaming.newFileName(typed: "backup.001", templateExtension: "001") == "backup.001")
+    }
+
+    @Test func aNameCanBeTooLongOnlyWithItsExtension() {
+        let typed = String(repeating: "a", count: 253)
+        #expect(FileNaming.problem(with: typed) == nil)
+        #expect(FileNaming.problem(with: FileNaming.newFileName(typed: typed, templateExtension: "docx")) != nil)
+    }
+
     @Test func dotfilesAndExtensionlessTemplatesStayAsTyped() {
         #expect(FileNaming.newFileName(typed: ".env", templateExtension: "txt") == ".env")
         #expect(FileNaming.newFileName(typed: "Makefile", templateExtension: "") == "Makefile")
@@ -290,20 +318,5 @@ struct NewFileNameTests {
         #expect(FileNaming.isHiddenName(".hidden"))
         #expect(FileNaming.isHiddenName("  .env"))
         #expect(!FileNaming.isHiddenName("notes.md"))
-    }
-}
-
-@Suite("Startup disk")
-struct StartupDiskTests {
-    @Test func bothNamesOfTheStartupDiskAreRecognised() {
-        #expect(PathMatching.isStartupDisk("/"))
-        #expect(PathMatching.isStartupDisk("/System/Volumes/Data"))
-        #expect(PathMatching.isStartupDisk("/System/Volumes/Data/"))
-    }
-
-    @Test func foldersOnItAreNot() {
-        #expect(!PathMatching.isStartupDisk("/Users/me"))
-        #expect(!PathMatching.isStartupDisk("/Volumes/Backup"))
-        #expect(!PathMatching.isStartupDisk("/System/Volumes/Data/Users"))
     }
 }

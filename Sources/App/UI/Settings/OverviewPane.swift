@@ -44,7 +44,7 @@ struct OverviewPane: View {
                     summaryRow("File templates",
                                value: String(localized: "\(model.config.templates.filter(\.isEnabled).count) on"),
                                symbol: "doc.badge.plus", color: .orange, pane: .templates)
-                    summaryRow("Quick folders", value: model.config.quickFolders.count.formatted(),
+                    summaryRow("Favorite folders", value: model.config.quickFolders.count.formatted(),
                                symbol: "star.fill", color: .yellow, pane: .locations)
                 }
 
@@ -143,7 +143,7 @@ struct OverviewPane: View {
                 Spacer()
                 Text(value)
                     .foregroundStyle(.secondary)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }

@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import RightShortcutsCore
 
@@ -30,8 +31,48 @@ public enum TemplateWriter {
             }
             try manager.copyItem(at: URL(fileURLWithPath: path), to: destination)
         }
-        if template.makesExecutable {
-            try manager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: destination.path)
+        do {
+            try makeNew(destination, isExecutable: template.makesExecutable)
+        } catch {
+            remove(destination)
+            throw error
+        }
+    }
+
+    /// What a template can carry that says something about the template and not about the new file:
+    /// where it was downloaded from, its Finder tags and when it was last opened.
+    private static let traces = [
+        "com.apple.metadata:kMDItemWhereFroms", "com.apple.metadata:_kMDItemUserTags", "com.apple.lastuseddate#PS",
+    ]
+
+    /// Turns a copy of a template into an ordinary new file: unlocked, open to changes by its owner,
+    /// without the template's traces, and dated now.
+    private static func makeNew(_ url: URL, isExecutable: Bool) throws {
+        let manager = FileManager.default
+        // The lock first: nothing else can be changed while it is on.
+        if FileOperations.isLocked(url) { try setLocked(false, url) }
+        let current = try manager.attributesOfItem(atPath: url.path)[.posixPermissions] as? Int ?? 0o644
+        let wanted = isExecutable ? 0o755 : current | 0o200
+        if wanted != current { try manager.setAttributes([.posixPermissions: wanted], ofItemAtPath: url.path) }
+        traces.forEach { removexattr(url.path, $0, XATTR_NOFOLLOW) }
+        // A file with an old date is still better than none, on a disk that doesn't take new ones.
+        let now = Date()
+        try? manager.setAttributes([.creationDate: now, .modificationDate: now], ofItemAtPath: url.path)
+    }
+
+    private static func setLocked(_ locked: Bool, _ url: URL) throws {
+        var url = url
+        var values = URLResourceValues()
+        values.isUserImmutable = locked
+        try url.setResourceValues(values)
+    }
+
+    private static func remove(_ url: URL) {
+        do {
+            if FileOperations.isLocked(url) { try setLocked(false, url) }
+            try FileManager.default.removeItem(at: url)
+        } catch {
+            Log.app.error("Couldn’t remove a file: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -44,6 +85,7 @@ public enum TemplateWriter {
         let fileExtension = source.pathExtension
         let stored = directory.appendingPathComponent(FileNaming.fileName(base: id, pathExtension: fileExtension))
         try manager.copyItem(at: source, to: stored)
+        if FileOperations.isLocked(stored) { try setLocked(false, stored) }
 
         let baseName = source.deletingPathExtension().lastPathComponent
         return FileTemplate(
@@ -61,6 +103,6 @@ public enum TemplateWriter {
         guard case .file(let path) = template.source,
               PathMatching.isPath(path, inside: directory.path),
               !PathMatching.isPath(directory.path, inside: path) else { return }
-        try? FileManager.default.removeItem(atPath: path)
+        remove(URL(fileURLWithPath: path))
     }
 }

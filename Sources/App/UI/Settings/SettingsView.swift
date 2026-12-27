@@ -60,6 +60,7 @@ struct SettingsView: View {
                     .tag(pane)
                 }
             }
+            .toolbar(removing: .sidebarToggle)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
             .frame(minHeight: 0, idealHeight: 300, maxHeight: .infinity)
         } detail: {

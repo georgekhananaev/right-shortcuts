@@ -44,7 +44,7 @@ struct MenuItemsPane: View {
             }
             Divider()
             MenuPreviewPanel()
-                .frame(width: 330)
+                .frame(width: MenuPreviewPanel.width)
         }
         .sheet(item: $editing) { target in
             MenuItemEditor(item: target.item, isNew: target.isNew) { updated in
@@ -106,7 +106,7 @@ private struct MenuItemRow: View {
                 Image(systemName: "slider.horizontal.3")
             }
             .buttonStyle(.borderless)
-            .help("Edit")
+            .help("Edit…")
             .accessibilityLabel("Edit \(item.title)")
             Toggle("Show \(item.title)", isOn: $item.isEnabled)
                 .toggleStyle(.switch)
@@ -209,6 +209,8 @@ private struct AddItemMenu: View {
                         } icon: {
                             Image(nsImage: smallIcon(for: app.appPath))
                         }
+                        // macOS 27 leaves pictures out of menus otherwise.
+                        .labelStyle(.titleAndIcon)
                     }
                 }
                 Button("Choose App…") {

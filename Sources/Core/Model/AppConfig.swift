@@ -50,7 +50,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
 
     /// A fresh configuration with sensible defaults.
     /// - Parameters:
-    ///   - homeDirectory: Used for the default quick folders.
+    ///   - homeDirectory: Used for the default favorite folders.
     ///   - apps: Apps to offer as "Open in …" items, most important first.
     ///   - extraItems: Items added after the built-in ones, such as example commands.
     public static func makeDefault(homeDirectory: String, apps: [OpenWithApp], extraItems: [MenuItem] = []) -> AppConfig {

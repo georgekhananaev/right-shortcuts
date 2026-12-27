@@ -97,7 +97,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld개의 항목을 %2$@ 폴더로 이동하는 중</string>
+			<string>%1$lld개의 항목을 %2$@ 폴더로 이동 중</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -111,7 +111,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld개의 항목을 %2$@ 폴더로 복사하는 중</string>
+			<string>%1$lld개의 항목을 %2$@ 폴더로 복사 중</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -125,7 +125,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld개의 항목을 %2$@ 폴더로 이동함</string>
+			<string>%1$lld개의 항목이 %2$@ 폴더로 이동됨</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>
@@ -139,7 +139,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld개의 항목을 %2$@ 폴더로 복사함</string>
+			<string>%1$lld개의 항목이 %2$@ 폴더로 복사됨</string>
 		</dict>
 	</dict>
 	<key>Deleting %lld items</key>
@@ -251,7 +251,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld개의 항목을 %2$@에서 여시겠습니까?</string>
+			<string>%1$lld개의 항목을 %2$@에서 열겠습니까?</string>
 		</dict>
 	</dict>
 </dict>

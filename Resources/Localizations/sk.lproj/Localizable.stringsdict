@@ -13,11 +13,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld cesta skopírovaná</string>
+			<string>%1$lld cesta bola skopírovaná</string>
 			<key>few</key>
-			<string>%1$lld cesty skopírované</string>
+			<string>%1$lld cesty boli skopírované</string>
 			<key>other</key>
-			<string>%1$lld ciest skopírovaných</string>
+			<string>%1$lld ciest bolo skopírovaných</string>
 		</dict>
 	</dict>
 	<key>%lld names copied</key>
@@ -31,11 +31,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld názov skopírovaný</string>
+			<string>%1$lld názov bol skopírovaný</string>
 			<key>few</key>
-			<string>%1$lld názvy skopírované</string>
+			<string>%1$lld názvy boli skopírované</string>
 			<key>other</key>
-			<string>%1$lld názvov skopírovaných</string>
+			<string>%1$lld názvov bolo skopírovaných</string>
 		</dict>
 	</dict>
 	<key>Contents of %lld files copied</key>
@@ -49,11 +49,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Obsah %1$lld súboru skopírovaný</string>
+			<string>Obsah %1$lld súboru bol skopírovaný</string>
 			<key>few</key>
-			<string>Obsah %1$lld súborov skopírovaný</string>
+			<string>Obsah %1$lld súborov bol skopírovaný</string>
 			<key>other</key>
-			<string>Obsah %1$lld súborov skopírovaný</string>
+			<string>Obsah %1$lld súborov bol skopírovaný</string>
 		</dict>
 	</dict>
 	<key>%lld files can now run</key>
@@ -121,11 +121,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Presúvanie %1$lld položky do priečinka %2$@</string>
+			<string>Presúvam %1$lld položku do priečinka %2$@</string>
 			<key>few</key>
-			<string>Presúvanie %1$lld položiek do priečinka %2$@</string>
+			<string>Presúvam %1$lld položky do priečinka %2$@</string>
 			<key>other</key>
-			<string>Presúvanie %1$lld položiek do priečinka %2$@</string>
+			<string>Presúvam %1$lld položiek do priečinka %2$@</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -139,11 +139,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Kopírovanie %1$lld položky do priečinka %2$@</string>
+			<string>Kopírujem %1$lld položku do priečinka %2$@</string>
 			<key>few</key>
-			<string>Kopírovanie %1$lld položiek do priečinka %2$@</string>
+			<string>Kopírujem %1$lld položky do priečinka %2$@</string>
 			<key>other</key>
-			<string>Kopírovanie %1$lld položiek do priečinka %2$@</string>
+			<string>Kopírujem %1$lld položiek do priečinka %2$@</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -193,11 +193,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Vymazávanie %1$lld položky</string>
+			<string>Vymazávam %1$lld položku</string>
 			<key>few</key>
-			<string>Vymazávanie %1$lld položiek</string>
+			<string>Vymazávam %1$lld položky</string>
 			<key>other</key>
-			<string>Vymazávanie %1$lld položiek</string>
+			<string>Vymazávam %1$lld položiek</string>
 		</dict>
 	</dict>
 	<key>Deleted %lld items</key>

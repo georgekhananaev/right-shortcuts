@@ -253,9 +253,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Delete %1$lld item permanently?</string>
+			<string>Delete %1$lld item immediately?</string>
 			<key>other</key>
-			<string>Delete %1$lld items permanently?</string>
+			<string>Delete %1$lld items immediately?</string>
 		</dict>
 	</dict>
 	<key>%@ and %lld more</key>

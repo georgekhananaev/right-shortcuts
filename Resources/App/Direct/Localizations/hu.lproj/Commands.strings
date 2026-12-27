@@ -1,9 +1,9 @@
 /* The texts for custom commands, which only the edition downloaded from GitHub has. */
 
-"%@ failed: %@" = "A parancs sikertelen (%@): %@";
+"%@ failed: %@" = "A parancs futtatása nem sikerült (%@): %@";
 "exit code %d" = "kilépési kód: %d";
 "The command helper only works in the folder that opens. Try again without choosing another folder." = "A parancssegéd csak a megnyíló mappában működik. Próbálja újra, de ne válasszon másik mappát.";
-"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "A Right Shortcuts e példányából hiányzik a parancssegéd. Telepítse újra az alkalmazást.";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "A Right Shortcuts telepített példányából hiányzik a parancssegéd. Telepítse újra az alkalmazást.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Az egyéni parancsok egy kis segédszkripten keresztül futnak, amelyet a macOS ebben a mappában tárol. Kattintson a Telepítés gombra, hogy ide kerüljön.";
 "Install" = "Telepítés";
 "%@ finished" = "Befejeződött: %@";
@@ -26,7 +26,7 @@
 "Custom Command…" = "Egyéni parancs…";
 "New Command" = "Új parancs";
 "Empty script" = "Üres szkript";
-"Runs your own shell script." = "Az Ön saját shell-szkriptjét futtatja.";
+"Runs your own shell script." = "Saját shellszkriptet futtat.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "A parancssegéd nem válaszolt. Telepítse újra a Right Shortcuts beállításaiban.";
 "In the background" = "A háttérben";
 "In a Terminal window" = "Terminal-ablakban";

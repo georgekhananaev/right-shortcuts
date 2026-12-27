@@ -2,9 +2,9 @@
 
 "%@ failed: %@" = "Polecenie „%@” nie powiodło się: %@";
 "exit code %d" = "kod wyjścia %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "Skrypt pomocniczy działa tylko w folderze, który się otwiera. Spróbuj ponownie, nie wybierając innego folderu.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Skrypt pomocniczy działa tylko w proponowanym folderze. Spróbuj ponownie i nie wybieraj innego folderu.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "W tej kopii Right Shortcuts brakuje skryptu pomocniczego. Zainstaluj aplikację ponownie.";
-"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Własne polecenia działają za pośrednictwem małego skryptu pomocniczego, który macOS przechowuje w tym folderze. Kliknij w Instaluj, aby go tutaj dodać.";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Własne polecenia uruchamia mały skrypt pomocniczy. macOS przechowuje go w tym folderze. Kliknij w Instaluj, aby go dodać.";
 "Install" = "Instaluj";
 "%@ finished" = "Zakończono polecenie „%@”";
 "Script" = "Skrypt";
@@ -21,7 +21,7 @@
 "Needs an update" = "Wymaga uaktualnienia";
 "Not installed" = "Niezainstalowany";
 "Custom commands" = "Własne polecenia";
-"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Twoje polecenia powłoki działają za pośrednictwem małego skryptu, który macOS przechowuje w folderze, do którego tylko Ty możesz coś dodać. Right Shortcuts zapyta, zanim go tam umieści.";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "Twoje polecenia powłoki uruchamia mały skrypt. macOS przechowuje go w folderze, do którego tylko Ty możesz coś dodać. Right Shortcuts zapyta, zanim go tam umieści.";
 "Your custom commands need it before they can run." = "Bez niego Twoje własne polecenia nie będą działać.";
 "Custom Command…" = "Własne polecenie…";
 "New Command" = "Nowe polecenie";

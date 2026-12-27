@@ -29,7 +29,7 @@ extension AppConfig {
         case .command, .separator:
             return []
         case .builtin(let action):
-            // A quick folder is written to or opened. A folder from the picker comes with its own permission.
+            // A favorite folder is written to or opened. A folder from the picker comes with its own permission.
             let quickFolder = action.usesQuickFolder
                 ? quickFolders.first { $0.id.uuidString == request.target.option }?.path
                 : nil
@@ -52,20 +52,28 @@ extension AppConfig {
     }
 
     /// Whether a click opens a system window that needs the app in front: AirDrop, the folder
-    /// picker, or a request for permission. The app's own prompts work without it.
+    /// picker, or a request for permission. The app's own prompts work without it, and so does
+    /// the message for a click the app turns down.
     public func needsActivation(
         _ request: ActionRequest,
         access: HostAccess,
+        home: String = UserHome.path,
         isDirectory: (String) -> Bool
     ) -> Bool {
         guard let item = items.first(where: { $0.id == request.target.itemID }) else { return false }
         if case .command = item.kind { return !access.canRunCommands }
+
+        let missing = pathsNeedingAccess(for: request, isDirectory: isDirectory).filter { !access.covers($0) }
+        let folders = PathMatching.foldersToRequest(for: missing, isDirectory: isDirectory, home: home)
+        if folders.contains(where: { AccessPolicy.refuses($0, home: home) }) { return false }
         if case .builtin(let action) = item.kind {
+            if action.refusesProtectedItems,
+               request.operands(for: action).contains(where: { PathSafety.isProtected($0, homeDirectory: home) }) { return false }
             if action == .airDrop { return true }
             if (action == .copyTo || action == .moveTo) && request.target.option == ActionTarget.chooseFolderOption {
                 return true
             }
         }
-        return !pathsNeedingAccess(for: request, isDirectory: isDirectory).allSatisfy(access.covers)
+        return !missing.isEmpty
     }
 }

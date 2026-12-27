@@ -13,12 +13,35 @@ public struct TransferProgress: Equatable, Sendable {
     }
 }
 
+/// What a copy or move did.
+public struct TransferResult: Equatable, Sendable {
+    /// How many items were copied or moved.
+    public var count: Int
+    /// The names of moved items whose original stayed, because it changed while it was copied.
+    public var keptOriginals: [String] = []
+}
+
+/// Thrown instead of the plain error when some originals had already been kept by then,
+/// because the user has to hear about those as well.
+public struct StoppedTransfer: Error {
+    public let reason: any Error
+    public let keptOriginals: [String]
+}
+
 /// Copies and moves items with progress and the option to stop part-way.
 public enum FileTransfer {
+    /// The items a transfer works on: a selected item inside a folder that is also selected goes
+    /// with that folder, and moving an item to the folder it is already in changes nothing.
+    public static func handledPaths(_ paths: [String], to folder: String, move: Bool) -> [String] {
+        let destination = URL(fileURLWithPath: folder, isDirectory: true).standardizedFileURL
+        return ExtraDataFile.withoutThem(PathMatching.withoutNested(paths.filter { path in
+            !(move && URL(fileURLWithPath: path).deletingLastPathComponent().standardizedFileURL == destination)
+        }))
+    }
+
     /// Copies or moves items into `folder`. Never overwrites: clashing names get a number.
     /// An item that fails or is cancelled part-way is removed again, so nothing half-copied stays behind.
     /// Items already finished stay where they are.
-    /// - Returns: The number of items handled.
     @discardableResult
     public static func run(
         _ paths: [String],
@@ -27,8 +50,22 @@ public enum FileTransfer {
         homeDirectory: String = UserHome.path,
         control: OperationControl = OperationControl(),
         progress: @escaping (TransferProgress) -> Void = { _ in }
-    ) throws -> Int {
-        let manager = FileManager.default
+    ) throws -> TransferResult {
+        try run(paths, to: folder, move: move, homeDirectory: homeDirectory, treatsDisksAsDifferent: false,
+                control: control, progress: progress)
+    }
+
+    /// - Parameter treatsDisksAsDifferent: Copies byte by byte and then deletes, as between two disks,
+    ///   even on one disk. Lets the tests watch such a move.
+    static func run(
+        _ paths: [String],
+        to folder: String,
+        move: Bool,
+        homeDirectory: String,
+        treatsDisksAsDifferent: Bool,
+        control: OperationControl,
+        progress: @escaping (TransferProgress) -> Void
+    ) throws -> TransferResult {
         let destination = URL(fileURLWithPath: folder, isDirectory: true)
         // Check everything first so a problem never leaves a move half done.
         if move { try FileOperations.ensureUnprotected(paths, homeDirectory: homeDirectory) }
@@ -37,23 +74,41 @@ public enum FileTransfer {
         }
         try control.checkCancelled()
 
-        let sources = paths.map { URL(fileURLWithPath: $0) }.filter { source in
-            // Moving an item to the folder it is already in changes nothing.
-            !(move && source.deletingLastPathComponent().standardizedFileURL == destination.standardizedFileURL)
-        }
-        let steps = try sources.map { source in
-            let renames = move && isSameVolume(source, destination)
+        let steps = try handledPaths(paths, to: folder, move: move).map { path in
+            let source = URL(fileURLWithPath: path)
+            let renames = move && !treatsDisksAsDifferent && isSameVolume(source, destination)
             if renames {
                 // A locked item can't be renamed.
                 if FileOperations.isLocked(source) { throw FileOperations.Failure.locked(source.lastPathComponent) }
             } else if move {
-                // Moving to another disk copies, then deletes the original, which would stop at a locked item.
+                // Moving to another disk copies, then deletes the original, which would stop at an item
+                // that is locked or that a rule protects.
                 try FileOperations.ensureNothingLocked([source.path], control: control)
+                try FileOperations.ensureNoRuleForbidsDeleting(source, control: control)
             }
             return Step(source: source, renames: renames, bytes: renames ? 0 : try byteCount(of: source, control: control))
         }
-        let total = steps.reduce(0) { $0 + $1.bytes }
 
+        var result = TransferResult(count: steps.count)
+        do {
+            try perform(steps, in: destination, move: move, clones: !treatsDisksAsDifferent, control: control,
+                        progress: progress) { result.keptOriginals.append($0) }
+        } catch where !result.keptOriginals.isEmpty {
+            throw StoppedTransfer(reason: error, keptOriginals: result.keptOriginals)
+        }
+        return result
+    }
+
+    private static func perform(
+        _ steps: [Step],
+        in destination: URL,
+        move: Bool,
+        clones: Bool,
+        control: OperationControl,
+        progress: @escaping (TransferProgress) -> Void,
+        keptOriginal: (String) -> Void
+    ) throws {
+        let total = steps.reduce(0) { $0 + $1.bytes }
         var done: Int64 = 0
         for step in steps {
             try control.checkCancelled()
@@ -67,28 +122,37 @@ public enum FileTransfer {
                 // the real thing, and cleaning up can only ever remove what this copy created.
                 let staging = destination.appendingPathComponent(".\(UUID().uuidString).partial", isDirectory: isFolder)
                 let base = done
+                let original = move ? CopiedOriginal(step.source) : nil
                 do {
-                    try copy(step.source, to: staging, control: control) { bytes in
+                    let extraData = CopyObserver.ExtraData(from: step.source, to: destination)
+                    let observer = CopyObserver(step.source, control: control, original: original, extraData: extraData) { bytes in
                         progress(TransferProgress(completedBytes: min(total, base + bytes), totalBytes: total))
                     }
+                    try copy(step.source, to: staging, control: control, observer: observer, clones: clones)
                     try placeCopy(staging, in: destination, named: name, isFolder: isFolder)
                 } catch {
                     discard(staging)
                     throw error
                 }
-                if move { try manager.removeItem(at: step.source) }
+                if let original {
+                    if let code = WrittenData.settle(destination.path) {
+                        throw FileOperations.Failure.couldNotMove(name: name, reason: FileOperations.reason(for: code))
+                    }
+                    if try !original.remove() { keptOriginal(name) }
+                }
                 done += step.bytes
                 progress(TransferProgress(completedBytes: done, totalBytes: total))
             }
         }
-        return steps.count
     }
 
     /// Gives a finished copy its real name. A copy of a locked item is locked too and can't be
-    /// renamed, so the lock comes off for the rename and goes back on afterwards.
+    /// renamed, so the lock comes off for the rename and goes back on afterwards. A rule against
+    /// deleting would stop the rename as well, and stays off.
     private static func placeCopy(_ staging: URL, in folder: URL, named name: String, isFolder: Bool) throws {
         let isLocked = FileOperations.isLocked(staging)
         if isLocked { setLocked(false, staging) }
+        DeletionRules.lift(from: staging.path)
         let placed = try place(staging, in: folder, named: name, isFolder: isFolder)
         if isLocked { setLocked(true, placed) }
     }
@@ -121,9 +185,13 @@ public enum FileTransfer {
     /// stop a plain delete, so they are opened up first.
     private static func discard(_ staging: URL) {
         guard FileNaming.itemExists(staging) else { return }
-        unlock(staging.path)
+        func open(_ item: URL) {
+            unlock(item.path)
+            DeletionRules.clear(item.path)
+        }
+        open(staging)
         let enumerator = FileManager.default.enumerator(at: staging, includingPropertiesForKeys: nil)
-        while let item = enumerator?.nextObject() as? URL { unlock(item.path) }
+        while let item = enumerator?.nextObject() as? URL { open(item) }
         do {
             try FileManager.default.removeItem(at: staging)
         } catch {
@@ -131,9 +199,10 @@ public enum FileTransfer {
         }
     }
 
-    /// Clears every flag on an item and lets its owner change it.
+    /// Clears every flag on an item and lets its owner change and delete it.
     fileprivate static func unlock(_ path: String) {
         lchflags(path, 0)
+        DeletionRules.lift(from: path)
         var info = stat()
         if lstat(path, &info) == 0, (info.st_mode & S_IFMT) == S_IFDIR { chmod(path, info.st_mode | S_IRWXU) }
     }
@@ -181,12 +250,12 @@ public enum FileTransfer {
         _ source: URL,
         to target: URL,
         control: OperationControl,
-        report: @escaping (Int64) -> Void
+        observer: CopyObserver,
+        clones: Bool
     ) throws {
         guard let state = copyfile_state_alloc() else { throw POSIXError(.ENOMEM) }
         defer { copyfile_state_free(state) }
 
-        let observer = CopyObserver(control: control, report: report)
         let callback: copyfile_callback_t = { what, stage, state, sourcePath, targetPath, context in
             guard let context else { return COPYFILE_CONTINUE }
             return Unmanaged<CopyObserver>.fromOpaque(context).takeUnretainedValue()
@@ -196,9 +265,10 @@ public enum FileTransfer {
         copyfile_state_set(state, UInt32(COPYFILE_STATE_STATUS_CTX), Unmanaged.passUnretained(observer).toOpaque())
 
         // Links are copied as links, like Finder does, never followed.
-        let flags = copyfile_flags_t(COPYFILE_ALL | COPYFILE_RECURSIVE | COPYFILE_CLONE | COPYFILE_NOFOLLOW)
+        var flags = copyfile_flags_t(COPYFILE_ALL | COPYFILE_RECURSIVE | COPYFILE_NOFOLLOW)
+        if clones { flags |= copyfile_flags_t(COPYFILE_CLONE) }
         let status = withExtendedLifetime(observer) { copyfile(source.path, target.path, state, flags) }
-        guard status != 0 else { return }
+        guard status != 0 else { return try observer.addExtraData() }
 
         let code = observer.failure?.code ?? errno
         try control.checkCancelled()
@@ -209,9 +279,26 @@ public enum FileTransfer {
     }
 }
 
+/// Which problems with a file's extra attributes, such as tags, stop a copy.
+enum ExtraAttributes {
+    /// A full or broken disk always does: skipping the attribute would cut it off without a word.
+    /// So does anything that goes wrong with the resource fork during a move, because old fonts and
+    /// some older Mac files keep nearly everything there and the original is deleted afterwards.
+    /// Other attributes the disk can't store are not worth failing for.
+    static func problemStopsTheCopy(code: Int32, attribute: String?, isMove: Bool) -> Bool {
+        [ENOSPC, EDQUOT, EIO].contains(code) || (isMove && attribute == XATTR_RESOURCEFORK_NAME)
+    }
+}
+
 /// Receives `copyfile`'s callbacks for one item.
 private final class CopyObserver {
+    private let source: String
     private let control: OperationControl
+    /// Set for a move: the original that is deleted once its copy is complete.
+    private let original: CopiedOriginal?
+    private let extraData: ExtraData
+    /// "._" files that were ordinary files where they came from, each with the copy it belongs to.
+    private var looseExtraData: [(file: String, copy: String)] = []
     private let report: (Int64) -> Void
     private var finishedBytes: Int64 = 0
     private var reportedBytes: Int64 = 0
@@ -220,8 +307,28 @@ private final class CopyObserver {
     /// Reporting every chunk would flood the interface; this is often enough for a smooth bar.
     private static let reportStep: Int64 = 1_048_576
 
-    init(control: OperationControl, report: @escaping (Int64) -> Void) {
+    /// Which of the two disks keep extra data in "._" files.
+    struct ExtraData {
+        let isInFilesAtSource: Bool
+        let isInFilesAtTarget: Bool
+
+        init(from source: URL, to target: URL) {
+            isInFilesAtSource = ExtraDataFile.isUsed(on: source)
+            isInFilesAtTarget = ExtraDataFile.isUsed(on: target)
+        }
+    }
+
+    init(
+        _ source: URL,
+        control: OperationControl,
+        original: CopiedOriginal?,
+        extraData: ExtraData,
+        report: @escaping (Int64) -> Void
+    ) {
+        self.source = source.path
         self.control = control
+        self.original = original
+        self.extraData = extraData
         self.report = report
     }
 
@@ -232,8 +339,15 @@ private final class CopyObserver {
         sourcePath: UnsafePointer<CChar>?,
         targetPath: UnsafePointer<CChar>?
     ) -> Int32 {
+        // Read before anything else can change it.
+        let code = errno
         if control.isCancelled { return COPYFILE_QUIT }
         switch (what, stage) {
+        case (COPYFILE_RECURSE_DIR, COPYFILE_START):
+            if let sourcePath { original?.noteFolder(String(cString: sourcePath)) }
+        case (COPYFILE_RECURSE_FILE, COPYFILE_START):
+            guard let sourcePath, let targetPath else { break }
+            return start(String(cString: sourcePath), to: String(cString: targetPath))
         case (COPYFILE_RECURSE_DIR, COPYFILE_FINISH):
             // The new folder already has its final permissions and lock, before anything is in it.
             // Open it up so a read-only or locked folder can be filled; copyfile restores both at the end.
@@ -246,20 +360,74 @@ private final class CopyObserver {
             var info = stat()
             if let sourcePath, lstat(sourcePath, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG {
                 finishedBytes += Int64(info.st_size)
+                if original != nil, let targetPath, let code = flush(String(cString: targetPath)) {
+                    return stop(at: sourcePath, code: code)
+                }
             }
             announce(finishedBytes)
         case (COPYFILE_COPY_XATTR, COPYFILE_ERR):
-            // Extra attributes the destination disk can't store are not worth failing the copy for.
-            return COPYFILE_SKIP
+            let attribute = Self.currentAttribute(state)
+            guard ExtraAttributes.problemStopsTheCopy(code: code, attribute: attribute, isMove: original != nil) else {
+                Log.app.info("Left out the attribute \(attribute ?? "?", privacy: .public) (error \(code))")
+                return COPYFILE_SKIP
+            }
+            return stop(at: sourcePath, code: code)
         case (_, COPYFILE_ERR):
-            let code = errno
-            let name = sourcePath.map { URL(fileURLWithPath: String(cString: $0)).lastPathComponent }
-            failure = (name ?? "", code)
-            return COPYFILE_QUIT
+            return stop(at: sourcePath, code: code)
         default:
             break
         }
         return COPYFILE_CONTINUE
+    }
+
+    /// The original is deleted once the copy is complete, so the copy has to be on the disk by then.
+    private func flush(_ target: String) -> Int32? {
+        WrittenData.flush(target) ?? (extraData.isInFilesAtTarget ? WrittenData.flush(ExtraDataFile.path(for: target)) : nil)
+    }
+
+    /// Notes a file before it is copied. A "._" file is left out where a disk gives it a meaning:
+    /// its data comes along with the item it belongs to. Picked by itself, it is a file like any other.
+    private func start(_ source: String, to target: String) -> Int32 {
+        guard source != self.source, extraData.isInFilesAtSource || extraData.isInFilesAtTarget,
+              let owner = ExtraDataFile.owner(of: source) else {
+            original?.noteFile(source)
+            return COPYFILE_CONTINUE
+        }
+        original?.noteExtraDataFile(source)
+        if !extraData.isInFilesAtSource {
+            let folder = (target as NSString).deletingLastPathComponent as NSString
+            looseExtraData.append((source, folder.appendingPathComponent((owner as NSString).lastPathComponent)))
+        }
+        return COPYFILE_SKIP
+    }
+
+    /// Puts the data of loose "._" files where the new disk looks for it, once everything is copied.
+    func addExtraData() throws {
+        for (file, copy) in looseExtraData {
+            do {
+                try ExtraDataFile.add(file, to: copy, isMove: original != nil)
+            } catch {
+                let code = (error as? POSIXError)?.code.rawValue ?? EIO
+                throw FileOperations.Failure.couldNotCopy(name: (copy as NSString).lastPathComponent,
+                                                          reason: FileOperations.reason(for: code))
+            }
+        }
+    }
+
+    /// Once a callback stops the copy, `copyfile` reports "canceled" for the folders around the
+    /// item as well. Only the first report names the real reason.
+    private func stop(at path: UnsafePointer<CChar>?, code: Int32) -> Int32 {
+        if failure == nil {
+            failure = (path.map { URL(fileURLWithPath: String(cString: $0)).lastPathComponent } ?? "", code)
+        }
+        return COPYFILE_QUIT
+    }
+
+    /// The name of the attribute `copyfile` is working on.
+    private static func currentAttribute(_ state: copyfile_state_t?) -> String? {
+        var name: UnsafePointer<CChar>?
+        guard let state, copyfile_state_get(state, UInt32(COPYFILE_STATE_XATTRNAME), &name) == 0 else { return nil }
+        return name.map { String(cString: $0) }
     }
 
     private func announce(_ bytes: Int64) {

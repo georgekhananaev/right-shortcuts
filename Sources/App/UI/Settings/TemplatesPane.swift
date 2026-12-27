@@ -119,7 +119,7 @@ private struct TemplateRow: View {
                 Image(systemName: "slider.horizontal.3")
             }
             .buttonStyle(.borderless)
-            .help("Edit")
+            .help("Edit…")
             .accessibilityLabel("Edit \(template.displayName)")
             Toggle("Show \(template.displayName)", isOn: $template.isEnabled)
                 .toggleStyle(.switch)

@@ -17,8 +17,8 @@
 "Install Helper…" = "हेल्पर इंस्टॉल करें…";
 "Install Helper Again…" = "हेल्पर फिर से इंस्टॉल करें…";
 "Show Helper in Finder" = "हेल्पर Finder में दिखाएँ";
-"Installed" = "इंस्टॉल किया गया";
-"Needs an update" = "अपडेट करना आवश्यक";
+"Installed" = "इंस्टॉल है";
+"Needs an update" = "अपडेट ज़रूरी है";
 "Not installed" = "इंस्टॉल नहीं है";
 "Custom commands" = "कस्टम कमांड";
 "Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "आपके शेल कमांड एक छोटी स्क्रिप्ट के ज़रिए चलते हैं, जिसे macOS ऐसे फ़ोल्डर में रखता है जिसमें केवल आप कुछ जोड़ सकते हैं। Right Shortcuts इसे वहाँ रखने से पहले पूछता है।";
@@ -26,7 +26,7 @@
 "Custom Command…" = "कस्टम कमांड…";
 "New Command" = "नया कमांड";
 "Empty script" = "ख़ाली स्क्रिप्ट";
-"Runs your own shell script." = "आपकी अपनी शेल स्क्रिप्ट चलाता है।";
+"Runs your own shell script." = "अपनी शेल स्क्रिप्ट चलाएँ।";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "कमांड हेल्पर से कोई जवाब नहीं मिला। Right Shortcuts की सेटिंग में इसे फिर से इंस्टॉल करें।";
 "In the background" = "बैकग्राउंड में";
 "In a Terminal window" = "टर्मिनल विंडो में";

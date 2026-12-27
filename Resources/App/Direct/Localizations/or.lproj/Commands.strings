@@ -2,9 +2,9 @@
 
 "%@ failed: %@" = "%@ ବିଫଳ ହେଲା: %@";
 "exit code %d" = "ଏକ୍ଜିଟ୍ କୋଡ୍ %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "କମାଣ୍ଡ ହେଲ୍ପର୍ କେବଳ ଖୋଲୁଥିବା ଫୋଲ୍ଡର୍‌ରେ ହିଁ କାମ କରେ। ଅନ୍ୟ ଫୋଲ୍ଡର୍ ନ ବାଛି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "ଆରମ୍ଭରୁ ଯେଉଁ ଫୋଲ୍ଡର୍ ଖୋଲେ, କମାଣ୍ଡ ହେଲ୍ପର୍ କେବଳ ସେଥିରେ କାମ କରେ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ, କିନ୍ତୁ ଅନ୍ୟ ଫୋଲ୍ଡର୍ ବାଛନ୍ତୁ ନାହିଁ।";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcutsର ଏହି କପିରେ କମାଣ୍ଡ ହେଲ୍ପର୍ ନାହିଁ। ଆପ୍‌ଟି ପୁଣି ଇନଷ୍ଟଲ୍ କରନ୍ତୁ।";
-"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "କଷ୍ଟମ୍ କମାଣ୍ଡ ଏକ ଛୋଟ ହେଲ୍ପର୍ ସ୍କ୍ରିପ୍ଟ ଦ୍ୱାରା ଚାଲେ, ଯାହାକୁ macOS ଏହି ଫୋଲ୍ଡର୍‌ରେ ରଖେ। ଏହାକୁ ଏଠାରେ ଯୋଗ କରିବାକୁ “ଇନଷ୍ଟଲ୍ କରନ୍ତୁ”ରେ କ୍ଲିକ୍ କରନ୍ତୁ।";
+"Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "କଷ୍ଟମ୍ କମାଣ୍ଡ ଗୋଟିଏ ଛୋଟ ହେଲ୍ପର୍ ସ୍କ୍ରିପ୍ଟ ଜରିଆରେ ଚାଲେ। macOS ସେହି ସ୍କ୍ରିପ୍ଟକୁ ଏହି ଫୋଲ୍ଡର୍‌ରେ ରଖେ। ଏହାକୁ ଏଠାରେ ଯୋଗ କରିବାକୁ “ଇନଷ୍ଟଲ୍ କରନ୍ତୁ” ବଟନ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ।";
 "Install" = "ଇନଷ୍ଟଲ୍ କରନ୍ତୁ";
 "%@ finished" = "%@ ଶେଷ ହେଲା";
 "Script" = "ସ୍କ୍ରିପ୍ଟ";
@@ -21,7 +21,7 @@
 "Needs an update" = "ଅପଡେଟ୍ ଦରକାର";
 "Not installed" = "ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ";
 "Custom commands" = "କଷ୍ଟମ୍ କମାଣ୍ଡ";
-"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ଆପଣଙ୍କ ଶେଲ୍ କମାଣ୍ଡ ଏକ ଛୋଟ ସ୍କ୍ରିପ୍ଟ ଦ୍ୱାରା ଚାଲେ, ଯାହାକୁ macOS ଏମିତି ଏକ ଫୋଲ୍ଡର୍‌ରେ ରଖେ ଯେଉଁଠି କେବଳ ଆପଣ ହିଁ କିଛି ଯୋଗ କରିପାରିବେ। ସେଠାରେ ରଖିବା ଆଗରୁ Right Shortcuts ଆପଣଙ୍କୁ ପଚାରେ।";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ଆପଣଙ୍କ ଶେଲ୍ କମାଣ୍ଡ ଗୋଟିଏ ଛୋଟ ସ୍କ୍ରିପ୍ଟ ଜରିଆରେ ଚାଲେ। macOS ଯେଉଁ ଫୋଲ୍ଡର୍‌ରେ ଏହାକୁ ରଖେ, ସେଥିରେ କେବଳ ଆପଣ କିଛି ଯୋଗ କରିପାରିବେ। ସେଠାରେ ରଖିବା ଆଗରୁ Right Shortcuts ଆପଣଙ୍କ ଅନୁମତି ମାଗେ।";
 "Your custom commands need it before they can run." = "ଆପଣଙ୍କ କଷ୍ଟମ୍ କମାଣ୍ଡ ଚାଲିବା ପାଇଁ ଏହା ଦରକାର।";
 "Custom Command…" = "କଷ୍ଟମ୍ କମାଣ୍ଡ…";
 "New Command" = "ନୂଆ କମାଣ୍ଡ";

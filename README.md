@@ -28,8 +28,8 @@ Everything else is the same in both.
 - **New File** from templates: text, Markdown, rich text, Word, Excel, PowerPoint, JSON, shell script, Python, HTML, CSS, JavaScript, TypeScript, Swift, YAML, XML, CSV, or any file you add. It works when you right-click a file, a folder or empty space, asks for a name first (with the name selected, like Finder's rename, and the extension kept if you delete it) and can open the file afterwards. You can edit what text templates start with.
 - **Open in your tools**: Terminal, iTerm, Warp, Ghostty, VS Code, Cursor, Zed, Xcode, JetBrains IDEs or any app. Terminals get the folder; editors get the selected items. You can override this per app.
 - **Copy**: full path, name, path with `~`, shell-quoted path, enclosing folder, file URL, or the text inside a file.
-- **Copy To, Move To, Go To** your quick folders, or pick a folder. Existing files are never overwritten; clashing names get a number. Large copies show a progress bar and can be stopped; a stopped or failed copy leaves nothing half-done behind.
-- **Hide / Unhide**, **Make Executable**, **AirDrop**, **Delete Permanently** (always asks first; Return and Escape both cancel).
+- **Copy To, Move To, Go To** your favorite folders, or pick a folder. Existing files are never overwritten; clashing names get a number. Large copies show a progress bar and can be stopped; a stopped or failed copy leaves nothing half-done behind.
+- **Hide / Unhide**, **Make Executable**, **AirDrop**, **Delete Immediately** (always asks first; Return and Escape both cancel).
 - **Custom commands** (download from GitHub only): your own zsh scripts, run in the background or in a Terminal window, limited to the file types you choose.
 - **Per-item control**: turn each item on or off, reorder by dragging, rename it, change its icon, and choose exactly where it shows.
 - **Live preview** of the Finder menu for a file, folder, background or toolbar, built with the same logic as the real menu.
@@ -55,7 +55,7 @@ Everything else is the same in both.
 Your actions on any file or folder, one submenu away:
 
 <p align="center">
-  <img src="docs/screenshots/finder-menu.png" width="520" alt="Finder's right-click menu on a PDF, with the Right Shortcuts submenu open: Open in Terminal, Open in Xcode, Copy Path, Copy Name, Copy Path As, Copy To, Move To, Hide, AirDrop and Delete Permanently">
+  <img src="docs/screenshots/finder-menu.png" width="520" alt="Finder's right-click menu on a document, with the Right Shortcuts submenu open: New File, Open in Terminal, Open in Xcode, Copy Path, Copy Name, Copy Path As, Copy To, Move To, Hide, AirDrop and Delete Immediately">
 </p>
 
 Choose what is in the menu, and see the result in a live preview:
@@ -76,7 +76,7 @@ Decide where the menu appears and where the app may work:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/folders.png">
-  <img src="docs/screenshots/folders-light.png" alt="The Folders pane: allowed folders, a choice between everywhere on this Mac and chosen folders only, exceptions and quick folders">
+  <img src="docs/screenshots/folders-light.png" alt="The Folders pane: allowed folders, a choice between everywhere on this Mac and chosen folders only, exceptions and favorite folders">
 </picture>
 
 </details>
@@ -118,7 +118,7 @@ A short welcome flow takes you to the Finder extension switch, asks for access t
 
 Right Shortcuts runs in the macOS App Sandbox, so it asks before it can work on your files:
 
-- **File access.** Allow your home folder once and every action works in Desktop, Documents, Downloads and your other folders. You can allow single folders instead, add an external drive, and change all of this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Copying a path or a name never needs it. The app never asks for the startup disk as a whole and doesn't accept it if you pick it; a whole-disk permission saved by version 1.0.0 is dropped, and the app says so once.
+- **File access.** Allow your home folder once and every action works in Desktop, Documents, Downloads and your other folders. You can allow single folders instead, add an external drive, and change all of this in Settings ▸ Folders. If you skip it, the app asks for the folder the first time an action needs it. Copying a path or a name never needs it. The app never asks for more than that. It doesn't accept the startup disk as a whole, system folders, `/Library` or the home folders of other users, even if you pick them. `/Applications` can be allowed only in the download from GitHub. If an earlier version saved a permission for one of these, it is dropped and the app says so once.
 - **Command helper** (download from GitHub only). Custom commands run through a small script that macOS keeps in `~/Library/Application Scripts/com.georgekhananaev.RightShortcuts`. Only you can put a script there, so the app shows that folder and asks before installing it. The script is plain text; open it to see exactly what it does.
 
 ### iCloud Drive and other cloud folders
@@ -144,7 +144,8 @@ Examples:
 
 ```sh
 shasum -a 256 "$@" | awk '{print $1}' | pbcopy          # copy checksums
-for f in "$@"; do sips -s format png "$f" --out "${f%.*}.png"; done   # convert images
+# convert images; a picture that is already there stays
+for f in "$@"; do out="${f%.*}.png"; n=2; while [ -e "$out" ]; do out="${f%.*} $n.png"; n=$((n+1)); done; sips -s format png "$f" --out "$out"; done
 git -C "$RS_DIR" status                                  # run in Terminal mode
 ```
 
@@ -170,7 +171,7 @@ Right Shortcuts app (sandboxed, menu bar) ◀──────┘
 - Requests travel as files in the shared container. The URL only wakes the app, so a web page or another app can't trigger actions by opening a link.
 - Settings changes reach Finder instantly through a Darwin notification.
 - Copies use `copyfile`, which clones instantly on the same disk, reports progress and can be stopped. An item is copied under a hidden temporary name and only then given its real one, with a rename that refuses to replace anything. Quitting stops running copies and removes what was unfinished.
-- Nothing is sent anywhere. The app has no network code. Crash reports from macOS stay on your Mac until you choose General ▸ Export Diagnostics.
+- Nothing is sent anywhere. The app has no network code, and you can [check that yourself](PRIVACY.md#check-it-yourself). Crash reports from macOS stay on your Mac until you choose General ▸ Export Diagnostics.
 
 ## Project layout
 
@@ -186,7 +187,7 @@ Resources/App/Direct     what only the download from GitHub ships: the command h
 Tests                    unit tests for Core and Actions
 scripts                  build, install, uninstall, test, template packer, icon generator, disk image
 scripts/store-screenshots  takes and composes the Mac App Store pictures in any language
-docs/app-store           the store pictures in English, and the store page's texts in every language
+docs/app-store           the store pictures in English, the store page's texts in every language, the review notes
 RightShortcuts.xcodeproj the same sources as an Xcode project, for archiving and the App Store
 ```
 
@@ -212,15 +213,9 @@ You need the paid Apple Developer Program and Xcode.
    - Privacy Policy URL: `https://github.com/georgekhananaev/right-shortcuts/blob/main/PRIVACY.md`
    - Support URL: `https://github.com/georgekhananaev/right-shortcuts/blob/main/SUPPORT.md`
 
-Notes for App Review, worth pasting into the review notes field:
+The notes for App Review are in [docs/app-store/review-notes.md](docs/app-store/review-notes.md). Paste that text into the review notes field. It says how to see the menu, which folders the app can use and what each entitlement is for.
 
-- The app adds items to Finder's right-click menu with a Finder Sync extension. To see it, switch the extension on in System Settings, then right-click a file in any folder that is not in iCloud Drive.
-- File actions need folder access. The app asks with the standard open panel, for the folder the action needs, and stores a security-scoped bookmark. The most it ever asks for is the user's home folder. It never asks for the startup disk and refuses it if chosen.
-- `com.apple.security.files.user-selected.executable` is used because New File creates shell scripts that must be runnable, and Copy To must leave copied apps and scripts runnable.
-- The app installs nothing outside itself. It has no helper tool and runs no scripts.
-- Open at login is off until the user switches it on.
-
-Version 1.0.0 was rejected under Guideline 2.4.5 for two things that 1.1.0 removed from this edition: an "Allow Every Folder" button that asked for the whole disk, and the helper script for custom commands. `Tests/CoreTests/BundleRequirementsTests.swift` and `LocalizationTests.swift` keep both from coming back, and `FolderGrants` drops a whole-disk permission that 1.0.0 saved.
+Version 1.0.0 was rejected under Guideline 2.4.5 for two things that 1.1.0 removed from this edition: an "Allow Every Folder" button that asked for the whole disk, and the helper script for custom commands. `Tests/CoreTests/BundleRequirementsTests.swift` and `LocalizationTests.swift` keep both from coming back, and `AccessPolicy` decides which folders the app never asks for. `FolderGrants` drops a permission for one of those that an earlier version saved.
 
 The store page's texts for every language are in `docs/app-store/listing`, one file per App Store language. The pictures are made by two scripts:
 
@@ -230,7 +225,7 @@ swift scripts/store-screenshots/compose.swift docs/app-store/listing/de-DE.json 
     build/store-screenshots/captures/de build/store-screenshots/de-DE       # the five pictures
 ```
 
-The pictures of Finder itself (1 and 3) reuse the English ones in `docs/app-store` and only get new words.
+The pictures of Finder itself (1 and 3) reuse the English ones in `docs/app-store` and only get new words. `compose.swift` stops when a caption doesn't fit, and `swift scripts/store-screenshots/compose.swift check build/store-screenshots` names every language that misses a picture or whose words have changed since.
 
 ## Publishing a download on GitHub
 

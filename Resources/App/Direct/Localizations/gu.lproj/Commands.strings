@@ -1,6 +1,6 @@
 /* The texts for custom commands, which only the edition downloaded from GitHub has. */
 
-"%@ failed: %@" = "%@ નિષ્ફળ: %@";
+"%@ failed: %@" = "%@ નિષ્ફળ ગયું: %@";
 "exit code %d" = "એક્ઝિટ કોડ %d";
 "The command helper only works in the folder that opens. Try again without choosing another folder." = "કમાન્ડ હેલ્પર માત્ર ખૂલતા ફોલ્ડરમાં જ કામ કરે છે. બીજું ફોલ્ડર પસંદ કર્યા વગર ફરી પ્રયાસ કરો.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcutsની આ કૉપિમાં કમાન્ડ હેલ્પર નથી. ઍપ ફરી ઇન્સ્ટૉલ કરો.";
@@ -26,7 +26,7 @@
 "Custom Command…" = "કસ્ટમ કમાન્ડ…";
 "New Command" = "નવો કમાન્ડ";
 "Empty script" = "ખાલી સ્ક્રિપ્ટ";
-"Runs your own shell script." = "તમારી પોતાની શેલ સ્ક્રિપ્ટ ચલાવે છે.";
+"Runs your own shell script." = "તમારી પોતાની શેલ સ્ક્રિપ્ટ ચલાવો.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "કમાન્ડ હેલ્પરે જવાબ આપ્યો નહીં. Right Shortcutsના સેટિંગ્સમાં તેને ફરી ઇન્સ્ટૉલ કરો.";
 "In the background" = "બૅકગ્રાઉન્ડમાં";
 "In a Terminal window" = "Terminal વિંડોમાં";

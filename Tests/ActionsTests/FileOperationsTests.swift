@@ -49,7 +49,7 @@ struct FileOperationsTests {
         let file = try box.file("notes.txt")
         let folder = try box.folder("Project")
         try box.file("Project/a.txt")
-        try FileOperations.deletePermanently([file, folder], homeDirectory: home)
+        try FileOperations.deletePermanently(FileOperations.itemsToDelete([file, folder]), homeDirectory: home)
         #expect(box.names().isEmpty)
     }
 
@@ -57,7 +57,7 @@ struct FileOperationsTests {
         let file = try box.file("notes.txt")
         let desktop = try box.folder("Home/Desktop")
         #expect(throws: FileOperations.Failure.protected("Desktop")) {
-            try FileOperations.deletePermanently([file, desktop], homeDirectory: home)
+            try FileOperations.deletePermanently(FileOperations.itemsToDelete([file, desktop]), homeDirectory: home)
         }
         #expect(box.exists("notes.txt"))
     }
@@ -93,10 +93,67 @@ struct FileOperationsTests {
         let plain = try box.file("notes.txt")
 
         #expect(throws: FileOperations.Failure.locked("locked.txt")) {
-            try FileOperations.deletePermanently([plain, folder], homeDirectory: home)
+            try FileOperations.deletePermanently(FileOperations.itemsToDelete([plain, folder]), homeDirectory: home)
         }
         #expect(box.exists("notes.txt"))
         #expect(box.exists("Project/a.txt"))
+    }
+
+    // MARK: - Items that changed while the question was open
+
+    private func delete(_ items: [ItemIdentity], control: OperationControl = OperationControl()) throws {
+        try FileOperations.deletePermanently(items, homeDirectory: home, control: control)
+    }
+
+    @Test func aFileThatTookTheOldOnesPlaceIsNotDeleted() throws {
+        let first = try box.file("first.txt")
+        let report = try box.file("report.pdf", "old")
+        let items = try FileOperations.itemsToDelete([first, report])
+        // How most programs save: write a new file, then put it in the old one's place.
+        try FileManager.default.moveItem(atPath: box.file("new.pdf", "new"), toPath: box.path("moved.pdf"))
+        try FileManager.default.removeItem(atPath: report)
+        try FileManager.default.moveItem(atPath: box.path("moved.pdf"), toPath: report)
+
+        #expect(throws: FileOperations.Failure.replaced("report.pdf")) { try delete(items) }
+        #expect(box.text("report.pdf") == "new")
+        #expect(box.exists("first.txt"), "nothing at all is deleted")
+    }
+
+    @Test func aLinkSwappedInForAFolderIsNotDeleted() throws {
+        let folder = try box.folder("Project")
+        let precious = try box.file("Precious/a.txt")
+        let items = try FileOperations.itemsToDelete([folder])
+        try FileManager.default.removeItem(atPath: folder)
+        try FileManager.default.createSymbolicLink(atPath: folder, withDestinationPath: box.path("Precious"))
+        #expect(throws: FileOperations.Failure.replaced("Project")) { try delete(items) }
+        #expect(FileManager.default.fileExists(atPath: precious))
+    }
+
+    @Test func anItemThatIsGoneStopsTheDeletion() throws {
+        let kept = try box.file("kept.txt")
+        let gone = try box.file("gone.txt")
+        let items = try FileOperations.itemsToDelete([kept, gone])
+        try FileManager.default.removeItem(atPath: gone)
+        #expect(throws: FileOperations.Failure.replaced("gone.txt")) { try delete(items) }
+        #expect(box.exists("kept.txt"))
+        #expect(throws: FileOperations.Failure.replaced("gone.txt")) { try FileOperations.itemsToDelete([gone]) }
+    }
+
+    @Test func aFileChangedInPlaceIsStillTheSameItem() throws {
+        let file = try box.file("notes.txt")
+        let items = try FileOperations.itemsToDelete([file])
+        let handle = try FileHandle(forWritingTo: URL(fileURLWithPath: file))
+        try handle.write(contentsOf: Data("longer than before".utf8))
+        try handle.close()
+        try delete(items)
+        #expect(!box.exists("notes.txt"))
+    }
+
+    @Test func anItemInsideASelectedFolderIsDeletedWithIt() throws {
+        let folder = try box.folder("Project")
+        let inner = try box.file("Project/a.txt")
+        try delete(FileOperations.itemsToDelete([folder, inner]))
+        #expect(box.names().isEmpty)
     }
 
     @Test func cancelledDeletionStopsBeforeTheNextItem() throws {
@@ -104,7 +161,7 @@ struct FileOperationsTests {
         let control = OperationControl()
         control.cancel()
         #expect(throws: CancellationError.self) {
-            try FileOperations.deletePermanently([file], homeDirectory: home, control: control)
+            try FileOperations.deletePermanently(FileOperations.itemsToDelete([file]), homeDirectory: home, control: control)
         }
         #expect(box.exists("notes.txt"))
     }
@@ -180,6 +237,68 @@ struct TemplateWriterTests {
             try TemplateWriter.write(template(.bundled(resource: "Gone.docx")),
                                      to: box.root.appendingPathComponent("x.docx"), bundledTemplates: bundle)
         }
+    }
+
+    private static let downloadAddress = "com.apple.metadata:kMDItemWhereFroms"
+    private static let encodingNote = "com.apple.TextEncoding"
+
+    private func hasAttribute(_ name: String, _ path: String) -> Bool {
+        getxattr(path, name, nil, 0, 0, XATTR_NOFOLLOW) >= 0
+    }
+
+    /// Years old, locked, read-only, tagged and with the address it was downloaded from.
+    private func makeWornTemplate(_ relative: String) throws -> String {
+        let path = try box.file(relative, "contents")
+        for name in [Self.downloadAddress, "com.apple.metadata:_kMDItemUserTags", "com.apple.lastuseddate#PS", Self.encodingNote] {
+            try #require(setxattr(path, name, "x", 1, 0, 0) == 0)
+        }
+        let old = Date(timeIntervalSince1970: 1_550_000_000)
+        try FileManager.default.setAttributes([.creationDate: old, .modificationDate: old, .posixPermissions: 0o444], ofItemAtPath: path)
+        box.setLocked(true, path)
+        return path
+    }
+
+    @Test(arguments: [false, true])
+    func aFileFromAWornTemplateIsLikeNew(_ isExecutable: Bool) throws {
+        let start = Date().addingTimeInterval(-2)
+        let source = FileTemplate.Source.file(path: try makeWornTemplate("Old.txt"))
+        let new = box.root.appendingPathComponent("New.txt")
+        try TemplateWriter.write(template(source, executable: isExecutable), to: new, bundledTemplates: nil)
+
+        let attributes = try FileManager.default.attributesOfItem(atPath: new.path)
+        #expect(try #require(attributes[.creationDate] as? Date) > start)
+        #expect(try #require(attributes[.modificationDate] as? Date) > start)
+        #expect(!box.isLocked("New.txt"))
+        #expect(box.permissions("New.txt") == (isExecutable ? 0o755 : 0o644))
+        #expect(!hasAttribute(Self.downloadAddress, new.path))
+        #expect(!hasAttribute("com.apple.metadata:_kMDItemUserTags", new.path))
+        #expect(!hasAttribute("com.apple.lastuseddate#PS", new.path))
+        #expect(hasAttribute(Self.encodingNote, new.path), "says how to read the text")
+        #expect(box.text("New.txt") == "contents")
+        #expect(box.isLocked("Old.txt"), "the template itself stays as it is")
+        #expect(hasAttribute(Self.downloadAddress, box.path("Old.txt")))
+    }
+
+    @Test func aLockedTemplateNeverReplacesAFileAndCanBeRemoved() throws {
+        let source = URL(fileURLWithPath: try makeWornTemplate("Old.txt"))
+        let library = box.root.appendingPathComponent("Templates", isDirectory: true)
+        let imported = try TemplateWriter.importTemplate(from: source, into: library)
+        guard case .file(let stored) = imported.source else {
+            Issue.record("Expected a stored file")
+            return
+        }
+        #expect(!box.isLocked("Templates/" + (stored as NSString).lastPathComponent))
+
+        let existing = try box.file("Mine.txt", "mine")
+        #expect(throws: (any Error).self) {
+            try TemplateWriter.write(imported, to: URL(fileURLWithPath: existing), bundledTemplates: nil)
+        }
+        #expect(box.text("Mine.txt") == "mine")
+
+        // Copies stored by earlier versions kept the lock.
+        box.setLocked(true, stored)
+        TemplateWriter.removeStoredFile(of: imported, in: library)
+        #expect(!FileManager.default.fileExists(atPath: stored))
     }
 
     @Test func importsAFileAsATemplateAndRemovesItAgain() throws {

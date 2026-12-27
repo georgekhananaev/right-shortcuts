@@ -2,7 +2,7 @@
 
 "%@ failed: %@" = "کمانڈ ”%@“ ناکام ہو گئی: %@";
 "exit code %d" = "ایگزٹ کوڈ %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "کمانڈ ہیلپر صرف اسی فولڈر میں کام کرتا ہے جو کھلتا ہے۔ کوئی اور فولڈر منتخب کیے بغیر دوبارہ کوشش کریں۔";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "کمانڈ ہیلپر صرف اسی فولڈر میں کام کرتا ہے جو ونڈو میں خود کھلتا ہے۔ فولڈر بدلے بغیر دوبارہ کوشش کریں۔";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "کمانڈ ہیلپر Right Shortcuts کی اس کاپی میں موجود نہیں ہے۔ ایپ دوبارہ انسٹال کریں۔";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "کسٹم کمانڈز ایک چھوٹے ہیلپر اسکرپٹ کے ذریعے چلتی ہیں جسے macOS اس فولڈر میں رکھتا ہے۔ اسے یہاں شامل کرنے کے لیے ”انسٹال کریں“ پر کلک کریں۔";
 "Install" = "انسٹال کریں";

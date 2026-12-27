@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld உருப்படி இப்போது மறைக்கப்பட்டது</string>
+			<string>%1$lld உருப்படி மறைக்கப்பட்டது</string>
 			<key>other</key>
-			<string>%1$lld உருப்படிகள் இப்போது மறைக்கப்பட்டன</string>
+			<string>%1$lld உருப்படிகள் மறைக்கப்பட்டன</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>

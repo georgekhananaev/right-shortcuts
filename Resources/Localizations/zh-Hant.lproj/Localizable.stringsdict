@@ -237,7 +237,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$@和另外%2$lld個項目</string>
+			<string>%1$@和其他%2$lld個項目</string>
 		</dict>
 	</dict>
 	<key>Open %lld items in %@?</key>

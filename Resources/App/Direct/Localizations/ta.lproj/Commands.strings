@@ -1,7 +1,7 @@
 /* The texts for custom commands, which only the edition downloaded from GitHub has. */
 
 "%@ failed: %@" = "%@ தோல்வியடைந்தது: %@";
-"exit code %d" = "வெளியேற்றக் குறியீடு %d";
+"exit code %d" = "வெளியேறும் குறியீடு %d";
 "The command helper only works in the folder that opens. Try again without choosing another folder." = "திறக்கும் கோப்புறையில் மட்டுமே கட்டளை உதவிநிரல் வேலை செய்யும். வேறு கோப்புறையைத் தேர்வுசெய்யாமல் மீண்டும் முயலவும்.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts-இன் இந்த நகலில் கட்டளை உதவிநிரல் இல்லை. செயலியை மீண்டும் நிறுவவும்.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "தனிப்பயன் கட்டளைகள், macOS இந்தக் கோப்புறையில் வைத்திருக்கும் ஒரு சிறிய உதவி ஸ்கிரிப்ட் மூலம் இயங்குகின்றன. அதை இங்கே சேர்க்க “நிறுவு” என்பதைக் கிளிக் செய்யவும்.";
@@ -17,7 +17,7 @@
 "Install Helper…" = "உதவிநிரலை நிறுவு…";
 "Install Helper Again…" = "உதவிநிரலை மீண்டும் நிறுவு…";
 "Show Helper in Finder" = "உதவிநிரலை Finder-இல் காட்டு";
-"Installed" = "நிறுவப்பட்டது";
+"Installed" = "நிறுவப்பட்டுள்ளது";
 "Needs an update" = "புதுப்பிக்க வேண்டும்";
 "Not installed" = "நிறுவப்படவில்லை";
 "Custom commands" = "தனிப்பயன் கட்டளைகள்";

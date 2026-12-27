@@ -49,11 +49,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Contenido de %1$lld archivo copiado</string>
+			<string>Se copió el contenido de %1$lld archivo</string>
 			<key>many</key>
-			<string>Contenido de %1$lld archivos copiado</string>
+			<string>Se copió el contenido de %1$lld de archivos</string>
 			<key>other</key>
-			<string>Contenido de %1$lld archivos copiado</string>
+			<string>Se copió el contenido de %1$lld archivos</string>
 		</dict>
 	</dict>
 	<key>%lld files can now run</key>
@@ -85,11 +85,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld elemento ahora está oculto</string>
+			<string>Se ocultó %1$lld elemento</string>
 			<key>many</key>
-			<string>%1$lld elementos ahora están ocultos</string>
+			<string>Se ocultaron %1$lld de elementos</string>
 			<key>other</key>
-			<string>%1$lld elementos ahora están ocultos</string>
+			<string>Se ocultaron %1$lld elementos</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -121,11 +121,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Moviendo %1$lld elemento a %2$@</string>
+			<string>Transfiriendo %1$lld elemento a %2$@</string>
 			<key>many</key>
-			<string>Moviendo %1$lld elementos a %2$@</string>
+			<string>Transfiriendo %1$lld de elementos a %2$@</string>
 			<key>other</key>
-			<string>Moviendo %1$lld elementos a %2$@</string>
+			<string>Transfiriendo %1$lld elementos a %2$@</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -157,11 +157,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Se movió %1$lld elemento a %2$@</string>
+			<string>Se transfirió %1$lld elemento a %2$@</string>
 			<key>many</key>
-			<string>Se movieron %1$lld elementos a %2$@</string>
+			<string>Se transfirieron %1$lld de elementos a %2$@</string>
 			<key>other</key>
-			<string>Se movieron %1$lld elementos a %2$@</string>
+			<string>Se transfirieron %1$lld elementos a %2$@</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>

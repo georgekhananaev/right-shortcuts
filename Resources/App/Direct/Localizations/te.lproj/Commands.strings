@@ -2,7 +2,7 @@
 
 "%@ failed: %@" = "%@ విఫలమైంది: %@";
 "exit code %d" = "ఎగ్జిట్ కోడ్ %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "కమాండ్ హెల్పర్ తెరుచుకునే ఫోల్డర్‌లో మాత్రమే పని చేస్తుంది. వేరే ఫోల్డర్‌ను ఎంచుకోకుండా మళ్లీ ప్రయత్నించండి.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "విండోలో ముందుగా తెరుచుకునే ఫోల్డర్‌లో మాత్రమే కమాండ్ హెల్పర్ పని చేస్తుంది. వేరే ఫోల్డర్‌ను ఎంచుకోకుండా మళ్లీ ప్రయత్నించండి.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "ఈ Right Shortcuts కాపీలో కమాండ్ హెల్పర్ లేదు. యాప్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "కస్టమ్ కమాండ్‌లు ఒక చిన్న హెల్పర్ స్క్రిప్ట్ ద్వారా రన్ అవుతాయి; macOS దాన్ని ఈ ఫోల్డర్‌లో ఉంచుతుంది. దాన్ని ఇక్కడ చేర్చడానికి “ఇన్‌స్టాల్ చేయండి”ని క్లిక్ చేయండి.";
 "Install" = "ఇన్‌స్టాల్ చేయండి";
@@ -19,7 +19,7 @@
 "Show Helper in Finder" = "హెల్పర్‌ను Finderలో చూపండి";
 "Installed" = "ఇన్‌స్టాల్ అయింది";
 "Needs an update" = "అప్‌డేట్ అవసరం";
-"Not installed" = "ఇన్‌స్టాల్ కాలేదు";
+"Not installed" = "ఇన్‌స్టాల్ చేయలేదు";
 "Custom commands" = "కస్టమ్ కమాండ్‌లు";
 "Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "మీ షెల్ కమాండ్‌లు ఒక చిన్న స్క్రిప్ట్ ద్వారా రన్ అవుతాయి. macOS దాన్ని మీరు మాత్రమే ఫైల్‌లు చేర్చగల ఫోల్డర్‌లో ఉంచుతుంది. దాన్ని అక్కడ పెట్టే ముందు Right Shortcuts మిమ్మల్ని అడుగుతుంది.";
 "Your custom commands need it before they can run." = "మీ కస్టమ్ కమాండ్‌లు రన్ కావాలంటే ఇది అవసరం.";

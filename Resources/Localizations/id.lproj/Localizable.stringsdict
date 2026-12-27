@@ -69,7 +69,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld item kini disembunyikan</string>
+			<string>%1$lld item disembunyikan</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -83,7 +83,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld item kini terlihat kembali</string>
+			<string>%1$lld item ditampilkan kembali</string>
 		</dict>
 	</dict>
 	<key>Moving %lld items to %@</key>

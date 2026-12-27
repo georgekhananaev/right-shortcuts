@@ -43,9 +43,9 @@ public enum BuiltinAction: String, Codable, CaseIterable, Identifiable, Sendable
         case .copyName: String(localized: "Copy only the file or folder name.")
         case .copyPathAs: String(localized: "Copy the path in another format: with ~, quoted for the shell, as a file URL and more.")
         case .copyContents: String(localized: "Copy the text inside a file to the clipboard.")
-        case .copyTo: String(localized: "Copy the selected items to one of your quick folders.")
-        case .moveTo: String(localized: "Move the selected items to one of your quick folders.")
-        case .goTo: String(localized: "Open one of your quick folders in Finder.")
+        case .copyTo: String(localized: "Copy the selected items to one of your favorite folders.")
+        case .moveTo: String(localized: "Move the selected items to one of your favorite folders.")
+        case .goTo: String(localized: "Open one of your favorite folders in Finder.")
         case .makeExecutable: String(localized: "Let scripts run, like chmod +x.")
         case .hide: String(localized: "Hide items in Finder.")
         case .unhide: String(localized: "Make hidden items visible again.")
@@ -130,7 +130,12 @@ public enum BuiltinAction: String, Codable, CaseIterable, Identifiable, Sendable
         }
     }
 
-    /// Whether the action's submenu lists the quick folders.
+    /// Whether the action turns down the home folder, drives and system folders before asking for anything.
+    public var refusesProtectedItems: Bool {
+        [.moveTo, .hide, .deletePermanently].contains(self)
+    }
+
+    /// Whether the action's submenu lists the favorite folders.
     public var usesQuickFolder: Bool {
         self == .copyTo || self == .moveTo || self == .goTo
     }

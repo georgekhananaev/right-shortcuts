@@ -9,7 +9,7 @@
 "%@ finished" = "Ukaz %@ je končan";
 "Script" = "Skript";
 "Run" = "Zaženi";
-"Commands need a small helper installed once before they can run." = "Preden se ukazi lahko izvajajo, je treba enkrat namestiti majhnega pomočnika.";
+"Commands need a small helper installed once before they can run." = "Da se bodo ukazi lahko izvajali, morate enkrat namestiti pomočnika za ukaze.";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Izvaja se z zsh v trenutni mapi. Izbrani elementi so na voljo kot \"$@\". $RS_DIR vsebuje mapo, $RS_PATHS pa vse poti, vsako v svoji vrstici.";
 "Update…" = "Posodobi …";
 "Install…" = "Namesti …";
@@ -26,7 +26,7 @@
 "Custom Command…" = "Ukaz po meri …";
 "New Command" = "Nov ukaz";
 "Empty script" = "Prazen skript";
-"Runs your own shell script." = "Zažene vaš lastni skript lupine.";
+"Runs your own shell script." = "Zažene vaš skript lupine.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Pomočnik za ukaze se ni odzval. Znova ga namestite v nastavitvah aplikacije Right Shortcuts.";
 "In the background" = "V ozadju";
 "In a Terminal window" = "V oknu Terminala";

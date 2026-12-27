@@ -13,7 +13,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld個のパスをコピーしました</string>
+			<string>%1$lld項目のパスをコピーしました</string>
 		</dict>
 	</dict>
 	<key>%lld names copied</key>
@@ -27,7 +27,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld個の名前をコピーしました</string>
+			<string>%1$lld項目の名前をコピーしました</string>
 		</dict>
 	</dict>
 	<key>Contents of %lld files copied</key>
@@ -223,7 +223,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld項目を完全に削除してもよろしいですか？</string>
+			<string>%1$lld項目を完全に削除してもよろしいですか?</string>
 		</dict>
 	</dict>
 	<key>%@ and %lld more</key>

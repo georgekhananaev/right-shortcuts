@@ -191,35 +191,34 @@ struct FolderGrantsTests {
     }
 
     /// Apple rejected version 1.0.0 for asking for the whole disk (Guideline 2.4.5(v)). A permission
-    /// saved back then must not keep working in later versions.
-    @Test func aSavedWholeDiskPermissionIsDroppedOnLoad() throws {
+    /// saved by an older version must not keep working in later ones.
+    @Test func savedPermissionsThatAreTooWideAreDroppedOnLoad() throws {
         defer { cleanUp() }
         let projects = try box.folder("Projects")
         let grants = FolderGrants(defaults: defaults)
         try grants.add(URL(fileURLWithPath: projects, isDirectory: true))
+        let tooWide = ["/", "/System/Volumes/Data", "/Users", "/Volumes"]
         var saved = try #require(defaults.array(forKey: "folderGrants") as? [[String: Any]])
-        saved += [["path": "/", "bookmark": Data([1, 2, 3])], ["path": "/System/Volumes/Data", "bookmark": Data([4, 5, 6])]]
+        saved += tooWide.map { ["path": $0, "bookmark": Data([1, 2, 3])] }
         defaults.set(saved, forKey: "folderGrants")
 
         let later = FolderGrants(defaults: defaults)
-        #expect(later.droppedStartupDisk)
+        #expect(later.dropped == tooWide)
         #expect(later.folders == [projects])
         #expect(!later.covers("/Library/Preferences"))
         #expect(FolderGrants(defaults: defaults).folders == [projects], "dropped for good")
-        #expect(!FolderGrants(defaults: defaults).droppedStartupDisk, "the notice shows only once")
+        #expect(FolderGrants(defaults: defaults).dropped.isEmpty, "the notice shows only once")
     }
 
-    /// A quick folder picked in settings is remembered without the checks of the access window,
+    /// A favorite folder picked in settings is remembered without the checks of the access window,
     /// so the refusal has to sit in `add` itself.
-    @Test func theStartupDiskIsNeverAdded() throws {
+    @Test(arguments: ["/", "/System/Volumes/Data", "/Users", "/Volumes", "/System/Volumes/Data/Users", "/Library"])
+    func aFolderThatIsTooWideIsNeverAdded(_ folder: String) throws {
         defer { cleanUp() }
         let projects = try box.folder("Projects")
         let grants = FolderGrants(defaults: defaults)
         try grants.add(URL(fileURLWithPath: projects, isDirectory: true))
-        #expect(throws: FolderGrants.GrantError.self) { try grants.add(URL(fileURLWithPath: "/", isDirectory: true)) }
-        #expect(throws: FolderGrants.GrantError.self) {
-            try grants.add(URL(fileURLWithPath: "/System/Volumes/Data", isDirectory: true))
-        }
+        #expect(throws: AccessPolicy.Refusal.self) { try grants.add(URL(fileURLWithPath: folder, isDirectory: true)) }
         #expect(grants.folders == [projects])
         #expect(!grants.covers("/Library/Preferences"))
     }
@@ -229,7 +228,7 @@ struct FolderGrantsTests {
         let projects = try box.folder("Projects")
         try FolderGrants(defaults: defaults).add(URL(fileURLWithPath: projects, isDirectory: true))
         let later = FolderGrants(defaults: defaults)
-        #expect(!later.droppedStartupDisk)
+        #expect(later.dropped.isEmpty)
         #expect(later.folders == [projects])
     }
 }

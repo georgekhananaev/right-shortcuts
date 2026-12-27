@@ -67,11 +67,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>כעת ניתן להריץ קובץ אחד</string>
+			<string>ניתנה הרשאת הרצה לקובץ אחד</string>
 			<key>two</key>
-			<string>כעת ניתן להריץ שני קבצים</string>
+			<string>ניתנה הרשאת הרצה לשני קבצים</string>
 			<key>other</key>
-			<string>כעת ניתן להריץ %1$lld קבצים</string>
+			<string>ניתנה הרשאת הרצה ל-%1$lld קבצים</string>
 		</dict>
 	</dict>
 	<key>%lld items are now hidden</key>
@@ -247,11 +247,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld במצב פעיל</string>
+			<string>%1$lld בשימוש</string>
 			<key>two</key>
-			<string>%1$lld במצב פעיל</string>
+			<string>%1$lld בשימוש</string>
 			<key>other</key>
-			<string>%1$lld במצב פעיל</string>
+			<string>%1$lld בשימוש</string>
 		</dict>
 	</dict>
 	<key>%lld folders</key>
@@ -301,11 +301,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$@ ועוד אחד</string>
+			<string>‏%1$@ ועוד אחד</string>
 			<key>two</key>
-			<string>%1$@ ועוד שניים</string>
+			<string>‏%1$@ ועוד שניים</string>
 			<key>other</key>
-			<string>%1$@ ועוד %2$lld</string>
+			<string>‏%1$@ ועוד %2$lld</string>
 		</dict>
 	</dict>
 	<key>Open %lld items in %@?</key>
@@ -319,11 +319,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>לפתוח פריט אחד ב-%2$@?</string>
+			<string>לפתוח פריט אחד ב-״%2$@״?</string>
 			<key>two</key>
-			<string>לפתוח שני פריטים ב-%2$@?</string>
+			<string>לפתוח שני פריטים ב-״%2$@״?</string>
 			<key>other</key>
-			<string>לפתוח %1$lld פריטים ב-%2$@?</string>
+			<string>לפתוח %1$lld פריטים ב-״%2$@״?</string>
 		</dict>
 	</dict>
 </dict>

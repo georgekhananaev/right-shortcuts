@@ -49,11 +49,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Conteúdo de %1$lld ficheiro copiado</string>
+			<string>Conteúdo copiado de %1$lld ficheiro</string>
 			<key>many</key>
-			<string>Conteúdo de %1$lld ficheiros copiado</string>
+			<string>Conteúdo copiado de %1$lld ficheiros</string>
 			<key>other</key>
-			<string>Conteúdo de %1$lld ficheiros copiado</string>
+			<string>Conteúdo copiado de %1$lld ficheiros</string>
 		</dict>
 	</dict>
 	<key>%lld files can now run</key>
@@ -85,11 +85,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld elemento está agora oculto</string>
+			<string>%1$lld elemento ficou oculto</string>
 			<key>many</key>
-			<string>%1$lld elementos estão agora ocultos</string>
+			<string>%1$lld elementos ficaram ocultos</string>
 			<key>other</key>
-			<string>%1$lld elementos estão agora ocultos</string>
+			<string>%1$lld elementos ficaram ocultos</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -121,11 +121,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>A mover %1$lld elemento para %2$@</string>
+			<string>A mover %1$lld elemento para “%2$@”</string>
 			<key>many</key>
-			<string>A mover %1$lld elementos para %2$@</string>
+			<string>A mover %1$lld elementos para “%2$@”</string>
 			<key>other</key>
-			<string>A mover %1$lld elementos para %2$@</string>
+			<string>A mover %1$lld elementos para “%2$@”</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -139,11 +139,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>A copiar %1$lld elemento para %2$@</string>
+			<string>A copiar %1$lld elemento para “%2$@”</string>
 			<key>many</key>
-			<string>A copiar %1$lld elementos para %2$@</string>
+			<string>A copiar %1$lld elementos para “%2$@”</string>
 			<key>other</key>
-			<string>A copiar %1$lld elementos para %2$@</string>
+			<string>A copiar %1$lld elementos para “%2$@”</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -157,11 +157,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld elemento movido para %2$@</string>
+			<string>%1$lld elemento movido para “%2$@”</string>
 			<key>many</key>
-			<string>%1$lld elementos movidos para %2$@</string>
+			<string>%1$lld elementos movidos para “%2$@”</string>
 			<key>other</key>
-			<string>%1$lld elementos movidos para %2$@</string>
+			<string>%1$lld elementos movidos para “%2$@”</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>
@@ -175,11 +175,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld elemento copiado para %2$@</string>
+			<string>%1$lld elemento copiado para “%2$@”</string>
 			<key>many</key>
-			<string>%1$lld elementos copiados para %2$@</string>
+			<string>%1$lld elementos copiados para “%2$@”</string>
 			<key>other</key>
-			<string>%1$lld elementos copiados para %2$@</string>
+			<string>%1$lld elementos copiados para “%2$@”</string>
 		</dict>
 	</dict>
 	<key>Deleting %lld items</key>
@@ -319,11 +319,11 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Abrir %1$lld elemento na app %2$@?</string>
+			<string>Abrir %1$lld elemento na aplicação %2$@?</string>
 			<key>many</key>
-			<string>Abrir %1$lld de elementos na app %2$@?</string>
+			<string>Abrir %1$lld de elementos na aplicação %2$@?</string>
 			<key>other</key>
-			<string>Abrir %1$lld elementos na app %2$@?</string>
+			<string>Abrir %1$lld elementos na aplicação %2$@?</string>
 		</dict>
 	</dict>
 </dict>

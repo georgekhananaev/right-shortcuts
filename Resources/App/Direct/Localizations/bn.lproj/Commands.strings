@@ -8,7 +8,7 @@
 "Install" = "ইনস্টল করুন";
 "%@ finished" = "%@ শেষ হয়েছে";
 "Script" = "স্ক্রিপ্ট";
-"Run" = "যেখানে চলবে";
+"Run" = "কোথায় চলবে";
 "Commands need a small helper installed once before they can run." = "কমান্ড চালানোর আগে একবার ছোট একটি হেল্পার ইনস্টল করে নিতে হয়।";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "বর্তমান ফোল্ডারে zsh দিয়ে চলে। সিলেক্ট করা আইটেমগুলো \"$@\" হিসেবে আসে। $RS_DIR হলো ফোল্ডারটি, আর $RS_PATHS হলো আলাদা আলাদা লাইনে সব পাথের তালিকা।";
 "Update…" = "আপডেট করুন…";

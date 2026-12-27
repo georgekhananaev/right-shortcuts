@@ -10,7 +10,7 @@
 "Script" = "Script";
 "Run" = "Run";
 "Commands need a small helper installed once before they can run." = "Commands need a small helper installed once before they can run.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Runs with zsh in the current folder. Selected items are passed as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line.";
 "Update…" = "Update…";
 "Install…" = "Install…";
 "Command helper" = "Command helper";

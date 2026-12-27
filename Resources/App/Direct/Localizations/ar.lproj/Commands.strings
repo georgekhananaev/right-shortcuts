@@ -9,8 +9,8 @@
 "%@ finished" = "اكتمل تنفيذ \"%@\"";
 "Script" = "البرنامج النصي";
 "Run" = "التشغيل";
-"Commands need a small helper installed once before they can run." = "تحتاج الأوامر إلى تثبيت مساعد صغير مرة واحدة قبل أن تتمكن من العمل.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "يعمل عبر zsh في المجلد الحالي. تصل العناصر المحددة في \"$@\". يحتوي $RS_DIR على المجلد، ويسرد $RS_PATHS كل مسار في سطر مستقل.";
+"Commands need a small helper installed once before they can run." = "قبل تشغيل الأوامر، يجب تثبيت مساعد صغير مرة واحدة.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "يعمل باستخدام zsh في المجلد الحالي. تُمرَّر العناصر المحددة في \"$@\". يحتوي $RS_DIR على المجلد، ويسرد $RS_PATHS كل مسار في سطر مستقل.";
 "Update…" = "تحديث…";
 "Install…" = "تثبيت…";
 "Command helper" = "مساعد الأوامر";
@@ -22,11 +22,11 @@
 "Not installed" = "غير مثبّت";
 "Custom commands" = "الأوامر المخصصة";
 "Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "تعمل أوامر Shell الخاصة بك عبر برنامج نصي صغير يحتفظ به macOS في مجلد لا يستطيع أحد سواك الإضافة إليه. يطلب Right Shortcuts إذنك قبل وضعه هناك.";
-"Your custom commands need it before they can run." = "تحتاج أوامرك المخصصة إليه قبل أن تتمكن من العمل.";
+"Your custom commands need it before they can run." = "لا تعمل أوامرك المخصصة بدونه.";
 "Custom Command…" = "أمر مخصص…";
 "New Command" = "أمر جديد";
 "Empty script" = "برنامج نصي فارغ";
-"Runs your own shell script." = "يشغّل برنامج Shell النصي الخاص بك.";
+"Runs your own shell script." = "تشغيل برنامج Shell نصي خاص بك.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "لم يستجب مساعد الأوامر. ثبّته من جديد في إعدادات Right Shortcuts.";
 "In the background" = "في الخلفية";
 "In a Terminal window" = "في نافذة الوحدة الطرفية";

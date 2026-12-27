@@ -168,4 +168,13 @@ struct MenuResolverTests {
         #expect(menu.first?.title == "Open in Zed")
         #expect(menu.first?.appPath == "/Applications/Zed.app")
     }
+
+    /// Terminal has a sentence of its own, which languages that bend names need. A typed title still wins.
+    @Test func terminalHasItsOwnTitle() {
+        let terminal = OpenWithApp(appPath: "/System/Applications/Utilities/Terminal.app", appName: "Pääte", bundleID: "com.apple.Terminal")
+        var item = MenuItem(kind: .openWith(app: terminal))
+        #expect(item.title == "Open in Terminal")
+        item.customTitle = "Shell here"
+        #expect(item.title == "Shell here")
+    }
 }

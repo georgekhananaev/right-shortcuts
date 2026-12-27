@@ -50,7 +50,7 @@ public struct ActionTarget: Codable, Hashable, Sendable {
     public static let chooseFolderOption = "choose"
 
     public var itemID: UUID
-    /// Extra detail for submenu entries: a template ID, a copy format or a quick folder ID.
+    /// Extra detail for submenu entries: a template ID, a copy format or a favorite folder ID.
     public var option: String?
 
     public init(itemID: UUID, option: String? = nil) {

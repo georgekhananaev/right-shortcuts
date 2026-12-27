@@ -1,7 +1,7 @@
 import RightShortcutsCore
 import SwiftUI
 
-/// Where the app may work, where the menu appears and never appears, and the quick folders.
+/// Where the app may work, where the menu appears and never appears, and the favorite folders.
 struct LocationsPane: View {
     @Environment(AppModel.self) private var model
     @Environment(AccessController.self) private var access
@@ -73,20 +73,27 @@ struct LocationsPane: View {
                         }
                     }
                     if model.config.quickFolders.isEmpty {
-                        Text("No quick folders. Copy To and Move To will only offer Choose Folder.")
+                        Text("No favorite folders. Copy To and Move To will only offer Choose Folder.")
                             .foregroundStyle(.secondary)
                     }
-                    addButton("Add Quick Folder…") {
+                    addButton("Add Favorite Folder…") {
                         let existing = Set(model.config.quickFolders.map(\.path))
                         let picked = Pickers.folders(message: String(localized: "Choose folders to offer in Copy To, Move To and Go To."))
-                        // Picking a folder here is permission enough to copy and move into it later.
-                        picked.forEach { access.remember(URL(fileURLWithPath: $0, isDirectory: true)) }
-                        model.config.quickFolders += picked.filter { !existing.contains($0) }.map { QuickFolder(path: $0) }
+                        for path in picked {
+                            ToastCenter.shared.reportingFailure {
+                                // Picking a folder here is permission enough to copy and move into it later.
+                                try access.remember(URL(fileURLWithPath: path, isDirectory: true))
+                                if !existing.contains(path) { model.config.quickFolders.append(QuickFolder(path: path)) }
+                            }
+                        }
                     }
                 } header: {
-                    Text("Quick folders")
+                    Text("Favorite folders")
                 } footer: {
-                    FooterText("Offered in Copy To, Move To and Go To. Right-click a folder to reorder it.")
+                    VStack(alignment: .leading, spacing: 4) {
+                        FooterText("Offered in Copy To, Move To and Go To. Right-click a folder to reorder it.")
+                        FooterText("This list is separate from the Favorites in Finder’s sidebar.")
+                    }
                 }
             }
             .formStyle(.grouped)
@@ -97,7 +104,7 @@ struct LocationsPane: View {
     private var accessSection: some View {
         Section {
             ForEach(access.folders, id: \.self) { path in
-                let name = FileManager.default.displayName(atPath: path)
+                let name = FinderName.of(path)
                 FolderRow(path: path, name: access.unavailableFolders.contains(path)
                     ? String(localized: "\(name) (not connected)") : name) {
                     access.revoke(path)

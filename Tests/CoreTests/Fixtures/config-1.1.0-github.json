@@ -1,0 +1,730 @@
+{
+  "askForFileName" : false,
+  "coverage" : "selectedFolders",
+  "defaultsRevision" : 2,
+  "excludedFolders" : [
+    "\/Users\/sample\/Projects\/Private"
+  ],
+  "isPaused" : false,
+  "items" : [
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000001",
+      "isEnabled" : false,
+      "kind" : {
+        "builtin" : {
+          "action" : "newFile"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000002",
+      "isEnabled" : true,
+      "kind" : {
+        "separator" : {
+
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000003",
+      "isEnabled" : true,
+      "kind" : {
+        "openWith" : {
+          "app" : {
+            "appName" : "Sample Editor",
+            "appPath" : "\/Applications\/Sample Editor.app",
+            "bundleID" : "com.example.editor",
+            "target" : "folder"
+          }
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000004",
+      "isEnabled" : true,
+      "kind" : {
+        "openWith" : {
+          "app" : {
+            "appName" : "Terminal",
+            "appPath" : "\/System\/Applications\/Utilities\/Terminal.app",
+            "bundleID" : "com.apple.Terminal",
+            "target" : "automatic"
+          }
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000005",
+      "isEnabled" : true,
+      "kind" : {
+        "separator" : {
+
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000006",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "copyPath"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000007",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "copyName"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000008",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "copyPathAs"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "toolbar",
+        "files"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000009",
+      "isEnabled" : false,
+      "kind" : {
+        "builtin" : {
+          "action" : "copyContents"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000010",
+      "isEnabled" : true,
+      "kind" : {
+        "separator" : {
+
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "folders",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000011",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "copyTo"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "toolbar",
+        "folders"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000012",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "moveTo"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000013",
+      "isEnabled" : false,
+      "kind" : {
+        "builtin" : {
+          "action" : "goTo"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000014",
+      "isEnabled" : true,
+      "kind" : {
+        "separator" : {
+
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000015",
+      "isEnabled" : false,
+      "kind" : {
+        "builtin" : {
+          "action" : "makeExecutable"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "toolbar",
+        "folders"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000016",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "hide"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "folders",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000017",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "unhide"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "toolbar",
+        "files",
+        "folders"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000018",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "airDrop"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "toolbar",
+        "folders"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000019",
+      "isEnabled" : true,
+      "kind" : {
+        "builtin" : {
+          "action" : "deletePermanently"
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files"
+      ],
+      "customSymbol" : "eye",
+      "customTitle" : "View it",
+      "fileExtensions" : [
+        "png",
+        "jpg"
+      ],
+      "id" : "00000000-0000-4000-8000-000000000020",
+      "isEnabled" : true,
+      "kind" : {
+        "openWith" : {
+          "app" : {
+            "appName" : "Sample Viewer",
+            "appPath" : "\/Applications\/Sample Viewer.app",
+            "target" : "items"
+          }
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "folders",
+        "files",
+        "background",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000021",
+      "isEnabled" : true,
+      "kind" : {
+        "separator" : {
+
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "toolbar",
+        "files"
+      ],
+      "customSymbol" : "photo",
+      "fileExtensions" : [
+        "jpg",
+        "heic"
+      ],
+      "id" : "00000000-0000-4000-8000-000000000022",
+      "isEnabled" : false,
+      "kind" : {
+        "command" : {
+          "command" : {
+            "name" : "Convert to PNG",
+            "runMode" : "background",
+            "script" : "for f in \"$@\"; do sips -s format png \"$f\" --out \"${f%.*}.png\"; done"
+          }
+        }
+      }
+    },
+    {
+      "contexts" : [
+        "files",
+        "folders",
+        "toolbar"
+      ],
+      "fileExtensions" : [
+
+      ],
+      "id" : "00000000-0000-4000-8000-000000000023",
+      "isEnabled" : true,
+      "kind" : {
+        "command" : {
+          "command" : {
+            "name" : "Sample status",
+            "runMode" : "terminal",
+            "script" : "git status"
+          }
+        }
+      }
+    }
+  ],
+  "menuLayout" : "inline",
+  "openCreatedFile" : true,
+  "quickFolders" : [
+    {
+      "id" : "00000000-0000-4000-8000-000000000501",
+      "path" : "\/Users\/sample\/Desktop"
+    },
+    {
+      "id" : "00000000-0000-4000-8000-000000000502",
+      "path" : "\/Users\/sample\/Documents"
+    },
+    {
+      "id" : "00000000-0000-4000-8000-000000000503",
+      "path" : "\/Users\/sample\/Downloads"
+    },
+    {
+      "customName" : "Backups",
+      "id" : "00000000-0000-4000-8000-000000000504",
+      "path" : "\/Volumes\/Sample Drive\/Backups"
+    }
+  ],
+  "schemaVersion" : 1,
+  "showConfirmations" : false,
+  "showIcons" : false,
+  "templates" : [
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "txt",
+      "id" : "builtin.text",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Text Document",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "doc.text"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "md",
+      "id" : "builtin.markdown",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Markdown",
+      "source" : {
+        "text" : {
+          "content" : "# Untitled\n\n"
+        }
+      },
+      "symbol" : "number"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "rtf",
+      "id" : "builtin.rtf",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Rich Text Document",
+      "source" : {
+        "text" : {
+          "content" : "{\\rtf1\\ansi\\ansicpg1252\\cocoartf2822\n{\\fonttbl\\f0\\fswiss\\fcharset0 Helvetica;}\n\\pard\\tx720\\pardirnatural\\partightenfactor0\n\\f0\\fs26 \\cf0 }"
+        }
+      },
+      "symbol" : "doc.richtext"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "docx",
+      "id" : "builtin.word",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Word Document",
+      "source" : {
+        "bundled" : {
+          "resource" : "Blank.docx"
+        }
+      },
+      "symbol" : "doc.text.fill"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "xlsx",
+      "id" : "builtin.excel",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Excel Spreadsheet",
+      "source" : {
+        "bundled" : {
+          "resource" : "Blank.xlsx"
+        }
+      },
+      "symbol" : "tablecells"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "pptx",
+      "id" : "builtin.powerpoint",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "PowerPoint Presentation",
+      "source" : {
+        "bundled" : {
+          "resource" : "Blank.pptx"
+        }
+      },
+      "symbol" : "play.rectangle"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "json",
+      "id" : "builtin.json",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "JSON",
+      "source" : {
+        "text" : {
+          "content" : "{\n  \n}\n"
+        }
+      },
+      "symbol" : "curlybraces"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "sh",
+      "id" : "builtin.shell",
+      "isEnabled" : true,
+      "makesExecutable" : true,
+      "name" : "Shell Script",
+      "source" : {
+        "text" : {
+          "content" : "#!\/bin\/zsh\n\n"
+        }
+      },
+      "symbol" : "terminal"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "py",
+      "id" : "builtin.python",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "Python Script",
+      "source" : {
+        "text" : {
+          "content" : "#!\/usr\/bin\/env python3\n\n"
+        }
+      },
+      "symbol" : "chevron.left.forwardslash.chevron.right"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "html",
+      "id" : "builtin.html",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "HTML Page",
+      "source" : {
+        "text" : {
+          "content" : "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Untitled<\/title>\n<\/head>\n<body>\n\n<\/body>\n<\/html>\n"
+        }
+      },
+      "symbol" : "globe"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "css",
+      "id" : "builtin.css",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "CSS Stylesheet",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "paintbrush"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "js",
+      "id" : "builtin.javascript",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "JavaScript",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "curlybraces.square"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "ts",
+      "id" : "builtin.typescript",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "TypeScript",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "curlybraces.square.fill"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "swift",
+      "id" : "builtin.swift",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "Swift",
+      "source" : {
+        "text" : {
+          "content" : "import Foundation\n\n"
+        }
+      },
+      "symbol" : "swift"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "yaml",
+      "id" : "builtin.yaml",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "YAML",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "list.bullet.indent"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "xml",
+      "id" : "builtin.xml",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "XML",
+      "source" : {
+        "text" : {
+          "content" : "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        }
+      },
+      "symbol" : "chevron.left.slash.chevron.right"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "csv",
+      "id" : "builtin.csv",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "CSV",
+      "source" : {
+        "text" : {
+          "content" : ""
+        }
+      },
+      "symbol" : "tablecells.badge.ellipsis"
+    },
+    {
+      "baseName" : "Letter",
+      "fileExtension" : "pages",
+      "id" : "00000000-0000-4000-8000-000000000900",
+      "isEnabled" : true,
+      "makesExecutable" : false,
+      "name" : "Letter",
+      "source" : {
+        "file" : {
+          "path" : "\/Users\/sample\/Library\/Group Containers\/SAMPLE.example\/Templates\/letter.pages"
+        }
+      },
+      "symbol" : "doc.on.doc"
+    },
+    {
+      "baseName" : "Untitled",
+      "fileExtension" : "txt",
+      "id" : "00000000-0000-4000-8000-000000000901",
+      "isEnabled" : false,
+      "makesExecutable" : false,
+      "name" : "Note",
+      "source" : {
+        "text" : {
+          "content" : "Dear sample,\n"
+        }
+      },
+      "symbol" : "doc"
+    }
+  ],
+  "watchedFolders" : [
+    "\/Users\/sample\/Projects",
+    "\/Volumes\/Sample Drive"
+  ]
+}

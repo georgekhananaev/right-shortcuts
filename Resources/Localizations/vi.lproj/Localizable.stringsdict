@@ -55,7 +55,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>%1$lld tệp giờ đã chạy được</string>
+			<string>Đã cấp quyền thực thi cho %1$lld tệp</string>
 		</dict>
 	</dict>
 	<key>%lld items are now hidden</key>
@@ -97,7 +97,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>Đang di chuyển %1$lld mục tới %2$@</string>
+			<string>Đang di chuyển %1$lld mục đến %2$@</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -111,7 +111,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>Đang sao chép %1$lld mục tới %2$@</string>
+			<string>Đang sao chép %1$lld mục đến %2$@</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -125,7 +125,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>Đã di chuyển %1$lld mục tới %2$@</string>
+			<string>Đã di chuyển %1$lld mục đến %2$@</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>
@@ -139,7 +139,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>other</key>
-			<string>Đã sao chép %1$lld mục tới %2$@</string>
+			<string>Đã sao chép %1$lld mục đến %2$@</string>
 		</dict>
 	</dict>
 	<key>Deleting %lld items</key>

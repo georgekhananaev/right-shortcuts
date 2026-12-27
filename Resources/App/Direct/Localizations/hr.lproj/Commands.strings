@@ -2,7 +2,7 @@
 
 "%@ failed: %@" = "Naredba „%@” nije uspjela: %@";
 "exit code %d" = "izlazni kod %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pomoćna skripta za naredbe radi samo u mapi koja se otvori. Pokušajte ponovno bez odabira druge mape.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Pomoćna skripta za naredbe radi samo u ponuđenoj mapi. Pokušajte ponovno i nemojte birati drugu mapu.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "U ovoj kopiji aplikacije Right Shortcuts nedostaje pomoćna skripta za naredbe. Ponovno instalirajte aplikaciju.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Vlastite naredbe pokreću se putem male pomoćne skripte koju macOS čuva u ovoj mapi. Kliknite „Instaliraj” da je ovdje dodate.";
 "Install" = "Instaliraj";

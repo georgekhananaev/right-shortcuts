@@ -86,31 +86,6 @@ final class CommandHelperController {
     }
 }
 
-/// Commands that show what custom scripts can do. Off until the user turns them on.
-enum CommandExamples {
-    static let items: [MenuItem] = [
-        MenuItem(
-            kind: .command(command: CustomCommand(
-                name: "Copy SHA-256 Checksum",
-                script: #"shasum -a 256 "$@" | awk '{print $1}' | pbcopy"#
-            )),
-            customSymbol: "number.square",
-            isEnabled: false,
-            contexts: [.files, .toolbar]
-        ),
-        MenuItem(
-            kind: .command(command: CustomCommand(
-                name: "Convert to PNG",
-                script: #"for f in "$@"; do sips -s format png "$f" --out "${f%.*}.png"; done"#
-            )),
-            customSymbol: "photo",
-            isEnabled: false,
-            contexts: [.files, .toolbar],
-            fileExtensions: ["jpg", "jpeg", "heic", "tiff", "webp", "gif", "bmp"]
-        ),
-    ]
-}
-
 extension ActionRunner {
     /// Runs one of the user's commands beside the queue, so a slow script never holds up later clicks.
     func run(_ command: CustomCommand, title: String, request: ActionRequest) throws {

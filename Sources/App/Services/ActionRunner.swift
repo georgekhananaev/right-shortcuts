@@ -42,11 +42,15 @@ final class ActionRunner {
 
     private func perform(_ request: ActionRequest) {
         guard let item = model.config.items.first(where: { $0.id == request.target.itemID }) else {
-            fail(ActionError(String(localized: "That menu item was removed. Right-click again to see the current menu.")))
+            fail(String(localized: "That menu item was removed. Right-click again to see the current menu."))
             return
         }
         Log.app.info("Running “\(item.title, privacy: .public)” on \(request.operandPaths.count) item(s)")
         do {
+            // Said before any question: allowing a folder wouldn't help with these.
+            if let action = item.builtinAction, action.refusesProtectedItems {
+                try FileOperations.ensureUnprotected(request.operands(for: action))
+            }
             // The sandbox only lets the app touch folders the user allowed; ask before the first use.
             try access.ensureAccess(to: model.config.pathsNeedingAccess(for: request, isDirectory: FileOperations.isFolder))
             switch item.kind {
@@ -98,7 +102,7 @@ final class ActionRunner {
 
         case .copyTo, .moveTo:
             let isMove = action == .moveTo
-            guard let folder = destinationFolder(option: option, isMove: isMove, near: request.targetPath) else { return }
+            guard let folder = try destinationFolder(option: option, isMove: isMove, near: request.targetPath) else { return }
             transfer(paths, to: folder, move: isMove)
         case .goTo:
             guard let folder = quickFolder(option) else { return }
@@ -132,10 +136,13 @@ final class ActionRunner {
             service.perform(withItems: urls)
 
         case .deletePermanently:
+            // Checked again now that links can be followed, and remembered before the question,
+            // which can stay open for as long as the user likes.
             try FileOperations.ensureUnprotected(paths)
+            let items = try FileOperations.itemsToDelete(paths)
             runBeside {
-                guard await Prompts.confirmPermanentDeletion(of: paths) else { return }
-                self.delete(paths)
+                guard await Prompts.confirmPermanentDeletion(of: items.map(\.path)) else { return }
+                self.delete(items)
             }
         }
     }
@@ -176,31 +183,36 @@ final class ActionRunner {
 
     /// Copies and moves run beside the queue with a progress bar, so a large one never holds up other clicks.
     private func transfer(_ paths: [String], to folder: String, move: Bool) {
-        let place = FileManager.default.displayName(atPath: folder)
-        runInBackground(TransferPhrases.inProgress(paths, to: place, move: move)) { job in
+        let handled = FileTransfer.handledPaths(paths, to: folder, move: move)
+        guard !handled.isEmpty else { return }
+        let place = FinderName.of(folder)
+        runInBackground(TransferPhrases.inProgress(handled, to: place, move: move)) { job in
             try FileTransfer.run(paths, to: folder, move: move, control: job.control) { progress in
                 Task { @MainActor in job.update(progress) }
             }
-        } finished: { [weak self] count in
-            guard let self, count > 0 else { return }
-            confirm(TransferPhrases.finished(paths, count: count, to: place, move: move),
-                    symbol: move ? "folder.fill" : "doc.on.doc.fill")
+        } finished: { [weak self] result in
+            guard result.keptOriginals.isEmpty else {
+                self?.warn(TransferPhrases.kept(result.keptOriginals))
+                return
+            }
+            self?.confirm(TransferPhrases.finished(handled, to: place, move: move),
+                          symbol: move ? "folder.fill" : "doc.on.doc.fill")
         }
     }
 
-    private func delete(_ paths: [String]) {
+    private func delete(_ items: [ItemIdentity]) {
+        let paths = items.map(\.path)
         runInBackground(TransferPhrases.deleting(paths)) { job in
-            try FileOperations.deletePermanently(paths, control: job.control)
-            return paths.count
-        } finished: { [weak self] _ in
+            try FileOperations.deletePermanently(items, control: job.control)
+        } finished: { [weak self] in
             self?.confirm(TransferPhrases.deleted(paths), symbol: "xmark.bin.fill")
         }
     }
 
-    private func runInBackground(
+    private func runInBackground<Outcome: Sendable>(
         _ title: String,
-        work: @escaping @Sendable (OperationJob) throws -> Int,
-        finished: @escaping (Int) -> Void
+        work: @escaping @Sendable (OperationJob) throws -> Outcome,
+        finished: @escaping (Outcome) -> Void
     ) {
         let job = ProgressCenter.shared.begin(title)
         runBeside {
@@ -242,7 +254,7 @@ final class ActionRunner {
     }
 
     /// - Parameter start: Where the picker opens: the folder the click came from.
-    private func destinationFolder(option: String?, isMove: Bool, near start: String?) -> String? {
+    private func destinationFolder(option: String?, isMove: Bool, near start: String?) throws -> String? {
         guard option == ActionTarget.chooseFolderOption else { return quickFolder(option)?.path }
         let panel = Panels.folderPicker(
             message: isMove ? String(localized: "Choose where to move the items.") : String(localized: "Choose where to copy the items."),
@@ -250,7 +262,9 @@ final class ActionRunner {
             startingAt: start.map { URL(fileURLWithPath: $0, isDirectory: true) },
             canCreateFolders: true
         )
-        return Panels.run(panel, forFinderClick: true)?.path
+        guard let folder = Panels.run(panel, forFinderClick: true)?.path else { return nil }
+        try AccessPolicy.check(folder)
+        return folder
     }
 
     private func copy(_ format: CopyFormat, _ paths: [String], message: String) {
@@ -277,15 +291,28 @@ final class ActionRunner {
     }
 
     /// Shows what went wrong. A picker or prompt the user closed, or an operation they stopped,
-    /// is no failure: nothing was done and nothing needs saying.
+    /// is no failure: nothing was done and nothing needs saying. Originals that stayed always do.
     private func report(_ error: Error) {
-        if error is CancellationError { return }
-        fail(error)
+        guard let stopped = error as? StoppedTransfer else {
+            if !(error is CancellationError) { fail(error.localizedDescription) }
+            return
+        }
+        let kept = TransferPhrases.kept(stopped.keptOriginals)
+        if stopped.reason is CancellationError {
+            warn(kept)
+        } else {
+            fail(stopped.reason.localizedDescription + "\n" + kept)
+        }
     }
 
-    private func fail(_ error: Error) {
-        Log.app.error("Action failed: \(error.localizedDescription, privacy: .public)")
-        ToastCenter.shared.show(error.localizedDescription, symbol: "exclamationmark.triangle.fill", style: .failure)
+    private func fail(_ message: String) {
+        Log.app.error("Action failed: \(message, privacy: .public)")
+        warn(message)
+    }
+
+    /// Shown even when confirmations are off: there is something for the user to look at.
+    private func warn(_ message: String) {
+        ToastCenter.shared.show(message, symbol: "exclamationmark.triangle.fill", style: .failure)
     }
 }
 
@@ -293,7 +320,7 @@ final class ActionRunner {
 /// several are counted.
 enum TransferPhrases {
     static func inProgress(_ paths: [String], to place: String, move: Bool) -> String {
-        if let name = singleName(paths, count: paths.count) {
+        if let name = singleName(paths) {
             return move ? String(localized: "Moving “\(name)” to \(place)") : String(localized: "Copying “\(name)” to \(place)")
         }
         return move
@@ -301,27 +328,33 @@ enum TransferPhrases {
             : String(localized: "Copying \(paths.count) items to \(place)")
     }
 
-    /// - Parameter count: How many items were really handled, which can be fewer than were selected.
-    static func finished(_ paths: [String], count: Int, to place: String, move: Bool) -> String {
-        if let name = singleName(paths, count: count) {
+    static func finished(_ paths: [String], to place: String, move: Bool) -> String {
+        if let name = singleName(paths) {
             return move ? String(localized: "Moved “\(name)” to \(place)") : String(localized: "Copied “\(name)” to \(place)")
         }
         return move
-            ? String(localized: "Moved \(count) items to \(place)")
-            : String(localized: "Copied \(count) items to \(place)")
+            ? String(localized: "Moved \(paths.count) items to \(place)")
+            : String(localized: "Copied \(paths.count) items to \(place)")
+    }
+
+    /// - Parameter names: The moved items whose original stayed.
+    static func kept(_ names: [String]) -> String {
+        names.count == 1
+            ? String(localized: "“\(names[0])” changed while it was being moved, so the original was kept. The copy may be missing the latest changes.")
+            : String(localized: "\(ItemNames.list(names)) changed while they were being moved, so the originals were kept. The copies may be missing the latest changes.")
     }
 
     static func deleting(_ paths: [String]) -> String {
-        if let name = singleName(paths, count: paths.count) { return String(localized: "Deleting “\(name)”") }
+        if let name = singleName(paths) { return String(localized: "Deleting “\(name)”") }
         return String(localized: "Deleting \(paths.count) items")
     }
 
     static func deleted(_ paths: [String]) -> String {
-        if let name = singleName(paths, count: paths.count) { return String(localized: "Deleted “\(name)”") }
+        if let name = singleName(paths) { return String(localized: "Deleted “\(name)”") }
         return String(localized: "Deleted \(paths.count) items")
     }
 
-    private static func singleName(_ paths: [String], count: Int) -> String? {
-        count == 1 && paths.count == 1 ? (paths[0] as NSString).lastPathComponent : nil
+    private static func singleName(_ paths: [String]) -> String? {
+        paths.count == 1 ? (paths[0] as NSString).lastPathComponent : nil
     }
 }

@@ -3,6 +3,9 @@ import SwiftUI
 
 /// A live mock of Finder's right-click menu, built with the same resolver the extension uses.
 struct MenuPreviewPanel: View {
+    /// The tabs can't shrink below their words. This leaves room for the longest ones, in Russian and Spanish.
+    static let width: CGFloat = 356
+
     @Environment(AppModel.self) private var model
     @State private var scenario: PreviewScenario = .file
     @State private var sampleFileName = "Report.pdf"
@@ -15,6 +18,7 @@ struct MenuPreviewPanel: View {
                 ForEach(PreviewScenario.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
+            .controlSize(.small)
             .labelsHidden()
 
             if scenario == .file {
@@ -265,7 +269,7 @@ private struct MockRow: View {
                 .lineLimit(1)
             Spacer(minLength: 8)
             if hasSubmenu {
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 10, weight: .semibold))
                     .accessibilityHidden(true)
             }

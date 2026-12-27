@@ -1,7 +1,7 @@
 /* The texts for custom commands, which only the edition downloaded from GitHub has. */
 
 "%@ failed: %@" = "%@ is mislukt: %@";
-"exit code %d" = "exitcode %d";
+"exit code %d" = "afsluitcode %d";
 "The command helper only works in the folder that opens. Try again without choosing another folder." = "Het hulpscript werkt alleen in de map die wordt geopend. Probeer het opnieuw zonder een andere map te kiezen.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Het hulpscript ontbreekt in deze kopie van Right Shortcuts. Installeer de app opnieuw.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Aangepaste commando’s worden uitgevoerd via een klein hulpscript dat macOS in deze map bewaart. Klik op ‘Installeer’ om het hier toe te voegen.";
@@ -10,7 +10,7 @@
 "Script" = "Script";
 "Run" = "Uitvoeren";
 "Commands need a small helper installed once before they can run." = "Commando’s werken pas nadat er eenmalig een klein hulpscript is geïnstalleerd.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Wordt met zsh uitgevoerd in de huidige map. Geselecteerde onderdelen komen binnen als \"$@\". $RS_DIR bevat de map en $RS_PATHS bevat alle paden, elk op een eigen regel.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Wordt met zsh uitgevoerd in de huidige map. De geselecteerde onderdelen worden doorgegeven als \"$@\". $RS_DIR bevat de map en $RS_PATHS bevat alle paden, elk op een eigen regel.";
 "Update…" = "Werk bij…";
 "Install…" = "Installeer…";
 "Command helper" = "Hulpscript voor commando’s";

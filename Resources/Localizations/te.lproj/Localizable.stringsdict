@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ఐటెమ్ ఇప్పుడు దాగి ఉంది</string>
+			<string>%1$lld ఐటెమ్ ఇప్పుడు Finderలో కనిపించదు</string>
 			<key>other</key>
-			<string>%1$lld ఐటెమ్‌లు ఇప్పుడు దాగి ఉన్నాయి</string>
+			<string>%1$lld ఐటెమ్‌లు ఇప్పుడు Finderలో కనిపించవు</string>
 		</dict>
 	</dict>
 	<key>%lld items are visible again</key>
@@ -141,9 +141,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ఐటెమ్ %2$@లోకి తరలించబడింది</string>
+			<string>%1$lld ఐటెమ్‌ను %2$@లోకి తరలించడం పూర్తయింది</string>
 			<key>other</key>
-			<string>%1$lld ఐటెమ్‌లు %2$@లోకి తరలించబడ్డాయి</string>
+			<string>%1$lld ఐటెమ్‌లను %2$@లోకి తరలించడం పూర్తయింది</string>
 		</dict>
 	</dict>
 	<key>Copied %lld items to %@</key>
@@ -189,9 +189,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld ఐటెమ్ తొలగించబడింది</string>
+			<string>%1$lld ఐటెమ్ తొలగింపు పూర్తయింది</string>
 			<key>other</key>
-			<string>%1$lld ఐటెమ్‌లు తొలగించబడ్డాయి</string>
+			<string>%1$lld ఐటెమ్‌ల తొలగింపు పూర్తయింది</string>
 		</dict>
 	</dict>
 	<key>%lld folders you chose.</key>

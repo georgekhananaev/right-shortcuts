@@ -67,7 +67,7 @@ struct HostAccessTests {
     @Test func goToNeedsTheFolderItOpens() {
         let downloads = config.quickFolders[2]
         #expect(needed(request(.goTo, option: downloads.id.uuidString, location: .container, selected: [])) == [downloads.path])
-        #expect(needed(request(.goTo, option: UUID().uuidString)).isEmpty, "a removed quick folder opens nothing")
+        #expect(needed(request(.goTo, option: UUID().uuidString)).isEmpty, "a removed favorite folder opens nothing")
     }
 
     @Test func openingNeedsExactlyWhatGetsOpened() {
@@ -88,7 +88,7 @@ struct HostAccessTests {
         #expect(click(terminal, location: .container, selected: []) == ["/Users/me/Docs"])
         #expect(config.needsActivation(
             ActionRequest(target: ActionTarget(itemID: terminal.id), location: .container, targetPath: "/Users/me/Docs", selectedPaths: []),
-            access: HostAccess()
+            access: HostAccess(), home: "/Users/me"
         ) { _ in false })
     }
 
@@ -99,7 +99,7 @@ struct HostAccessTests {
     @Test func activationForSystemWindows() {
         let everything = HostAccess(folders: ["/"], canRunCommands: true)
         func activates(_ request: ActionRequest) -> Bool {
-            config.needsActivation(request, access: everything) { _ in false }
+            config.needsActivation(request, access: everything, home: "/Users/me") { _ in false }
         }
         #expect(activates(request(.airDrop)))
         #expect(activates(request(.moveTo, option: ActionTarget.chooseFolderOption)))
@@ -111,13 +111,30 @@ struct HostAccessTests {
 
     @Test func activationWhenAccessIsMissing() {
         func activates(_ request: ActionRequest, _ access: HostAccess) -> Bool {
-            config.needsActivation(request, access: access) { _ in false }
+            config.needsActivation(request, access: access, home: "/Users/me") { _ in false }
         }
         #expect(activates(request(.hide), HostAccess()))
         #expect(!activates(request(.hide), home))
         #expect(activates(request(.hide, selected: ["/Volumes/Drive/a.txt"]), home))
         // Copying a path never touches the file, so it never asks.
         #expect(!activates(request(.copyPath), HostAccess()))
+    }
+
+    /// These get a message instead of a question, and that shows without the app in front.
+    @Test func noActivationForAClickTheAppTurnsDown() {
+        func activates(_ request: ActionRequest, _ access: HostAccess = HostAccess()) -> Bool {
+            config.needsActivation(request, access: access, home: "/Users/me") { !$0.hasSuffix(".txt") }
+        }
+        let choose = ActionTarget.chooseFolderOption
+        for item in ["/Users/me", "/Users/me/Desktop", "/Volumes/Drive", "/Library", "/"] {
+            #expect(!activates(request(.deletePermanently, selected: [item])), "\(item)")
+            #expect(!activates(request(.moveTo, option: choose, selected: [item])), "\(item)")
+            #expect(!activates(request(.hide, selected: [item])), "\(item)")
+        }
+        #expect(!activates(request(.newFile, location: .container, target: "/Users", selected: [])))
+        #expect(!activates(request(.airDrop, selected: ["/Users/other/a.txt"])))
+        #expect(activates(request(.deletePermanently, selected: ["/Volumes/Drive/a.txt"])))
+        #expect(activates(request(.moveTo, option: choose), home))
     }
 
     @Test func commandsNeedTheHelperNotFolderAccess() {

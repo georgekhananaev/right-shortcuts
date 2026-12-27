@@ -2,15 +2,15 @@
 
 "%@ failed: %@" = "%@ gagal: %@";
 "exit code %d" = "kode keluar %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "Alat bantu perintah hanya berfungsi di folder yang terbuka. Coba lagi tanpa memilih folder lain.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "Alat bantu perintah hanya berfungsi di folder yang terbuka di awal. Coba lagi tanpa memilih folder lain.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Alat bantu perintah tidak ada di salinan Right Shortcuts ini. Instal ulang app.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Perintah khusus dijalankan melalui skrip bantu kecil yang disimpan macOS di folder ini. Klik Instal untuk menambahkannya di sini.";
 "Install" = "Instal";
 "%@ finished" = "%@ selesai";
 "Script" = "Skrip";
 "Run" = "Jalankan";
-"Commands need a small helper installed once before they can run." = "Perintah memerlukan alat bantu kecil yang cukup diinstal sekali sebelum dapat dijalankan.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Dijalankan dengan zsh di folder saat ini. Item yang dipilih diteruskan sebagai \"$@\". $RS_DIR berisi folder dan $RS_PATHS mencantumkan setiap jalur pada barisnya sendiri.";
+"Commands need a small helper installed once before they can run." = "Sebelum dapat dijalankan, perintah memerlukan alat bantu kecil yang cukup diinstal sekali.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Dijalankan dengan zsh di folder saat ini. Item yang dipilih diteruskan sebagai \"$@\". $RS_DIR berisi folder dan $RS_PATHS berisi semua jalur, satu per baris.";
 "Update…" = "Perbarui…";
 "Install…" = "Instal…";
 "Command helper" = "Alat bantu perintah";

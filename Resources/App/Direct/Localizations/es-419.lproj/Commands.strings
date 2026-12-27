@@ -2,7 +2,7 @@
 
 "%@ failed: %@" = "Error en %@: %@";
 "exit code %d" = "código de salida %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "El auxiliar de comandos solo funciona en la carpeta que se abre. Intenta de nuevo sin seleccionar otra carpeta.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "El auxiliar de comandos solo funciona en la carpeta que aparece al abrirse la ventana. Intenta de nuevo sin seleccionar otra carpeta.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Falta el auxiliar de comandos en esta copia de Right Shortcuts. Vuelve a instalar la app.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "Los comandos personalizados se ejecutan mediante un pequeño script auxiliar que macOS guarda en esta carpeta. Haz clic en “Instalar” para agregarlo aquí.";
 "Install" = "Instalar";
@@ -10,7 +10,7 @@
 "Script" = "Script";
 "Run" = "Ejecutar";
 "Commands need a small helper installed once before they can run." = "Para poder ejecutarse, los comandos necesitan un pequeño auxiliar que se instala una sola vez.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Se ejecuta con zsh en la carpeta actual. Los elementos seleccionados llegan como \"$@\". $RS_DIR contiene la carpeta y $RS_PATHS enumera todas las rutas, una por línea.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Se ejecuta con zsh en la carpeta actual. Los elementos seleccionados se pasan como \"$@\". $RS_DIR contiene la carpeta y $RS_PATHS enumera todas las rutas, una por línea.";
 "Update…" = "Actualizar…";
 "Install…" = "Instalar…";
 "Command helper" = "Auxiliar de comandos";

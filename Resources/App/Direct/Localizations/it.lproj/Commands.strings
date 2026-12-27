@@ -2,7 +2,7 @@
 
 "%@ failed: %@" = "%@ non riuscito: %@";
 "exit code %d" = "codice di uscita %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "L’helper dei comandi funziona solo nella cartella che si apre. Riprova senza scegliere un’altra cartella.";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "L’helper dei comandi funziona solo nella cartella proposta. Riprova senza sceglierne un’altra.";
 "The command helper is missing from this copy of Right Shortcuts. Install the app again." = "In questa copia di Right Shortcuts manca l’helper dei comandi. Installa di nuovo l’app.";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "I comandi personalizzati vengono eseguiti tramite un piccolo script di supporto (helper) che macOS conserva in questa cartella. Fai clic su Installa per aggiungerlo qui.";
 "Install" = "Installa";

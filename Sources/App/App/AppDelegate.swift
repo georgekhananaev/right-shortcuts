@@ -29,8 +29,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Log.app.error("\(notice, privacy: .public)")
             ToastCenter.shared.show(notice, symbol: "exclamationmark.triangle.fill", style: .failure)
         }
-        if access.droppedStartupDisk {
-            let notice = String(localized: "Right Shortcuts no longer works with the whole startup disk. To keep working with your files, open Folders and choose Allow Home Folder.")
+        if !access.droppedFolders.isEmpty {
+            let names = ItemNames.list(access.droppedFolders.map(FinderName.of))
+            let notice = String(localized: "Right Shortcuts no longer has access to \(names). Open Folders and allow your home folder or a single drive instead.")
             Log.app.info("\(notice, privacy: .public)")
             ToastCenter.shared.show(notice, symbol: "exclamationmark.triangle.fill", style: .failure)
         }
@@ -40,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DEBUG
         if let pane = ScreenshotArguments.pane {
             windows.showSettings(pane: pane)
+            ScreenshotArguments.hideFocusRing()
             return
         }
         #endif

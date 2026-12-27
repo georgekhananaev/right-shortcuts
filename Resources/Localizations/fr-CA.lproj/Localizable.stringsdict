@@ -321,7 +321,7 @@
 			<key>one</key>
 			<string>Ouvrir %1$lld élément dans %2$@?</string>
 			<key>many</key>
-			<string>Ouvrir %1$lld d’éléments dans %2$@?</string>
+			<string>Ouvrir %1$lld éléments dans %2$@?</string>
 			<key>other</key>
 			<string>Ouvrir %1$lld éléments dans %2$@?</string>
 		</dict>

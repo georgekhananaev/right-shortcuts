@@ -113,13 +113,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<string>%1$lld rzecz znów jest widoczna</string>
 			<key>few</key>
-			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<string>%1$lld rzeczy znów są widoczne</string>
 			<key>many</key>
-			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<string>%1$lld rzeczy znów jest widocznych</string>
 			<key>other</key>
-			<string>Cofnięto ukrycie %1$lld rzeczy</string>
+			<string>%1$lld rzeczy znów jest widoczne</string>
 		</dict>
 	</dict>
 	<key>Moving %lld items to %@</key>
@@ -133,13 +133,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Przenoszę %1$lld rzecz do folderu „%2$@”</string>
 			<key>few</key>
-			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Przenoszę %1$lld rzeczy do folderu „%2$@”</string>
 			<key>many</key>
-			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Przenoszę %1$lld rzeczy do folderu „%2$@”</string>
 			<key>other</key>
-			<string>Przenoszenie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Przenoszę %1$lld rzeczy do folderu „%2$@”</string>
 		</dict>
 	</dict>
 	<key>Copying %lld items to %@</key>
@@ -153,13 +153,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Kopiuję %1$lld rzecz do folderu „%2$@”</string>
 			<key>few</key>
-			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Kopiuję %1$lld rzeczy do folderu „%2$@”</string>
 			<key>many</key>
-			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Kopiuję %1$lld rzeczy do folderu „%2$@”</string>
 			<key>other</key>
-			<string>Kopiowanie %1$lld rzeczy do folderu „%2$@”</string>
+			<string>Kopiuję %1$lld rzeczy do folderu „%2$@”</string>
 		</dict>
 	</dict>
 	<key>Moved %lld items to %@</key>
@@ -213,13 +213,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Usuwanie %1$lld rzeczy</string>
+			<string>Usuwam %1$lld rzecz</string>
 			<key>few</key>
-			<string>Usuwanie %1$lld rzeczy</string>
+			<string>Usuwam %1$lld rzeczy</string>
 			<key>many</key>
-			<string>Usuwanie %1$lld rzeczy</string>
+			<string>Usuwam %1$lld rzeczy</string>
 			<key>other</key>
-			<string>Usuwanie %1$lld rzeczy</string>
+			<string>Usuwam %1$lld rzeczy</string>
 		</dict>
 	</dict>
 	<key>Deleted %lld items</key>

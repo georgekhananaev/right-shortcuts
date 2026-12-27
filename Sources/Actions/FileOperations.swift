@@ -11,16 +11,20 @@ public enum FileOperations {
         case couldNotCopy(name: String, reason: String)
         case couldNotMove(name: String, reason: String)
         case locked(String)
+        case replaced(String)
+        case replacedLater(String)
 
         public var errorDescription: String? {
             switch self {
             case .intoItself(let name): String(localized: "“\(name)” can’t be put inside itself.")
             case .notText(let name): String(localized: "“\(name)” isn’t a text file.")
             case .tooLarge(let name): String(localized: "“\(name)” is too large to copy as text.")
-            case .protected(let name): String(localized: "“\(name)” is a system or home folder, so Right Shortcuts leaves it alone.")
+            case .protected(let name): String(localized: "“\(name)” is a system folder, a home folder or a drive, so Right Shortcuts leaves it alone.")
             case .couldNotCopy(let name, let reason): String(localized: "“\(name)” couldn’t be copied: \(reason)")
             case .couldNotMove(let name, let reason): String(localized: "“\(name)” couldn’t be moved: \(reason)")
             case .locked(let name): String(localized: "“\(name)” is locked, so nothing was changed. Unlock it in Finder’s Get Info window first.")
+            case .replaced(let name): String(localized: "“\(name)” changed while the question was open, so nothing was deleted.")
+            case .replacedLater(let name): String(localized: "“\(name)” changed, so it wasn’t deleted. The items before it are already gone.")
             }
         }
     }
@@ -41,7 +45,7 @@ public enum FileOperations {
     public static func ensureUnprotected(_ paths: [String], homeDirectory: String = UserHome.path) throws {
         let home = canonical(homeDirectory)
         if let path = paths.map(canonical).first(where: { PathSafety.isProtected($0, homeDirectory: home) }) {
-            throw Failure.protected((path as NSString).lastPathComponent)
+            throw Failure.protected(FinderName.of(path))
         }
     }
 
@@ -60,6 +64,21 @@ public enum FileOperations {
                 try control.checkCancelled()
                 if isLocked(item) { throw Failure.locked(item.lastPathComponent) }
             }
+        }
+    }
+
+    /// Refuses when a rule forbids deleting an item or a folder inside it. Moving to another disk
+    /// would copy everything, empty the original and then stop at that folder.
+    static func ensureNoRuleForbidsDeleting(_ url: URL, control: OperationControl) throws {
+        func check(_ item: URL) throws {
+            guard DeletionRules.forbidDeleting(item.path) else { return }
+            throw Failure.couldNotMove(name: item.lastPathComponent, reason: reason(for: EACCES))
+        }
+        try check(url)
+        let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: nil)
+        while let item = enumerator?.nextObject() as? URL {
+            try control.checkCancelled()
+            try check(item)
         }
     }
 
@@ -95,17 +114,36 @@ public enum FileOperations {
         }
     }
 
+    /// The items a click on Delete works on. An item inside a folder that is also selected goes with it.
+    /// - Throws: When one of them is already gone.
+    public static func itemsToDelete(_ paths: [String]) throws -> [ItemIdentity] {
+        try ExtraDataFile.withoutThem(PathMatching.withoutNested(paths)).map { path in
+            guard let item = ItemIdentity(path) else { throw Failure.replaced((path as NSString).lastPathComponent) }
+            return item
+        }
+    }
+
     /// Deletes right away, skipping the Trash. Stops before the next item once cancelled.
+    /// Something else that took the place of one of the items in the meantime is never deleted.
     public static func deletePermanently(
-        _ paths: [String],
+        _ items: [ItemIdentity],
         homeDirectory: String = UserHome.path,
         control: OperationControl = OperationControl()
     ) throws {
+        let paths = items.map(\.path)
         try ensureUnprotected(paths, homeDirectory: homeDirectory)
         try ensureNothingLocked(paths, control: control)
-        for path in paths {
+        // Looking for locks can take a while, so everything is compared after it.
+        if let changed = items.first(where: { !$0.isStillThere }) {
+            throw Failure.replaced((changed.path as NSString).lastPathComponent)
+        }
+        for (index, item) in items.enumerated() {
             try control.checkCancelled()
-            try FileManager.default.removeItem(atPath: path)
+            guard item.isStillThere else {
+                let name = (item.path as NSString).lastPathComponent
+                throw index == 0 ? Failure.replaced(name) : Failure.replacedLater(name)
+            }
+            try FileManager.default.removeItem(atPath: item.path)
         }
     }
 

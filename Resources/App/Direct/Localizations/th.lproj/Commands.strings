@@ -1,9 +1,9 @@
 /* The texts for custom commands, which only the edition downloaded from GitHub has. */
 
-"%@ failed: %@" = "%@ ล้มเหลว: %@";
+"%@ failed: %@" = "%@ ไม่สำเร็จ: %@";
 "exit code %d" = "รหัสออก %d";
-"The command helper only works in the folder that opens. Try again without choosing another folder." = "ตัวช่วยคำสั่งใช้งานได้เฉพาะในโฟลเดอร์ที่เปิดขึ้นเท่านั้น ลองอีกครั้งโดยไม่ต้องเลือกโฟลเดอร์อื่น";
-"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "Right Shortcuts ชุดนี้ไม่มีตัวช่วยคำสั่ง ให้ติดตั้งแอปใหม่อีกครั้ง";
+"The command helper only works in the folder that opens. Try again without choosing another folder." = "ตัวช่วยคำสั่งใช้งานได้เฉพาะในโฟลเดอร์ที่เปิดขึ้นเท่านั้น ให้ลองอีกครั้งโดยไม่เปลี่ยนโฟลเดอร์";
+"The command helper is missing from this copy of Right Shortcuts. Install the app again." = "ไม่พบตัวช่วยคำสั่งใน Right Shortcuts ที่ติดตั้งอยู่ ให้ติดตั้งแอปใหม่อีกครั้ง";
 "Custom commands run through a small helper script that macOS keeps in this folder. Click Install to add it here." = "คำสั่งที่กำหนดเองทำงานผ่านสคริปต์ตัวช่วยขนาดเล็กที่ macOS เก็บไว้ในโฟลเดอร์นี้ คลิก “ติดตั้ง” เพื่อเพิ่มไว้ที่นี่";
 "Install" = "ติดตั้ง";
 "%@ finished" = "%@ เสร็จสิ้นแล้ว";

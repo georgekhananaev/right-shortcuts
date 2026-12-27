@@ -10,7 +10,7 @@
 "Script" = "תסריט";
 "Run" = "הרצה";
 "Commands need a small helper installed once before they can run." = "כדי שפקודות יוכלו לפעול, יש להתקין פעם אחת כלי עזר קטן.";
-"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "התסריט מופעל באמצעות zsh בתיקיה הנוכחית. הפריטים שנבחרו מועברים בתור \"$@\". המשתנה $RS_DIR מכיל את התיקיה, והמשתנה $RS_PATHS מפרט כל נתיב בשורה נפרדת.";
+"Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "התסריט רץ ב-zsh בתיקיה הנוכחית. הפריטים שנבחרו מועברים בתור \"$@\". המשתנה $RS_DIR מכיל את התיקיה, והמשתנה $RS_PATHS מפרט כל נתיב בשורה נפרדת.";
 "Update…" = "עדכון…";
 "Install…" = "התקנה…";
 "Command helper" = "כלי העזר לפקודות";
@@ -21,8 +21,8 @@
 "Needs an update" = "נדרש עדכון";
 "Not installed" = "לא מותקן";
 "Custom commands" = "פקודות מותאמות אישית";
-"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "פקודות המעטפת שלך פועלות באמצעות תסריט קטן ש-macOS שומר בתיקיה שרק לך יש אפשרות להוסיף אליה פריטים. לפני שהתסריט יועבר לשם, Right Shortcuts יבקש את אישורך.";
-"Your custom commands need it before they can run." = "הפקודות המותאמות אישית שלך זקוקות לו כדי לפעול.";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "פקודות המעטפת שלך פועלות באמצעות תסריט קטן ש-macOS שומר בתיקיה שרק לך מותר להוסיף אליה פריטים. לפני הוספת התסריט לתיקיה, Right Shortcuts יבקש את אישורך.";
+"Your custom commands need it before they can run." = "בלעדיו, הפקודות המותאמות אישית שלך לא יפעלו.";
 "Custom Command…" = "פקודה מותאמת אישית…";
 "New Command" = "פקודה חדשה";
 "Empty script" = "תסריט ריק";

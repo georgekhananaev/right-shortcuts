@@ -9,7 +9,7 @@
 "%@ finished" = "%@ er færdig";
 "Script" = "Instruks";
 "Run" = "Afvikl";
-"Commands need a small helper installed once before they can run." = "Kommandoer kræver, at en lille hjælper installeres én gang, før de kan afvikles.";
+"Commands need a small helper installed once before they can run." = "Du skal installere en lille hjælper én gang, før kommandoer kan afvikles.";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "Afvikles med zsh i den aktuelle mappe. De valgte emner overføres som \"$@\". $RS_DIR indeholder mappen, og $RS_PATHS indeholder alle stier på hver sin linje.";
 "Update…" = "Opdater…";
 "Install…" = "Installer…";
@@ -26,7 +26,7 @@
 "Custom Command…" = "Egen kommando…";
 "New Command" = "Ny kommando";
 "Empty script" = "Tom instruks";
-"Runs your own shell script." = "Afvikler din egen shell-instruks.";
+"Runs your own shell script." = "Afvikl din egen shell-instruks.";
 "The command helper didn’t answer. Install it again in Right Shortcuts settings." = "Kommandohjælperen svarede ikke. Installer den igen i indstillingerne til Right Shortcuts.";
 "In the background" = "I baggrunden";
 "In a Terminal window" = "I et Terminal-vindue";

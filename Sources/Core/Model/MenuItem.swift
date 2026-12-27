@@ -88,6 +88,9 @@ extension MenuItem.Kind {
     public var defaultTitle: String {
         switch self {
         case .builtin(let action): action.title
+        // A sentence with a name put in can't bend that name, which many languages do: "Avaa Päätteessä".
+        // Everybody's menu has Terminal, so it gets a sentence of its own, with Finder's words.
+        case .openWith(let app) where app.bundleID == "com.apple.Terminal": String(localized: "Open in Terminal")
         case .openWith(let app): String(localized: "Open in \(app.appName)")
         case .command(let command): command.name
         case .separator: String(localized: "Separator")

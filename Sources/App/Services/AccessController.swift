@@ -9,14 +9,11 @@ import RightShortcutsCore
 final class AccessController {
     enum Problem: LocalizedError {
         case notCovered(needed: String, chosen: String)
-        case wholeDisk
 
         var errorDescription: String? {
             switch self {
             case .notCovered(let needed, let chosen):
                 String(localized: "“\(chosen)” doesn’t include “\(needed)”, so nothing was changed.")
-            case .wholeDisk:
-                String(localized: "Right Shortcuts doesn’t work with the startup disk as a whole. Choose your home folder or another folder instead.")
             }
         }
     }
@@ -49,8 +46,8 @@ final class AccessController {
     /// Whether the home folder, and so Desktop, Documents, Downloads and the rest, is allowed.
     var coversHomeFolder: Bool { grants.covers(UserHome.path) }
 
-    /// True when a whole-disk permission from version 1.0.0 was dropped at launch, so the user hears why once.
-    var droppedStartupDisk: Bool { grants.droppedStartupDisk }
+    /// Permissions from older versions that were dropped at launch, so the user hears why once.
+    var droppedFolders: [String] { grants.dropped }
 
     /// Looks again at drives that came or went.
     func refresh() {
@@ -85,11 +82,14 @@ final class AccessController {
         update()
     }
 
-    /// Quietly remembers a folder the user just picked for something else, like a quick folder.
-    func remember(_ folder: URL) {
+    /// Quietly remembers a folder the user just picked for something else, like a favorite folder.
+    /// - Throws: `AccessPolicy.Refusal` for a folder the app doesn't take.
+    func remember(_ folder: URL) throws {
         do {
             try grants.add(folder)
             update()
+        } catch let refusal as AccessPolicy.Refusal {
+            throw refusal
         } catch {
             // Not fatal: the app asks again when an action first needs the folder.
             Log.app.error("Couldn’t remember a folder: \(error.localizedDescription, privacy: .public)")
@@ -102,11 +102,13 @@ final class AccessController {
     func ensureAccess(to paths: [String]) throws {
         let missing = paths.filter { !grants.covers($0) }
         let requests = PathMatching.foldersToRequest(for: missing, isDirectory: FileOperations.isFolder, home: UserHome.path)
+        // Checked before the first question, so nobody allows one folder and then hears about another.
+        try requests.forEach(AccessPolicy.check)
         for folder in requests {
             // An earlier answer may already cover this one.
             let waiting = missing.filter { PathMatching.isPath($0, inside: folder) && !grants.covers($0) }
             guard let first = waiting.first else { continue }
-            let name = FileManager.default.displayName(atPath: first)
+            let name = FinderName.of(first)
             try requestAccess(
                 covering: waiting, startingAt: folder, forFinderClick: true,
                 message: String(localized: "Right Shortcuts needs your permission to work with “\(name)”. Click Allow to let it use this folder.")
@@ -116,28 +118,28 @@ final class AccessController {
 
     private func requestAccess(covering paths: [String], startingAt start: String, forFinderClick: Bool,
                                message: String) throws {
-        // The app never asks for the startup disk as a whole, and doesn't take it when offered.
-        guard !PathMatching.isStartupDisk(start) else { throw Problem.wholeDisk }
         let panel = Panels.folderPicker(message: message, prompt: String(localized: "Allow"),
                                         startingAt: URL(fileURLWithPath: start, isDirectory: true))
         guard let chosen = Panels.run(panel, forFinderClick: forFinderClick) else { throw CancellationError() }
-        guard !PathMatching.isStartupDisk(chosen.standardizedFileURL.path) else { throw Problem.wholeDisk }
 
         try grants.add(chosen)
         update()
         if let uncovered = paths.first(where: { !grants.covers($0) }) {
-            throw Problem.notCovered(needed: FileManager.default.displayName(atPath: uncovered),
-                                     chosen: FileManager.default.displayName(atPath: chosen.path))
+            throw Problem.notCovered(needed: FinderName.of(uncovered), chosen: FinderName.of(chosen.path))
         }
     }
 
     /// The names of the standard folders a cloud service keeps in sync, as Finder shows them.
     /// Finder shows no extension menus in those, which is worth telling the user before they wonder.
     static func cloudSyncedHomeFolders() -> [String] {
-        ["Desktop", "Documents"]
+        #if DEBUG
+        // A picture for the store shouldn't tell where this Mac keeps its files.
+        if ScreenshotArguments.pane != nil { return [] }
+        #endif
+        return ["Desktop", "Documents"]
             .map { (UserHome.path as NSString).appendingPathComponent($0) }
             .filter(CloudFolders.isSynced)
-            .map(FileManager.default.displayName(atPath:))
+            .map(FinderName.of)
     }
 
     // MARK: - Plumbing

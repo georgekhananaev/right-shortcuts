@@ -69,13 +69,21 @@ public enum PathMatching {
         folders.contains { isPath(path, inside: $0) }
     }
 
-    /// True for the startup disk as a whole, under either of the names macOS gives it.
-    /// Apple doesn't allow an App Store app to work on all of it (Guideline 2.4.5(v)).
-    public static func isStartupDisk(_ path: String) -> Bool {
-        let names = ["/", "/System/Volumes/Data"]
-        // "/Volumes/Macintosh HD" is a link to "/", so the place a link leads to counts too.
-        return names.contains(normalized(path))
-            || names.contains(URL(fileURLWithPath: path).resolvingSymlinksInPath().path)
+    /// The paths without those inside another one on the list, in the same order. Working on a
+    /// folder and on an item in it separately would look for the item where it no longer is.
+    public static func withoutNested(_ paths: [String]) -> [String] {
+        let all = Set(paths.map(normalized))
+        var seen: Set<String> = []
+        return paths.filter { path in
+            let own = normalized(path)
+            guard seen.insert(own).inserted else { return false }
+            var parent = (own as NSString).deletingLastPathComponent
+            while parent.count > 1 {
+                if all.contains(parent) { return false }
+                parent = (parent as NSString).deletingLastPathComponent
+            }
+            return !all.contains("/") || own == "/"
+        }
     }
 
     /// The deepest folder that holds every path, or nil for an empty list.
@@ -137,12 +145,20 @@ public enum FileNaming {
 
     /// The name a new file gets from what was typed: trimmed, and with the template's extension
     /// added back when it was removed, so "Report" for a Word document becomes "Report.docx"
-    /// and still opens in Word. Names starting with a dot (".env") are kept as typed.
+    /// and still opens in Word. So does "Report 1.2", where the "2" is no extension.
+    /// Names starting with a dot (".env") are kept as typed.
     public static func newFileName(typed: String, templateExtension: String) -> String {
         let trimmed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !templateExtension.isEmpty, !trimmed.isEmpty, !trimmed.hasPrefix("."),
-              (trimmed as NSString).pathExtension.isEmpty else { return trimmed }
+              !isExtension((trimmed as NSString).pathExtension, templateExtension: templateExtension) else { return trimmed }
         return fileName(base: trimmed, pathExtension: templateExtension)
+    }
+
+    /// Whether what follows the last dot was meant as an extension: the template's own, or plain
+    /// letters and digits with at least one letter. Dates and version numbers aren't one.
+    private static func isExtension(_ ending: String, templateExtension: String) -> Bool {
+        if ending.caseInsensitiveCompare(templateExtension) == .orderedSame { return true }
+        return ending.contains { $0.isASCII && $0.isLetter } && ending.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
     }
 
     /// True for names Finder hides, the ones starting with a dot.

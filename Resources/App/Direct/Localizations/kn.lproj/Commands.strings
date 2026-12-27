@@ -8,7 +8,7 @@
 "Install" = "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ";
 "%@ finished" = "%@ ಪೂರ್ಣಗೊಂಡಿದೆ";
 "Script" = "ಸ್ಕ್ರಿಪ್ಟ್";
-"Run" = "ರನ್ ಮಾಡಿ";
+"Run" = "ರನ್ ಆಗುವ ರೀತಿ";
 "Commands need a small helper installed once before they can run." = "ಕಮಾಂಡ್‌ಗಳು ರನ್ ಆಗುವ ಮೊದಲು ಒಂದು ಚಿಕ್ಕ ಹೆಲ್ಪರ್ ಅನ್ನು ಒಮ್ಮೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕು.";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "ಪ್ರಸ್ತುತ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ zsh ಮೂಲಕ ರನ್ ಆಗುತ್ತದೆ. ಆಯ್ಕೆಮಾಡಿದ ಐಟಂಗಳು \"$@\" ಆಗಿ ಬರುತ್ತವೆ. $RS_DIR ನಲ್ಲಿ ಫೋಲ್ಡರ್ ಇರುತ್ತದೆ ಮತ್ತು $RS_PATHS ನಲ್ಲಿ ಪ್ರತಿ ಪಥ ತನ್ನದೇ ಸಾಲಿನಲ್ಲಿ ಇರುತ್ತದೆ.";
 "Update…" = "ಅಪ್‌ಡೇಟ್ ಮಾಡಿ…";
@@ -21,7 +21,7 @@
 "Needs an update" = "ಅಪ್‌ಡೇಟ್ ಬೇಕಾಗಿದೆ";
 "Not installed" = "ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ";
 "Custom commands" = "ಕಸ್ಟಮ್ ಕಮಾಂಡ್‌ಗಳು";
-"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ನಿಮ್ಮ ಶೆಲ್ ಕಮಾಂಡ್‌ಗಳು ಒಂದು ಚಿಕ್ಕ ಸ್ಕ್ರಿಪ್ಟ್ ಮೂಲಕ ರನ್ ಆಗುತ್ತವೆ. macOS ಅದನ್ನು ನೀವು ಮಾತ್ರ ಏನನ್ನಾದರೂ ಸೇರಿಸಬಹುದಾದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದನ್ನು ಅಲ್ಲಿ ಇಡುವ ಮೊದಲು Right Shortcuts ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.";
+"Your shell commands run through a small script that macOS keeps in a folder only you can add to. Right Shortcuts asks before putting it there." = "ನಿಮ್ಮ ಶೆಲ್ ಕಮಾಂಡ್‌ಗಳು ಒಂದು ಚಿಕ್ಕ ಸ್ಕ್ರಿಪ್ಟ್ ಮೂಲಕ ರನ್ ಆಗುತ್ತವೆ. macOS ಅದನ್ನು ಇಡುವ ಫೋಲ್ಡರ್‌ಗೆ ನೀವು ಮಾತ್ರ ಫೈಲ್ ಸೇರಿಸಬಹುದು. ಸ್ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಅಲ್ಲಿ ಇಡುವ ಮೊದಲು Right Shortcuts ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.";
 "Your custom commands need it before they can run." = "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಕಮಾಂಡ್‌ಗಳು ರನ್ ಆಗಲು ಇದು ಬೇಕು.";
 "Custom Command…" = "ಕಸ್ಟಮ್ ಕಮಾಂಡ್…";
 "New Command" = "ಹೊಸ ಕಮಾಂಡ್";

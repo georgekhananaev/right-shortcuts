@@ -85,17 +85,17 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>zero</key>
-			<string>يمكن الآن تشغيل %1$lld ملف</string>
+			<string>تم منح إذن التنفيذ لـ %1$lld ملف</string>
 			<key>one</key>
-			<string>يمكن الآن تشغيل ملف واحد</string>
+			<string>تم منح إذن التنفيذ لملف واحد</string>
 			<key>two</key>
-			<string>يمكن الآن تشغيل ملفين</string>
+			<string>تم منح إذن التنفيذ لملفين</string>
 			<key>few</key>
-			<string>يمكن الآن تشغيل %1$lld ملفات</string>
+			<string>تم منح إذن التنفيذ لـ %1$lld ملفات</string>
 			<key>many</key>
-			<string>يمكن الآن تشغيل %1$lld ملفًا</string>
+			<string>تم منح إذن التنفيذ لـ %1$lld ملفًا</string>
 			<key>other</key>
-			<string>يمكن الآن تشغيل %1$lld ملف</string>
+			<string>تم منح إذن التنفيذ لـ %1$lld ملف</string>
 		</dict>
 	</dict>
 	<key>%lld items are now hidden</key>
@@ -397,17 +397,17 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>zero</key>
-			<string>%1$@ و %2$lld أخرى</string>
+			<string>‏%1$@ و %2$lld أخرى</string>
 			<key>one</key>
-			<string>%1$@ وعنصر واحد آخر</string>
+			<string>‏%1$@ وعنصر واحد آخر</string>
 			<key>two</key>
-			<string>%1$@ وعنصران آخران</string>
+			<string>‏%1$@ وعنصران آخران</string>
 			<key>few</key>
-			<string>%1$@ و %2$lld عناصر أخرى</string>
+			<string>‏%1$@ و %2$lld عناصر أخرى</string>
 			<key>many</key>
-			<string>%1$@ و %2$lld عنصرًا آخر</string>
+			<string>‏%1$@ و %2$lld عنصرًا آخر</string>
 			<key>other</key>
-			<string>%1$@ و %2$lld عنصر آخر</string>
+			<string>‏%1$@ و %2$lld عنصر آخر</string>
 		</dict>
 	</dict>
 	<key>Open %lld items in %@?</key>

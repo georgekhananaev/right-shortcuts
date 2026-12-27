@@ -73,13 +73,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>%1$lld soubor lze nyní spouštět</string>
+			<string>%1$lld soubor je teď spustitelný</string>
 			<key>few</key>
-			<string>%1$lld soubory lze nyní spouštět</string>
+			<string>%1$lld soubory jsou teď spustitelné</string>
 			<key>many</key>
-			<string>%1$lld souboru lze nyní spouštět</string>
+			<string>%1$lld souboru je teď spustitelné</string>
 			<key>other</key>
-			<string>%1$lld souborů lze nyní spouštět</string>
+			<string>%1$lld souborů je teď spustitelných</string>
 		</dict>
 	</dict>
 	<key>%lld items are now hidden</key>

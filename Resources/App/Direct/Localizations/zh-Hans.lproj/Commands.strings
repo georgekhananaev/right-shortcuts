@@ -9,7 +9,7 @@
 "%@ finished" = "“%@”已完成";
 "Script" = "脚本";
 "Run" = "运行方式";
-"Commands need a small helper installed once before they can run." = "命令需要先安装一次小型辅助脚本才能运行。";
+"Commands need a small helper installed once before they can run." = "需要先安装一个小型辅助脚本，命令才能运行。只需安装一次。";
 "Runs with zsh in the current folder. Selected items arrive as \"$@\". $RS_DIR holds the folder and $RS_PATHS lists every path on its own line." = "在当前文件夹中用zsh运行。所选项目以\"$@\"传入；$RS_DIR是文件夹路径，$RS_PATHS则每行列出一个路径。";
 "Update…" = "更新…";
 "Install…" = "安装…";

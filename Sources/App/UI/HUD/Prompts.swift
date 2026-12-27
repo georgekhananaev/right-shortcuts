@@ -20,7 +20,7 @@ enum Prompts {
 
     static func confirmPermanentDeletion(of paths: [String]) async -> Bool {
         await PromptPresenter.present(dismissValue: false) { finish in
-            DeletePromptView(names: paths.map { ($0 as NSString).lastPathComponent }, onFinish: finish)
+            DeletePromptView(paths: paths, onFinish: finish)
         }
     }
 }
@@ -84,6 +84,19 @@ private final class PromptPanel: NSPanel {
     }
 }
 
+/// Names the folder a question is about.
+private struct FolderLabel: View {
+    let path: String
+
+    var body: some View {
+        Label(FinderName.of(path), systemImage: "folder")
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .truncationMode(.middle)
+    }
+}
+
 // MARK: - File name
 
 private struct NamePromptView: View {
@@ -98,7 +111,8 @@ private struct NamePromptView: View {
     }
 
     private var problem: String? {
-        if let problem = FileNaming.problem(with: name) { return problem }
+        // The final name can be too long when the typed one isn't.
+        if let problem = FileNaming.problem(with: name) ?? FileNaming.problem(with: finalName) { return problem }
         if FileNaming.itemExists(directory.appendingPathComponent(finalName)) {
             return String(localized: "There’s already an item named “\(finalName)” here.")
         }
@@ -123,11 +137,7 @@ private struct NamePromptView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("New \(template.displayName)")
                         .font(.headline)
-                    Label(directory.lastPathComponent, systemImage: "folder")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
+                    FolderLabel(path: directory.path)
                 }
             }
 
@@ -255,8 +265,16 @@ private struct OpenManyPromptView: View {
 // MARK: - Delete confirmation
 
 private struct DeletePromptView: View {
-    let names: [String]
+    let paths: [String]
     let onFinish: (Bool) -> Void
+
+    private var names: [String] { paths.map { ($0 as NSString).lastPathComponent } }
+
+    /// The folder all items are in. Nil for items from different places, such as search results.
+    private var folder: String? {
+        let folders = Set(paths.map { ($0 as NSString).deletingLastPathComponent })
+        return folders.count == 1 ? folders.first : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -266,10 +284,11 @@ private struct DeletePromptView: View {
                     Text(question)
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
+                    if let folder { FolderLabel(path: folder) }
                     Text("This can’t be undone. Nothing goes to the Trash.")
                         .foregroundStyle(.secondary)
                     if names.count > 1 {
-                        Text(summary)
+                        Text(ItemNames.list(names))
                             .font(.callout)
                             .foregroundStyle(.secondary)
                             .lineLimit(3)
@@ -297,10 +316,5 @@ private struct DeletePromptView: View {
         names.count == 1
             ? String(localized: "Delete “\(names[0])” permanently?")
             : String(localized: "Delete \(names.count) items permanently?")
-    }
-
-    private var summary: String {
-        let shown = names.prefix(4).map { String(localized: "“\($0)”") }.formatted(.list(type: .and, width: .narrow))
-        return names.count > 4 ? String(localized: "\(shown) and \(names.count - 4) more") : shown
     }
 }

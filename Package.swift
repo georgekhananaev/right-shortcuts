@@ -45,7 +45,9 @@ let package = Package(
         .testTarget(
             name: "RightShortcutsCoreTests",
             dependencies: ["RightShortcutsCore"],
-            path: "Tests/CoreTests"
+            path: "Tests/CoreTests",
+            // Read from the repository by path, like the texts and the store page.
+            exclude: ["Fixtures"]
         ),
         .testTarget(
             name: "RightShortcutsActionsTests",

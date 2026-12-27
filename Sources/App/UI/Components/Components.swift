@@ -118,14 +118,17 @@ extension PaneHeader where Accessory == EmptyView {
 /// A folder shown with its icon, name and path.
 struct FolderRow: View {
     let path: String
+    /// Replaces the name Finder shows.
     var name: String?
     let onRemove: () -> Void
+
+    private var title: String { name ?? FinderName.of(path) }
 
     var body: some View {
         HStack(spacing: 10) {
             AppIconView(path: path, size: 22)
             VStack(alignment: .leading, spacing: 1) {
-                Text(name ?? (path as NSString).lastPathComponent)
+                Text(title)
                 Text(UserHome.abbreviate(path))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -139,7 +142,7 @@ struct FolderRow: View {
             }
             .buttonStyle(.borderless)
             .help("Remove")
-            .accessibilityLabel("Remove \(name ?? (path as NSString).lastPathComponent)")
+            .accessibilityLabel("Remove \(title)")
         }
         .contextMenu {
             Button("Show in Finder") {

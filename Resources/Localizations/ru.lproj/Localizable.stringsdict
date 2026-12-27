@@ -353,13 +353,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>lld</string>
 			<key>one</key>
-			<string>Открыть %1$lld объект в приложении %2$@?</string>
+			<string>Открыть %1$lld объект в приложении «%2$@»?</string>
 			<key>few</key>
-			<string>Открыть %1$lld объекта в приложении %2$@?</string>
+			<string>Открыть %1$lld объекта в приложении «%2$@»?</string>
 			<key>many</key>
-			<string>Открыть %1$lld объектов в приложении %2$@?</string>
+			<string>Открыть %1$lld объектов в приложении «%2$@»?</string>
 			<key>other</key>
-			<string>Открыть %1$lld объекта в приложении %2$@?</string>
+			<string>Открыть %1$lld объекта в приложении «%2$@»?</string>
 		</dict>
 	</dict>
 </dict>
