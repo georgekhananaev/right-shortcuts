@@ -39,6 +39,42 @@ struct BundleRequirementsTests {
         #expect(!plist.keys.contains { $0.hasSuffix("UsageDescription") })
     }
 
+    /// App Review asks what each entitlement is for. One that isn't here, such as network access or a
+    /// temporary exception, needs a reason first, then a line in the review notes, then a line here.
+    private static let entitlements = [
+        "Resources/App/RightShortcuts.entitlements": [
+            "com.apple.security.app-sandbox",
+            "com.apple.security.application-groups",
+            "com.apple.security.files.bookmarks.app-scope",
+            "com.apple.security.files.user-selected.executable",
+            "com.apple.security.files.user-selected.read-write",
+        ],
+        "Resources/FinderExtension/FinderExtension.entitlements": [
+            "com.apple.security.app-sandbox",
+            "com.apple.security.application-groups",
+        ],
+    ]
+
+    private static func reviewNotes() throws -> String {
+        try String(contentsOf: Repository.root.appendingPathComponent("docs/app-store/review-notes.md"), encoding: .utf8)
+    }
+
+    @Test(arguments: entitlements) func noEntitlementIsAddedUnnoticed(file: String, allowed: [String]) throws {
+        #expect(try Repository.propertyList(at: file).keys.sorted() == allowed)
+    }
+
+    @Test func theReviewNotesExplainEveryEntitlement() throws {
+        let notes = try Self.reviewNotes()
+        for entitlement in Set(Self.entitlements.values.joined()) {
+            #expect(notes.contains(entitlement), "the review notes don't mention \(entitlement)")
+        }
+    }
+
+    /// App Store Connect counts bytes in this field, not characters.
+    @Test func theReviewNotesFitTheirField() throws {
+        #expect(try Self.reviewNotes().utf8.count <= 4_000)
+    }
+
     @Test func theDirectEditionHasItsExtras() throws {
         let extras = try Repository.contents(of: "Resources/App/Direct")
         #expect(extras.contains("CommandHelper.txt"))

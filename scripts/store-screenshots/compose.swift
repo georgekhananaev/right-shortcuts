@@ -5,12 +5,16 @@
 //   e.g. swift scripts/store-screenshots/compose.swift docs/app-store/listing/de-DE.json \
 //            build/store-screenshots/captures/de build/store-screenshots/de-DE
 //
+// It stops when a caption doesn't fit. Before an upload, let it look over all languages:
+//
+//   swift scripts/store-screenshots/compose.swift check build/store-screenshots
+//
 // The listing file holds the captions ("captions": {"1": {"headline": …, "sub": …}, …}).
 // Pictures 1 and 3 show Finder itself. They reuse the English pictures in docs/app-store, which
 // were taken by hand, and only get new words. Pictures 2, 4 and 5 show the app in the language.
 import AppKit
 
-struct Caption: Decodable {
+struct Caption: Codable, Equatable {
     let headline: String
     let sub: String
 }
@@ -18,6 +22,17 @@ struct Caption: Decodable {
 struct Listing: Decodable {
     let captions: [String: Caption]
 }
+
+/// One picture of the page: its number there, its words and its file name.
+struct Picture {
+    let number: Int
+    let caption: Caption
+    let path: String
+}
+
+let fileNames = ["1-finder-menu.png", "2-menu-items.png", "3-new-file.png", "4-folders.png", "5-light-dark.png"]
+/// The words a set of pictures was made with, kept next to them.
+let captionsFile = "captions.json"
 
 let canvas = CGSize(width: 2880, height: 1800)
 
@@ -57,8 +72,9 @@ func height(of string: NSAttributedString, width: CGFloat) -> CGFloat {
                              options: [.usesLineFragmentOrigin, .usesFontLeading]).height)
 }
 
-/// The largest size, from `size` downwards, at which the text fits into `lines` lines of `width`.
-func fitted(_ string: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, alignment: NSTextAlignment,
+/// The largest size, from `size` down to half of it, at which the text fits into `lines` lines of `width`.
+/// Stops the script when it doesn't fit even then; `name` says which text that was.
+func fitted(_ string: String, name: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, alignment: NSTextAlignment,
             width: CGFloat, lines: Int) -> NSAttributedString {
     var current = size
     while current > size * 0.5 {
@@ -67,7 +83,7 @@ func fitted(_ string: String, size: CGFloat, weight: NSFont.Weight, color: NSCol
         if height(of: candidate, width: width) <= oneLine * CGFloat(lines) + 2 { return candidate }
         current -= 2
     }
-    return text(string, size: current, weight: weight, color: color, alignment: alignment)
+    fail("\(name) doesn't fit: \(string)")
 }
 
 func fillBackground(top: NSColor, bottom: NSColor, in rect: CGRect) {
@@ -123,17 +139,17 @@ func render(to path: String, _ drawing: () -> Void) {
 }
 
 /// Finder on the right, words on the left: the English picture with its words replaced.
-func finderPicture(_ source: String, caption: Caption, to path: String) {
+func finderPicture(_ source: String, _ picture: Picture) {
     let original = image(at: source)
     let wordsWidth: CGFloat = 1500
     let box = CGRect(x: 190, y: 0, width: 1230, height: canvas.height)
-    render(to: path) {
+    render(to: picture.path) {
         original.draw(in: CGRect(origin: .zero, size: canvas))
         fillBackground(top: Palette.darkTop, bottom: Palette.darkBottom, in: CGRect(x: 0, y: 0, width: wordsWidth, height: canvas.height))
-        let headline = fitted(caption.headline, size: 118, weight: .bold, color: Palette.paper, alignment: .natural,
-                              width: box.width, lines: 3)
-        let sub = fitted(caption.sub, size: 52, weight: .regular, color: Palette.paperSoft, alignment: .natural,
-                         width: box.width, lines: 3)
+        let headline = fitted(picture.caption.headline, name: "\(language), picture \(picture.number): the headline", size: 118, weight: .bold,
+                              color: Palette.paper, alignment: .natural, width: box.width, lines: 3)
+        let sub = fitted(picture.caption.sub, name: "\(language), picture \(picture.number): the second line", size: 52, weight: .regular,
+                         color: Palette.paperSoft, alignment: .natural, width: box.width, lines: 3)
         let headlineHeight = height(of: headline, width: box.width)
         let gap: CGFloat = 56
         let top = (canvas.height - headlineHeight - gap - height(of: sub, width: box.width)) / 2
@@ -143,53 +159,97 @@ func finderPicture(_ source: String, caption: Caption, to path: String) {
 }
 
 /// Words on top, centered, over the light background.
-func drawTitle(_ caption: Caption, headlineSize: CGFloat, headlineTop: CGFloat, subTop: CGFloat) {
+func drawTitle(_ picture: Picture, headlineSize: CGFloat, headlineTop: CGFloat, subTop: CGFloat) {
     let width: CGFloat = 2560
     let x = (canvas.width - width) / 2
-    draw(fitted(caption.headline, size: headlineSize, weight: .bold, color: Palette.ink, alignment: .center, width: width, lines: 1),
+    draw(fitted(picture.caption.headline, name: "\(language), picture \(picture.number): the headline", size: headlineSize, weight: .bold,
+                color: Palette.ink, alignment: .center, width: width, lines: 1),
          x: x, top: headlineTop, width: width)
-    draw(fitted(caption.sub, size: 52, weight: .regular, color: Palette.inkSoft, alignment: .center, width: width, lines: 1),
+    draw(fitted(picture.caption.sub, name: "\(language), picture \(picture.number): the second line", size: 52, weight: .regular,
+                color: Palette.inkSoft, alignment: .center, width: width, lines: 1),
          x: x, top: subTop, width: width)
 }
 
-func windowPicture(_ capture: String, caption: Caption, to path: String) {
+func windowPicture(_ capture: String, _ picture: Picture) {
     let window = image(at: capture)
-    render(to: path) {
+    render(to: picture.path) {
         fillBackground(top: Palette.lightTop, bottom: Palette.lightBottom, in: CGRect(origin: .zero, size: canvas))
-        drawTitle(caption, headlineSize: 104, headlineTop: 104, subTop: 248)
+        drawTitle(picture, headlineSize: 104, headlineTop: 104, subTop: 248)
         drawWindow(window, origin: CGPoint(x: 546, y: 367), width: 1788)
     }
 }
 
-func lightAndDarkPicture(light: String, dark: String, caption: Caption, to path: String) {
+func lightAndDarkPicture(light: String, dark: String, _ picture: Picture) {
     let lightWindow = image(at: light)
     let darkWindow = image(at: dark)
-    render(to: path) {
+    render(to: picture.path) {
         fillBackground(top: Palette.lightTop, bottom: Palette.lightBottom, in: CGRect(origin: .zero, size: canvas))
-        drawTitle(caption, headlineSize: 112, headlineTop: 124, subTop: 276)
+        drawTitle(picture, headlineSize: 112, headlineTop: 124, subTop: 276)
         drawWindow(lightWindow, origin: CGPoint(x: 170, y: 439), width: 1420)
         drawWindow(darkWindow, origin: CGPoint(x: 1290, y: 600), width: 1420)
     }
 }
 
-let arguments = CommandLine.arguments
-guard arguments.count == 4 else { fail("usage: compose.swift <listing .json> <captures folder> <output folder>") }
-let (listingPath, captures, output) = (arguments[1], arguments[2], arguments[3])
+/// The captions in a listing file, or nil when it doesn't have all five.
+func captions(ofListing path: String) -> [String: Caption]? {
+    guard let data = FileManager.default.contents(atPath: path),
+          let captions = try? JSONDecoder().decode(Listing.self, from: data).captions,
+          (1...fileNames.count).allSatisfy({ captions[String($0)] != nil }) else { return nil }
+    return captions
+}
+
+/// Says which languages miss a picture or have other words by now, and whether anything is wrong.
+func check(_ folder: String) -> Bool {
+    let listings = ((try? FileManager.default.contentsOfDirectory(atPath: listingFolder)) ?? []).filter { $0.hasSuffix(".json") }.sorted()
+    guard !listings.isEmpty else { fail("No listing files in \(listingFolder)") }
+    var allFine = true
+    for listing in listings {
+        let language = String(listing.dropLast(5))
+        let missing = fileNames.filter { !FileManager.default.fileExists(atPath: "\(folder)/\(language)/\($0)") }
+        var problems = missing.isEmpty ? [] : ["missing \(missing.joined(separator: ", "))"]
+        if let current = captions(ofListing: "\(listingFolder)/\(listing)") {
+            let saved = FileManager.default.contents(atPath: "\(folder)/\(language)/\(captionsFile)")
+                .flatMap { try? JSONDecoder().decode([String: Caption].self, from: $0) }
+            if let saved {
+                let changed = current.keys.sorted().filter { current[$0] != saved[$0] }
+                if !changed.isEmpty { problems.append("the words changed since picture \(changed.joined(separator: ", ")) was made") }
+            } else if missing.count < fileNames.count {
+                problems.append("unknown which words the pictures were made with")
+            }
+        } else {
+            problems.append("the listing file has no five captions")
+        }
+        guard !problems.isEmpty else { continue }
+        allFine = false
+        print("\(language): \(problems.joined(separator: "; "))")
+    }
+    if allFine { print("All \(listings.count) languages have their five pictures with today's words.") }
+    print("This doesn't tell whether the app's windows changed since the pictures were taken. Look at them.")
+    return allFine
+}
+
 // scripts/store-screenshots/<this file>, three levels below the repository's root.
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 let english = root.appendingPathComponent("docs/app-store").path
+let listingFolder = "\(english)/listing"
 
-guard let data = FileManager.default.contents(atPath: listingPath),
-      let listing = try? JSONDecoder().decode(Listing.self, from: data),
-      let captions = Optional(listing.captions), (1...5).allSatisfy({ captions[String($0)] != nil }) else {
-    fail("\(listingPath) has no five captions")
-}
+let arguments = CommandLine.arguments
+if arguments.count == 3, arguments[1] == "check" { exit(check(arguments[2]) ? 0 : 1) }
+guard arguments.count == 4 else { fail("usage: compose.swift <listing .json> <captures folder> <output folder>\n       compose.swift check <folder with all pictures>") }
+let (listingPath, captures, output) = (arguments[1], arguments[2], arguments[3])
+let language = URL(fileURLWithPath: listingPath).deletingPathExtension().lastPathComponent
+
+guard let words = captions(ofListing: listingPath) else { fail("\(listingPath) has no five captions") }
 try? FileManager.default.createDirectory(atPath: output, withIntermediateDirectories: true)
+let pictures = fileNames.enumerated().map { index, name in
+    Picture(number: index + 1, caption: words[String(index + 1)]!, path: "\(output)/\(name)")
+}
 
-finderPicture("\(english)/1-finder-menu.png", caption: captions["1"]!, to: "\(output)/1-finder-menu.png")
-windowPicture("\(captures)/menu-light.png", caption: captions["2"]!, to: "\(output)/2-menu-items.png")
-finderPicture("\(english)/3-new-file.png", caption: captions["3"]!, to: "\(output)/3-new-file.png")
-windowPicture("\(captures)/folders-light.png", caption: captions["4"]!, to: "\(output)/4-folders.png")
-lightAndDarkPicture(light: "\(captures)/menu-light.png", dark: "\(captures)/menu-dark.png", caption: captions["5"]!,
-                    to: "\(output)/5-light-dark.png")
+finderPicture("\(english)/\(fileNames[0])", pictures[0])
+windowPicture("\(captures)/menu-light.png", pictures[1])
+finderPicture("\(english)/\(fileNames[2])", pictures[2])
+windowPicture("\(captures)/folders-light.png", pictures[3])
+lightAndDarkPicture(light: "\(captures)/menu-light.png", dark: "\(captures)/menu-dark.png", pictures[4])
+guard let used = try? JSONEncoder().encode(words),
+      FileManager.default.createFile(atPath: "\(output)/\(captionsFile)", contents: used) else { fail("Can't write \(output)/\(captionsFile)") }
 print("Composed \(output)")

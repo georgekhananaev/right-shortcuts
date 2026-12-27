@@ -6,8 +6,8 @@
 #
 # It builds a debug copy of the app under another name, so the installed app and its settings are
 # never touched, opens it at each screen with a fresh default menu (see ScreenshotArguments.swift)
-# and saves <language>/menu-light.png, menu-dark.png and folders-light.png. The windows come to
-# the front while it runs. compose.swift then turns the pictures into the store's screenshots.
+# and saves <language>/menu-light.png, menu-dark.png, folders-light.png and folders-dark.png. The
+# windows come to the front while it runs. compose.swift then turns the pictures into the store's screenshots.
 #
 # The store needs pictures at double resolution. On a Mac with a standard-resolution display,
 # sharp-display.m adds a temporary high-resolution display for as long as this script runs.
@@ -28,16 +28,13 @@ BUNDLE_ID="com.georgekhananaev.RightShortcuts.pictures"
 step() { print -P "%F{magenta}==>%f %B$1%b" }
 
 cd "$ROOT"
-if [[ -z "${SDKROOT:-}" && "$(xcode-select -p)" == *CommandLineTools* ]]; then
-    for candidate in /Library/Developer/CommandLineTools/SDKs/MacOSX26*.sdk(N); do
-        export SDKROOT="$candidate"
-    done
-fi
+source scripts/sdk.sh
 [[ ! -e "$SETTINGS" ]] || { print "\"$SETTINGS\" exists. Move it away first; this script would replace it."; exit 1 }
 
 step "Building the app for pictures"
-swift build
-BIN="$(swift build --show-bin-path)"
+swift build "${SDK_FLAGS[@]}"
+BIN="$(swift build "${SDK_FLAGS[@]}" --show-bin-path)"
+check_sdk "$BIN/RightShortcuts"
 rm -rf "$WORK"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/RightShortcuts" "$APP/Contents/MacOS/RightShortcuts"
@@ -61,9 +58,11 @@ shoot() {
     [[ "$3" == light ]] && style=(-NSRequiresAquaSystemAppearance YES)
     # A language given on the command line doesn't turn the layout around by itself.
     [[ "$1" == (ar|he|ur)* ]] && style+=(-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES)
+    # No scroll bars, whatever mouse this Mac has.
     # Opened the way a person opens an app, so it comes to the front and its controls show as active.
     open -n -a "$APP" --args -AppleLanguages "($1)" -ScreenshotPane "$2" "${style[@]}" \
-        -showMenuBarIcon NO -"NSWindow Frame RightShortcutsSettings" "300 160 980 738 0 0 1920 1080"
+        -AppleShowScrollBars WhenScrolling \
+        -showMenuBarIcon NO -"NSWindow Frame RightShortcutsSettings" "300 160 1020 738 0 0 1920 1080"
     local pid="" window=""
     for attempt in {1..40}; do
         sleep 0.25
@@ -88,9 +87,12 @@ shoot() {
 for language in "$@"; do
     step "Taking pictures in $language"
     mkdir -p "$OUT/$language"
+    # The default menu is made at the first start and names apps in the language of that moment.
+    rm -rf "$SETTINGS"
     shoot "$language" menu light "$OUT/$language/menu-light.png"
     shoot "$language" menu dark "$OUT/$language/menu-dark.png"
     shoot "$language" locations light "$OUT/$language/folders-light.png"
+    shoot "$language" locations dark "$OUT/$language/folders-dark.png"
 done
 
 rm -rf "$SETTINGS"

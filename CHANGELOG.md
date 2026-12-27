@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 - The menu's icons are sent to Finder in the size it shows, which takes far less memory.
 - The settings and welcome windows give back their memory when you close them, and the app stops checking the extension then.
 - The example for converting pictures to PNG keeps a picture that already has that name (download from GitHub only). A command you added from the old example is updated if you haven't changed it.
+- The App Store page says there is nothing to buy, and its keywords no longer repeat words of the name (Mac App Store edition).
 ### Fixed
 - Move To another drive keeps the original when it changed while it was being copied, and says so.
 - Move To keeps the original when a full drive cut off part of a file's extra data, such as its Finder tags.
