@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-27
+
 ### Added
 - Settings that can only partly be read keep everything that could be, and the old file is saved next to the new one.
 ### Changed
