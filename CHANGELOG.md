@@ -4,9 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
-### Added
 ### Changed
+- The menu's icons are sent to Finder in the size it shows, which takes far less memory.
 ### Fixed
+- Icons are set to stay in the menu on macOS 27, which hides them for many apps.
 
 ## [1.1.0] - 2026-12-21
 

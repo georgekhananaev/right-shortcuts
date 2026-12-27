@@ -51,6 +51,7 @@ private struct Unchecked<Value>: @unchecked Sendable {
 final class FinderMenuController: NSObject {
     private var config = AppConfig()
     private var access = HostAccess()
+    private let icons = MenuIcons()
     /// When the shared files last changed, to skip re-reading them for every menu.
     private var stamps: [Date?] = []
     /// Maps menu item tags to actions for the menu that is currently open.
@@ -89,7 +90,7 @@ final class FinderMenuController: NSObject {
         menuLocation = scenario.location
         menuTargetPath = target?.path
         menuSelectedPaths = selected.map(\.path)
-        let result = MenuFactory.makeMenu(from: nodes, showIcons: config.showIcons, action: action)
+        let result = MenuFactory.makeMenu(from: nodes, icons: config.showIcons ? icons : nil, action: action)
         actions = result.actions
         return result.menu
     }
@@ -145,6 +146,7 @@ final class FinderMenuController: NSObject {
         let current = [SharedFiles.config.modificationDate(), SharedFiles.hostAccess.modificationDate()]
         guard force || current != stamps else { return }
         stamps = current
+        icons.clear()
         let stored = SharedFiles.config.load()
         config = stored ?? AppConfig()
         access = SharedFiles.hostAccess.load() ?? HostAccess()
