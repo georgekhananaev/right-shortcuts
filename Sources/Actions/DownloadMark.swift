@@ -9,9 +9,15 @@ enum DownloadMark {
     typealias Properties = [String: Any]
 
     /// The mark of an item, or nil if it has none or the user has already agreed to open it.
-    static func properties(of url: URL) -> Properties? {
+    /// Throws when an access rule on the item hides whether there is one: a download could come with
+    /// such a rule, and would lose its mark without anyone noticing.
+    static func properties(of url: URL) throws(POSIXError) -> Properties? {
+        var info = stat()
+        guard lstat(url.path, &info) == 0 else { throw lastError }
         // A link has no mark of its own, and what it points to is somewhere else.
-        guard !isLink(url) else { return nil }
+        guard info.st_mode & S_IFMT != S_IFLNK else { return nil }
+        // Any other failure means that the disk has no such marks.
+        if !isThere(url), errno == EACCES || errno == EPERM { throw lastError }
         return try? URL(fileURLWithPath: url.path).resourceValues(forKeys: [.quarantinePropertiesKey]).quarantineProperties
     }
 
@@ -36,8 +42,5 @@ enum DownloadMark {
         getxattr(url.path, "com.apple.quarantine", nil, 0, 0, XATTR_NOFOLLOW) > 0
     }
 
-    private static func isLink(_ url: URL) -> Bool {
-        var info = stat()
-        return lstat(url.path, &info) == 0 && info.st_mode & S_IFMT == S_IFLNK
-    }
+    private static var lastError: POSIXError { POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
 }

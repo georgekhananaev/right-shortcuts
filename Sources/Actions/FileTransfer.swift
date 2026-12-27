@@ -161,7 +161,12 @@ public enum FileTransfer {
     /// to replace anything, so a name another app takes at the last moment is skipped, not overwritten.
     @discardableResult
     private static func place(_ item: URL, in folder: URL, named name: String, isFolder: Bool) throws -> URL {
-        let downloadMark = DownloadMark.properties(of: item)
+        let downloadMark: DownloadMark.Properties?
+        do {
+            downloadMark = try DownloadMark.properties(of: item)
+        } catch {
+            throw FileOperations.Failure.couldNotMove(name: name, reason: FileOperations.reason(for: error.code.rawValue))
+        }
         let target = try rename(item, in: folder, named: name, isFolder: isFolder)
         if let downloadMark { DownloadMark.restore(downloadMark, on: target) }
         return target

@@ -35,7 +35,7 @@ struct DownloadMarkTests {
         mark(path)
         chmod(path, mode_t(permissions))
         let url = URL(fileURLWithPath: path)
-        let properties = try #require(DownloadMark.properties(of: url))
+        let properties = try #require(try DownloadMark.properties(of: url))
 
         chmod(path, 0o644)
         removexattr(path, Self.name, 0)
@@ -51,7 +51,7 @@ struct DownloadMarkTests {
         try box.file("Setup.app/Contents/MacOS/Tool", "#!/bin/sh\n", permissions: 0o755)
         let app = URL(fileURLWithPath: box.path("Setup.app"))
         mark(app.path)
-        let properties = try #require(DownloadMark.properties(of: app))
+        let properties = try #require(try DownloadMark.properties(of: app))
         removexattr(app.path, Self.name, 0)
         DownloadMark.restore(properties, on: app)
         #expect(try isUnchecked(app.path))
@@ -61,18 +61,18 @@ struct DownloadMarkTests {
         let path = try box.file("Setup.dmg", "image")
         mark(path)
         let before = markValue(path)
-        DownloadMark.restore(try #require(DownloadMark.properties(of: URL(fileURLWithPath: path))), on: URL(fileURLWithPath: path))
+        DownloadMark.restore(try #require(try DownloadMark.properties(of: URL(fileURLWithPath: path))), on: URL(fileURLWithPath: path))
         #expect(markValue(path) == before)
     }
 
     @Test func onlyMarkedItemsHaveSomethingToKeep() throws {
         let plain = try box.file("mine.txt", "mine")
-        #expect(DownloadMark.properties(of: URL(fileURLWithPath: plain)) == nil)
+        #expect(try DownloadMark.properties(of: URL(fileURLWithPath: plain)) == nil)
 
         let downloaded = try box.file("Setup.dmg", "image")
         mark(downloaded)
         try FileManager.default.createSymbolicLink(atPath: box.path("link"), withDestinationPath: downloaded)
-        #expect(DownloadMark.properties(of: URL(fileURLWithPath: box.path("link"))) == nil, "a link isn't the download")
+        #expect(try DownloadMark.properties(of: URL(fileURLWithPath: box.path("link"))) == nil, "a link isn't the download")
     }
 
     @Test(arguments: [false, true], [false, true]) func copiesAndMovesKeepIt(move: Bool, acrossDisks: Bool) throws {
@@ -82,5 +82,41 @@ struct DownloadMarkTests {
         try FileTransfer.run([image], to: destination, move: move, homeDirectory: box.path("Home"),
                              treatsDisksAsDifferent: acrossDisks, control: OperationControl(), progress: { _ in })
         #expect(try isUnchecked(box.path("Destination/Setup.dmg")))
+    }
+
+    private static let hidingRules = ["readextattr", "readattr", "readattr,readextattr", "readattr,readextattr,readsecurity"]
+
+    private func changeRules(_ arguments: [String]) throws {
+        let chmod = try Process.run(URL(fileURLWithPath: "/bin/chmod"), arguments: arguments)
+        chmod.waitUntilExit()
+        try #require(chmod.terminationStatus == 0)
+    }
+
+    @Test(arguments: hidingRules) func aHiddenMarkIsNotTakenForNone(rule: String) throws {
+        let path = try box.file("Setup.command", "#!/bin/sh\n")
+        mark(path)
+        try changeRules(["+a", "everyone deny \(rule)", path])
+        #expect(throws: POSIXError(.EACCES)) { try DownloadMark.properties(of: URL(fileURLWithPath: path)) }
+    }
+
+    @Test(arguments: hidingRules, [(false, true), (true, true), (true, false)])
+    func aHiddenMarkIsKeptOrNothingHappens(rule: String, how: (move: Bool, acrossDisks: Bool)) throws {
+        let destination = try box.folder("Destination")
+        let image = try box.file("Source/Setup.dmg", "image")
+        mark(image)
+        try changeRules(["+a", "everyone deny \(rule)", image])
+        let transfer = Result {
+            try FileTransfer.run([image], to: destination, move: how.move, homeDirectory: box.path("Home"),
+                                 treatsDisksAsDifferent: how.acrossDisks, control: OperationControl(), progress: { _ in })
+        }
+        let copy = box.path("Destination/Setup.dmg")
+        switch transfer {
+        case .success:
+            try changeRules(["-N", copy])
+            #expect(try isUnchecked(copy))
+        case .failure:
+            #expect(box.names("Destination").isEmpty)
+            #expect(box.exists("Source/Setup.dmg"))
+        }
     }
 }
