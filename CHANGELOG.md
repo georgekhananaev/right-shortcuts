@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-27
+
 ### Added
 - Your menu now works on files and folders on the Desktop and in Documents when they are in iCloud, and in other cloud-synced folders: right-click the item and choose Services ▸ Right Shortcuts… in Finder's own menu. In the download from GitHub it opens where you clicked, in the Mac App Store edition at the pointer.
 - New File in the menu bar icon's menu. A save window opens on the Desktop, or in the folder you used last, with a name filled in.
