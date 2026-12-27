@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Fixed
+- Copy To and Move To keep the mark macOS puts on downloaded items. Before, a copied or moved app or installer lost it, and macOS no longer checked it when you first opened it.
+
 ## [1.1.1] - 2026-12-27
 
 ### Added
