@@ -25,13 +25,7 @@ APPEX="$APP/Contents/PlugIns/$EXT_NAME.appex"
 
 step() { print -P "%F{magenta}==>%f %B$1%b" }
 
-# The Command Line Tools' newest SDK needs SwiftUI macro plugins that only ship with Xcode,
-# so without Xcode we build against the macOS 26 SDK.
-if [[ -z "${SDKROOT:-}" && "$(xcode-select -p)" == *CommandLineTools* ]]; then
-    for candidate in /Library/Developer/CommandLineTools/SDKs/MacOSX26*.sdk(N); do
-        export SDKROOT="$candidate"
-    done
-fi
+source scripts/sdk.sh
 
 # ---------- Signing identity and App Group ----------
 IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning \
@@ -52,11 +46,12 @@ fi
 
 # ---------- Compile ----------
 step "Compiling the $EDITION edition ($([[ "${UNIVERSAL:-0}" == 1 ]] && echo universal || uname -m))"
-BUILD_FLAGS=(-c release)
+BUILD_FLAGS=(-c release "${SDK_FLAGS[@]}")
 [[ "${UNIVERSAL:-0}" == 1 ]] && BUILD_FLAGS+=(--arch arm64 --arch x86_64)
 [[ "$EDITION" == direct ]] && BUILD_FLAGS+=(-Xswiftc -DDIRECT_DOWNLOAD)
 swift build "${BUILD_FLAGS[@]}"
 BIN="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)"
+check_sdk "$BIN/RightShortcuts" "$BIN/$EXT_NAME"
 
 # ---------- Bundle ----------
 step "Assembling $APP_NAME.app"
