@@ -1,6 +1,6 @@
 # Right Shortcuts Privacy Policy
 
-Last updated: 25 November 2026
+Last updated: 27 December 2026
 
 Right Shortcuts is a Mac app by George Khananaev. It adds the actions you choose to Finder's right-click menu.
 
@@ -12,6 +12,7 @@ Right Shortcuts is a Mac app by George Khananaev. It adds the actions you choose
 - **A count of finished actions.** The Mac App Store edition counts how many actions finished, to decide when to show Apple's "rate this app" window. The count is a single number and never leaves your Mac.
 - **The folders you allowed.** macOS needs a saved permission for each one, so the app doesn't ask again after a restart.
 - **The click in progress.** When you choose a menu item, the Finder extension tells the app which files or folders you had selected. That note is deleted the moment the app picks it up.
+- **Your last right-click**, in the copy downloaded from GitHub only. When you open your menu through Services, it appears where you right-clicked. For that the app remembers the position and time of your last right-click in any app, and nothing else: not what you clicked, not which app it was. It is kept in memory only, is used for 30 seconds, is replaced by the next right-click and is gone when the app quits. The Mac App Store edition doesn't look at clicks in other apps.
 - **Crash and hang reports.** macOS gives the app reports about its own crashes. The app keeps the five newest.
 - **Activity notes.** Like most Mac apps, it writes short notes to the Mac's system log: which action ran, and any error. An error message can include a file name.
 
