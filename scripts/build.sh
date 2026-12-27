@@ -4,7 +4,7 @@
 # Environment overrides:
 #   EDITION        "direct" (default) has custom commands, like the download from GitHub;
 #                  "store" leaves them out, like the Mac App Store edition
-#   VERSION        marketing version (default 1.1.1)
+#   VERSION        marketing version (default 1.1.2)
 #   BUILD_NUMBER   build number (default: timestamp)
 #   SIGN_IDENTITY  codesigning identity (default: first Developer ID Application or Apple Development identity)
 #   UNIVERSAL=1    build for Apple silicon and Intel
@@ -17,7 +17,7 @@ APP_NAME="Right Shortcuts"
 BUNDLE_ID="com.georgekhananaev.RightShortcuts"
 EXT_NAME="RightShortcutsFinderExtension"
 EDITION="${EDITION:-direct}"
-VERSION="${VERSION:-1.1.1}"
+VERSION="${VERSION:-1.1.2}"
 BUILD_NUMBER="${BUILD_NUMBER:-$(date +%Y%m%d%H%M)}"
 OUT="$ROOT/build"
 APP="$OUT/$APP_NAME.app"
