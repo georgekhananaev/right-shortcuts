@@ -1,18 +1,17 @@
 import AppKit
-import RightShortcutsCore
 
-/// Converts resolved menu nodes into an NSMenu that Finder can show.
+/// Converts resolved menu nodes into an NSMenu that Finder or the app can show.
 @MainActor
-enum MenuFactory {
-    struct Result {
-        let menu: NSMenu
-        let actions: [Int: ActionTarget]
+public enum MenuFactory {
+    public struct Result {
+        public let menu: NSMenu
+        public let actions: [Int: ActionTarget]
     }
 
     /// Finder copies menu items before showing them and keeps only basic properties such as
     /// the tag, so each clickable item gets a tag that points into `actions`.
     /// - Parameter icons: Nil when the user wants a menu without pictures.
-    static func makeMenu(from nodes: [MenuNode], icons: MenuIcons?, action: Selector) -> Result {
+    public static func makeMenu(from nodes: [MenuNode], icons: MenuIcons?, action: Selector) -> Result {
         var actions: [Int: ActionTarget] = [:]
         let menu = build(nodes, icons: icons, action: action, actions: &actions)
         return Result(menu: menu, actions: actions)

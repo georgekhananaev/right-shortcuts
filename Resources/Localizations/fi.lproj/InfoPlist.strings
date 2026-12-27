@@ -1,0 +1,7 @@
+/* Why macOS asks about files. It names the folder or drive itself. */
+
+"NSDesktopFolderUsageDescription" = "Right Shortcuts käyttää näitä tiedostoja, kun valitset jotain sen valikosta.";
+"NSDocumentsFolderUsageDescription" = "Right Shortcuts käyttää näitä tiedostoja, kun valitset jotain sen valikosta.";
+"NSDownloadsFolderUsageDescription" = "Right Shortcuts käyttää näitä tiedostoja, kun valitset jotain sen valikosta.";
+"NSNetworkVolumesUsageDescription" = "Right Shortcuts käyttää näitä tiedostoja, kun valitset jotain sen valikosta.";
+"NSRemovableVolumesUsageDescription" = "Right Shortcuts käyttää näitä tiedostoja, kun valitset jotain sen valikosta.";

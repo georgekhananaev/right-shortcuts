@@ -34,7 +34,7 @@ Everything else is the same in both.
 - **Per-item control**: turn each item on or off, reorder by dragging, rename it, change its icon, and choose exactly where it shows.
 - **Live preview** of the Finder menu for a file, folder, background or toolbar, built with the same logic as the real menu.
 - **Shows everywhere** (every folder, external and network drives) or only in folders you choose, with exceptions.
-- **Starts at login** if you switch it on, lives in the menu bar (optional), with Pause/Resume.
+- **Starts at login** if you switch it on, lives in the menu bar (optional), with Pause/Resume and its own New File.
 - **Sandboxed**. It works on your files only in folders you allowed, and never asks for more than your home folder.
 - **50 languages**, each written for that language rather than translated word for word, with right-to-left layout for Arabic, Hebrew and Urdu.
 - Native macOS look with light and dark mode, plus Liquid Glass on macOS 26.
@@ -123,7 +123,14 @@ Right Shortcuts runs in the macOS App Sandbox, so it asks before it can work on 
 
 ### iCloud Drive and other cloud folders
 
-Finder doesn't ask extensions for menu items inside iCloud Drive or other cloud-synced folders. If your Desktop and Documents are stored in iCloud Drive, the menu won't appear there, and no app of this kind can change that. It works in every other folder. Right Shortcuts tells you when this applies to your Mac.
+Finder doesn't ask extensions for menu items inside iCloud Drive or other cloud-synced folders, and your Desktop and Documents may be among them. No app of this kind can change that, but there is another way to your menu:
+
+- **On a file or folder**, right-click it and choose **Services ▸ Right Shortcuts…** in Finder's own menu. Your menu opens with everything that fits what you selected.
+- **For a new file on the Desktop**, use **New File** in the menu of the Right Shortcuts icon in the menu bar.
+
+If the entry isn't there, switch it on in System Settings ▸ Keyboard ▸ Keyboard Shortcuts ▸ Services. [What works where](docs/cloud-folders.md) lists what has been tested. Right Shortcuts tells you when this applies to your Mac.
+
+In the download from GitHub, the menu opens where you right-clicked. For that the app remembers the position and time of your last right-click, in memory only. It uses them for 30 seconds, and the next right-click replaces them. The Mac App Store edition doesn't do this; its menu opens at the pointer.
 
 ## Custom commands
 
@@ -247,7 +254,7 @@ If `xcode-select` points at the Command Line Tools, set `DEVELOPER_DIR` to Xcode
 ## Troubleshooting
 
 - **The menu doesn't appear**: open Right Shortcuts ▸ Overview and check that the Finder extension is on. From Terminal: `pluginkit -m -i com.georgekhananaev.RightShortcuts.FinderExtension` should start with `+`. Running `make install` again re-registers it.
-- **The menu is missing only on the Desktop or in Documents**: those folders are in iCloud Drive. See [iCloud Drive and other cloud folders](#icloud-drive-and-other-cloud-folders).
+- **The menu is missing only on the Desktop or in Documents**: those folders are in iCloud Drive. Use Services ▸ Right Shortcuts… there. See [iCloud Drive and other cloud folders](#icloud-drive-and-other-cloud-folders).
 - **An action says it has no permission**: allow the folder, or your home folder, in Settings ▸ Folders.
 - **Something went wrong and you want to report it**: General ▸ Export Diagnostics writes a text file with your settings, recent activity and any crash reports.
 - **Logs**: `/usr/bin/log show --last 10m --info --predicate 'subsystem == "com.georgekhananaev.RightShortcuts"'`

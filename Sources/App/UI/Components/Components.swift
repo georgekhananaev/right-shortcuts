@@ -117,9 +117,18 @@ extension PaneHeader where Accessory == EmptyView {
 
 /// A folder shown with its icon, name and path.
 struct FolderRow: View {
+    /// Where the row stands in a list the user can put in order.
+    struct Position {
+        let canMoveUp: Bool
+        let canMoveDown: Bool
+        let move: (_ offset: Int) -> Void
+    }
+
     let path: String
     /// Replaces the name Finder shows.
     var name: String?
+    /// Nil in a list without an order of its own.
+    var position: Position?
     let onRemove: () -> Void
 
     private var title: String { name ?? FinderName.of(path) }
@@ -145,10 +154,23 @@ struct FolderRow: View {
             .accessibilityLabel("Remove \(title)")
         }
         .contextMenu {
+            if let position {
+                Button("Move Up") { position.move(-1) }
+                    .disabled(!position.canMoveUp)
+                Button("Move Down") { position.move(1) }
+                    .disabled(!position.canMoveDown)
+                Divider()
+            }
             Button("Show in Finder") {
                 NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)])
             }
             Button("Remove", role: .destructive, action: onRemove)
+        }
+        .accessibilityActions {
+            if let position {
+                if position.canMoveUp { Button("Move Up") { position.move(-1) } }
+                if position.canMoveDown { Button("Move Down") { position.move(1) } }
+            }
         }
     }
 }
@@ -209,6 +231,19 @@ struct FooterText: View {
             .multilineTextAlignment(.leading)
             .padding(.leading, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// "On", "Off" or "Not responding", with a sign and a color to match.
+struct ExtensionStatusLabel: View {
+    let status: ExtensionStatus
+
+    var body: some View {
+        switch status {
+        case .on: Label("On", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+        case .off: Label("Off", systemImage: "xmark.circle.fill").foregroundStyle(.red)
+        case .notResponding: Label("Not responding", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+        }
     }
 }
 

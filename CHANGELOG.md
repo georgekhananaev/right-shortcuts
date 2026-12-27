@@ -4,11 +4,28 @@ Format: [Keep a Changelog](https://keepachangelog.com/), [SemVer](https://semver
 
 ## [Unreleased]
 
+### Added
+- Your menu now works on files and folders on the Desktop and in Documents when they are in iCloud, and in other cloud-synced folders: right-click the item and choose Services ▸ Right Shortcuts… in Finder's own menu. In the download from GitHub it opens where you clicked, in the Mac App Store edition at the pointer.
+- New File in the menu bar icon's menu. A save window opens on the Desktop, or in the folder you used last, with a name filled in.
+- Show Last Problem in the menu bar icon's menu shows an error message once more.
+- The app says when the Finder extension is on but not running, and how to restart Finder.
 ### Changed
+- Messages stay on screen long enough to read. A problem is never replaced by the next message; several problems are shown one after another.
+- The last welcome step and Overview say where your menu really shows on your Mac: only in the folders you chose, or everywhere except in cloud-synced folders. If the extension is still off, the last step says so and has the button for it.
 - New Word documents use A4 or US Letter, whichever is usual in your region.
+- When you make a file on the Desktop, it just appears there. No Finder window opens anymore.
+- With Reduce Motion on, the welcome steps fade instead of sliding. VoiceOver starts reading each step at its headline and says when the extension has been switched on.
 ### Fixed
 - Copy To and Move To keep the mark macOS puts on downloaded items. Before, a copied or moved app or installer lost it, and macOS no longer checked it when you first opened it.
+- “Open in” items keep working when the app was renamed, moved or updated under a new name, and show the app's name in the language your Mac uses now.
+- A favorite folder that is gone, or on a drive that isn't connected, is named in the message. Before, the app asked for a permission that couldn't help.
+- With “Open the file after creating it” on, the app says when a new file couldn't be opened.
+- When macOS asks about the Desktop, Documents, Downloads or an external drive, the reason it shows is right and in your language.
+- Favorite folders have Move Up and Move Down in their right-click menu again.
 - Cancel in Add Template no longer adds the template.
+- Quotes, dashes and words you type into a template or a custom command stay as you typed them.
+- File types can be separated by any comma, semicolon or space, including the Japanese, Chinese and Arabic ones.
+- In Hebrew, names of folders are joined without a stray hyphen.
 
 ## [1.1.1] - 2026-12-27
 

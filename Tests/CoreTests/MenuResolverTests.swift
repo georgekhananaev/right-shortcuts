@@ -177,4 +177,21 @@ struct MenuResolverTests {
         item.customTitle = "Shell here"
         #expect(item.title == "Shell here")
     }
+
+    @Test func theEntriesLeaveOutTheLevelAroundThem() throws {
+        var config = config([MenuItem(kind: .builtin(action: .copyPath), contexts: [.files])], layout: .submenu)
+        let scenario = items([file])
+        let root = try #require(MenuResolver.menu(for: config, scenario: scenario).first)
+        guard case .submenu(let children) = root.content else { Issue.record("no level around the menu"); return }
+        let entries = MenuResolver.entries(for: config, scenario: scenario)
+        #expect(!entries.isEmpty)
+        #expect(entries == children)
+
+        #expect(MenuResolver.emptyReason(for: config, scenario: items([folder])) == .nothingFits)
+        config.excludedFolders = ["/Users/me/Docs"]
+        #expect(MenuResolver.entries(for: config, scenario: scenario).isEmpty)
+        #expect(MenuResolver.emptyReason(for: config, scenario: scenario) == .excluded)
+        config.isPaused = true
+        #expect(MenuResolver.emptyReason(for: config, scenario: scenario) == .paused)
+    }
 }

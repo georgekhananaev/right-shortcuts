@@ -12,19 +12,30 @@ final class ToastCenter {
 
     static let shared = ToastCenter()
 
+    private static let problemSymbol = "exclamationmark.triangle.fill"
+
     private var panel: NSPanel?
     private var dismissTask: Task<Void, Never>?
+    private var queue = MessageQueue()
 
-    /// Long enough to read: confirmations are short, problems and notices get about 15 characters a second.
-    private static func readingTime(for message: String, style: Style) -> Double {
-        style == .failure ? max(4, Double(message.count) / 15) : 1.6
+    /// Whether there was a problem the user hasn't called back yet.
+    var hasLastProblem: Bool { queue.lastProblem != nil }
+
+    /// Shows the message, or lets it wait while a problem is on screen.
+    func show(_ message: String, symbol: String, style: Style = .success) {
+        if queue.add(Message(text: message, symbol: symbol, isProblem: style == .failure)) { showCurrent() }
     }
 
-    func show(_ message: String, symbol: String, style: Style = .success) {
+    func showLastProblem() {
+        if queue.repeatLastProblem() { showCurrent() }
+    }
+
+    private func showCurrent() {
+        guard let message = queue.current else { return }
         let panel = panel ?? makePanel()
         self.panel = panel
 
-        let content = NSHostingView(rootView: ToastView(message: message, symbol: symbol, style: style))
+        let content = NSHostingView(rootView: ToastView(message: message))
         let size = content.fittingSize
         let effect = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
         effect.material = .popover
@@ -52,9 +63,19 @@ final class ToastCenter {
 
         dismissTask?.cancel()
         dismissTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(Self.readingTime(for: message, style: style)))
+            try? await Task.sleep(for: .seconds(message.readingTime))
             guard !Task.isCancelled else { return }
-            self?.dismiss()
+            await NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.3
+                panel.animator().alphaValue = 0
+            }
+            // A newer message may have taken the panel over during the fade.
+            guard !Task.isCancelled, let self else { return }
+            panel.orderOut(nil)
+            let hasNext = queue.advance { count in
+                Message(text: String(localized: "More problems: \(count)"), symbol: Self.problemSymbol, isProblem: true)
+            }
+            if hasNext { showCurrent() }
         }
     }
 
@@ -67,19 +88,7 @@ final class ToastCenter {
             return
         } catch {
             Log.app.error("A settings change failed: \(error.localizedDescription, privacy: .public)")
-            show(error.localizedDescription, symbol: "exclamationmark.triangle.fill", style: .failure)
-        }
-    }
-
-    private func dismiss() {
-        guard let panel else { return }
-        NSAnimationContext.runAnimationGroup { context in
-            context.duration = 0.3
-            panel.animator().alphaValue = 0
-        } completionHandler: {
-            MainActor.assumeIsolated {
-                if panel.alphaValue == 0 { panel.orderOut(nil) }
-            }
+            show(error.localizedDescription, symbol: Self.problemSymbol, style: .failure)
         }
     }
 
@@ -99,16 +108,14 @@ final class ToastCenter {
 }
 
 private struct ToastView: View {
-    let message: String
-    let symbol: String
-    let style: ToastCenter.Style
+    let message: Message
 
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: symbol)
+            Image(systemName: message.symbol)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(style == .failure ? Color.red : Color.brand)
-            Text(message)
+                .foregroundStyle(message.isProblem ? Color.red : Color.brand)
+            Text(message.text)
                 .font(.system(size: 13, weight: .medium))
                 .lineLimit(6)
                 .frame(maxWidth: 420, alignment: .leading)

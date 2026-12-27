@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Adds what only the edition downloaded from GitHub has: the helper script for custom commands,
-# the texts about them, and the reasons macOS shows when a command reaches for a protected folder.
+# the texts about them, and the reason macOS shows when a command wants to control another app.
 # The Mac App Store edition is built without any of it.
 # Usage: add-direct-extras.sh <the app's Resources folder> <the app's Info.plist>
 set -euo pipefail

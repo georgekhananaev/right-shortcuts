@@ -26,6 +26,13 @@ public struct SelectedItem: Hashable, Sendable {
         self.isHidden = isHidden
     }
 
+    /// Reads from the disk what the menu needs to know about an item.
+    public init(url: URL) {
+        let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey, .isHiddenKey])
+        let isDirectory = values?.isDirectory ?? url.hasDirectoryPath
+        self.init(path: url.path, isDirectory: isDirectory && values?.isPackage != true, isHidden: values?.isHidden)
+    }
+
     public var pathExtension: String {
         (path as NSString).pathExtension.lowercased()
     }

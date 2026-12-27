@@ -6,6 +6,8 @@ struct LocationsPane: View {
     @Environment(AppModel.self) private var model
     @Environment(AccessController.self) private var access
     @State private var cloudFolders: [String] = []
+    /// Favorite folders that can't be reached right now, by path.
+    @State private var absent: [String: FolderPresence] = [:]
 
     var body: some View {
         @Bindable var model = model
@@ -62,14 +64,13 @@ struct LocationsPane: View {
 
                 Section {
                     ForEach(Array(model.config.quickFolders.enumerated()), id: \.element.id) { index, folder in
-                        FolderRow(path: folder.path, name: folder.name) {
+                        let position = FolderRow.Position(
+                            canMoveUp: index > 0,
+                            canMoveDown: index < model.config.quickFolders.count - 1,
+                            move: { model.config.quickFolders.shift(at: index, by: $0) }
+                        )
+                        FolderRow(path: folder.path, name: title(of: folder), position: position) {
                             model.config.quickFolders.removeAll { $0.id == folder.id }
-                        }
-                        .contextMenu {
-                            Button("Move Up") { model.config.quickFolders.shift(at: index, by: -1) }
-                                .disabled(index == 0)
-                            Button("Move Down") { model.config.quickFolders.shift(at: index, by: 1) }
-                                .disabled(index == model.config.quickFolders.count - 1)
                         }
                     }
                     if model.config.quickFolders.isEmpty {
@@ -99,6 +100,28 @@ struct LocationsPane: View {
             .formStyle(.grouped)
         }
         .task { cloudFolders = AccessController.cloudSyncedHomeFolders() }
+        // Runs again when a folder is added, and for as long as the pane is open: drives come and go.
+        .task(id: model.config.quickFolders) {
+            let paths = model.config.quickFolders.map(\.path)
+            while !Task.isCancelled {
+                // A network drive can take its time to answer, and the window shouldn't wait for it.
+                absent = await Task.detached {
+                    paths.reduce(into: [:]) { result, path in
+                        let presence = FolderPresence(of: path)
+                        if presence != .present { result[path] = presence }
+                    }
+                }.value
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
+    }
+
+    private func title(of folder: QuickFolder) -> String {
+        switch absent[folder.path] {
+        case .driveMissing: String(localized: "\(folder.name) (not connected)")
+        case .missing: String(localized: "\(folder.name) (not found)")
+        case .present, nil: folder.name
+        }
     }
 
     private var accessSection: some View {
@@ -129,7 +152,7 @@ struct LocationsPane: View {
         guard !cloudFolders.isEmpty else {
             return String(localized: "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders.")
         }
-        return String(localized: "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders, which on this Mac includes \(cloudFolders.formatted(.list(type: .and))).")
+        return String(localized: "Includes external drives and network volumes. Finder doesn’t show menus from extensions in iCloud Drive or other cloud-synced folders, which on this Mac includes \(FinderName.list(cloudFolders)).")
     }
 
     private func addButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {

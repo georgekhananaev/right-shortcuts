@@ -34,9 +34,9 @@ struct BundleRequirementsTests {
         let shipped = try Repository.contents(of: "Resources/App/Bundle")
         #expect(!shipped.contains { $0.localizedCaseInsensitiveContains("helper") })
 
-        // The reasons macOS shows when a command reaches for a protected folder belong to the helper too.
+        // Controlling another app is something only a command can do.
         let plist = try Repository.propertyList(at: "Resources/App/Info.plist")
-        #expect(!plist.keys.contains { $0.hasSuffix("UsageDescription") })
+        #expect(plist["NSAppleEventsUsageDescription"] == nil)
     }
 
     /// App Review asks what each entitlement is for. One that isn't here, such as network access or a
@@ -81,5 +81,31 @@ struct BundleRequirementsTests {
         let additions = try Repository.propertyList(at: "Resources/App/Direct/Info-additions.plist")
         #expect(additions.keys.allSatisfy { $0.hasSuffix("UsageDescription") })
         #expect(!additions.isEmpty)
+    }
+
+    /// macOS can ask about these places even after the user allowed a folder around them, and shows the reason.
+    @Test func everyQuestionAboutFilesHasAReasonInEveryLanguage() throws {
+        let reasons = try Repository.propertyList(at: "Resources/App/Info.plist").filter { $0.key.hasSuffix("UsageDescription") }
+        #expect(reasons.keys.sorted() == [
+            "NSDesktopFolderUsageDescription", "NSDocumentsFolderUsageDescription", "NSDownloadsFolderUsageDescription",
+            "NSNetworkVolumesUsageDescription", "NSRemovableVolumesUsageDescription",
+        ])
+        for language in try Repository.contents(of: "Resources/Localizations") where language.hasSuffix(".lproj") {
+            let translated = try Repository.propertyList(at: "Resources/Localizations/\(language)/InfoPlist.strings")
+            #expect(translated.keys.sorted() == reasons.keys.sorted(), "\(language)")
+        }
+    }
+
+    /// macOS finds the entry's code by these names, and nothing else would tell that they don't match.
+    @Test func theEntryUnderServicesLeadsToTheApp() throws {
+        let plist = try Repository.propertyList(at: "Resources/App/Info.plist")
+        let services = try #require(plist["NSServices"] as? [[String: Any]])
+        let service = try #require(services.first)
+        #expect(services.count == 1)
+        #expect(service["NSMessage"] as? String == "openMenu")
+        #expect(service["NSRestricted"] == nil, "Finder refuses to open a restricted service")
+        #expect(service["NSPortName"] as? String == "RightShortcuts")
+        #expect(service["NSSendFileTypes"] as? [String] == ["public.item"])
+        #expect((service["NSRequiredContext"] as? [String: String])?["NSApplicationIdentifier"] == "com.apple.finder")
     }
 }

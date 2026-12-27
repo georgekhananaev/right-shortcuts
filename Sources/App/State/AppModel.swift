@@ -21,6 +21,12 @@ final class AppModel {
         didSet { defaults.set(hasCompletedOnboarding, forKey: Keys.hasCompletedOnboarding) }
     }
 
+    /// Where the last new file from the menu bar went.
+    var newFileFolder: String? {
+        get { defaults.string(forKey: Keys.newFileFolder) }
+        set { defaults.set(newValue, forKey: Keys.newFileFolder) }
+    }
+
     var selectedPane: SettingsPane = .overview
     var onboardingStep: OnboardingView.Step = .welcome
     private(set) var saveError: String?
@@ -34,6 +40,7 @@ final class AppModel {
     private enum Keys {
         static let showMenuBarIcon = "showMenuBarIcon"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
+        static let newFileFolder = "newFileFolder"
     }
 
     init() {
@@ -64,6 +71,24 @@ final class AppModel {
 
     func resetToDefaults() {
         config = Self.freshConfig()
+    }
+
+    /// Where an app from the menu is now, or nil if this Mac doesn't have it anymore. A new place or name is saved.
+    func locate(_ app: OpenWithApp) -> OpenWithApp? {
+        guard let current = AppCatalog.current(app) else { return nil }
+        if AppLookup.isWorthSaving(current, insteadOf: app) {
+            for index in config.items.indices where config.items[index].kind == .openWith(app: app) {
+                config.items[index].kind = .openWith(app: current)
+            }
+        }
+        return current
+    }
+
+    /// Looks again at every app in the menu: apps move, get new names, and follow the language of the Mac.
+    func refreshApps() {
+        for item in config.items {
+            if case .openWith(let app) = item.kind { _ = locate(app) }
+        }
     }
 
     /// Writes immediately, for example right before quitting.

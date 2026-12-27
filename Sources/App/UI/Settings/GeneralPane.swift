@@ -28,7 +28,7 @@ struct GeneralPane: View {
                     }
                     Toggle(isOn: $model.showMenuBarIcon) {
                         Text("Show in the menu bar")
-                        Text("When it’s hidden, open Right Shortcuts from Applications to get back here.")
+                        Text("You can make new files from there too, for example on the Desktop. When it’s hidden, open Right Shortcuts from Applications to get back here.")
                     }
                 }
 
@@ -42,9 +42,11 @@ struct GeneralPane: View {
 
                 Section("Finder extension") {
                     LabeledContent("Status") {
-                        Label(extensionController.isEnabled ? "On" : "Off",
-                              systemImage: extensionController.isEnabled ? "checkmark.circle.fill" : "xmark.circle.fill")
-                            .foregroundStyle(extensionController.isEnabled ? .green : .red)
+                        ExtensionStatusLabel(status: extensionController.status)
+                    }
+                    if extensionController.status == .notResponding {
+                        Text("Finder hasn’t started the extension, so your menu doesn’t show. To restart Finder, hold Option, Control-click Finder in the Dock and choose Relaunch.")
+                            .foregroundStyle(.secondary)
                     }
                     Button("Open Extension Settings…") { extensionController.openSystemSettings() }
                 }
@@ -58,7 +60,7 @@ struct GeneralPane: View {
                         NSWorkspace.shared.activateFileViewerSelecting([SharedContainer.configURL])
                     }
                     Button("Export Diagnostics…") {
-                        Diagnostics.export(model: model, access: access, extensionIsOn: extensionController.isEnabled)
+                        Diagnostics.export(model: model, access: access, extensionStatus: extensionController.status)
                     }
                     Button("Restore Default Menu…", role: .destructive) { isConfirmingReset = true }
                 } header: {

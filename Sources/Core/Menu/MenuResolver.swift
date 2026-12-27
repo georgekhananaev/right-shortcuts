@@ -4,10 +4,8 @@ import Foundation
 /// The Finder extension and the settings preview both use it, so they always agree.
 public enum MenuResolver {
     public static func menu(for config: AppConfig, scenario: MenuScenario) -> [MenuNode] {
-        guard !config.isPaused, !isExcluded(scenario, config: config) else { return [] }
-
-        let nodes = tidySeparators(config.items.compactMap { node(for: $0, config: config, scenario: scenario) })
-        guard nodes.contains(where: { !$0.isSeparator }) else { return [] }
+        let nodes = entries(for: config, scenario: scenario)
+        guard !nodes.isEmpty else { return [] }
 
         switch config.menuLayout {
         case .inline:
@@ -15,6 +13,23 @@ public enum MenuResolver {
         case .submenu:
             return [MenuNode(id: "root", title: AppIdentity.displayName, symbol: AppIdentity.menuSymbol, content: .submenu(nodes))]
         }
+    }
+
+    /// The menu without the "Right Shortcuts" level around it, for a menu that opens on its own.
+    public static func entries(for config: AppConfig, scenario: MenuScenario) -> [MenuNode] {
+        guard !config.isPaused, !isExcluded(scenario, config: config) else { return [] }
+        let nodes = tidySeparators(config.items.compactMap { node(for: $0, config: config, scenario: scenario) })
+        return nodes.contains { !$0.isSeparator } ? nodes : []
+    }
+
+    /// Why a menu the user asked for has nothing in it.
+    public enum EmptyReason: Sendable {
+        case paused, excluded, nothingFits
+    }
+
+    public static func emptyReason(for config: AppConfig, scenario: MenuScenario) -> EmptyReason {
+        if config.isPaused { return .paused }
+        return isExcluded(scenario, config: config) ? .excluded : .nothingFits
     }
 
     /// Whether the item belongs in the menu for this scenario.

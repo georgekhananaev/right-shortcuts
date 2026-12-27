@@ -8,6 +8,8 @@ public enum UserHome {
         return String(cString: directory)
     }()
 
+    public static let desktop = (path as NSString).appendingPathComponent("Desktop")
+
     /// Shortens paths inside the home folder to start with `~`.
     public static func abbreviate(_ path: String, home: String = UserHome.path) -> String {
         let base = home.count > 1 && home.hasSuffix("/") ? String(home.dropLast()) : home

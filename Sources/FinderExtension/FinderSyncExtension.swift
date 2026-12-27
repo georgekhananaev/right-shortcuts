@@ -107,7 +107,7 @@ final class FinderMenuController: NSObject {
             selectedPaths: menuSelectedPaths
         )
         // Asking for permission needs the app in front, so find out now whether it will have to.
-        let activate = config.needsActivation(request, access: access) { Self.describe(URL(fileURLWithPath: $0)).isDirectory }
+        let activate = config.needsActivation(request, access: access) { SelectedItem(url: URL(fileURLWithPath: $0)).isDirectory }
         Log.finder.debug("Forwarding a click; bringing the app forward: \(activate)")
         HostBridge.send(request, activateApp: activate)
     }
@@ -130,14 +130,7 @@ final class FinderMenuController: NSObject {
         default:
             location = .items
         }
-        return MenuScenario(location: location, targetPath: target?.path, items: selected.map(Self.describe))
-    }
-
-    private static func describe(_ url: URL) -> SelectedItem {
-        let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey, .isHiddenKey])
-        let isDirectory = values?.isDirectory ?? url.hasDirectoryPath
-        let isPackage = values?.isPackage ?? false
-        return SelectedItem(path: url.path, isDirectory: isDirectory && !isPackage, isHidden: values?.isHidden)
+        return MenuScenario(location: location, targetPath: target?.path, items: selected.map(SelectedItem.init(url:)))
     }
 
     // MARK: - Settings

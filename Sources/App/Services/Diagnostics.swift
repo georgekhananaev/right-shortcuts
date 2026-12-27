@@ -15,7 +15,7 @@ enum Diagnostics {
 
     /// Asks where to save and writes the report there.
     /// The report itself is in English, for whoever reads it when helping.
-    static func export(model: AppModel, access: AccessController, extensionIsOn: Bool) {
+    static func export(model: AppModel, access: AccessController, extensionStatus: ExtensionStatus) {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "Right Shortcuts Diagnostics.txt"
         // Otherwise the panel reopens wherever the last picker was, which can be an odd place.
@@ -23,7 +23,7 @@ enum Diagnostics {
         panel.message = String(localized: "The report lists your settings and recent activity. It can include names of files from error messages.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            try Data(report(model: model, access: access, extensionIsOn: extensionIsOn).utf8).write(to: url)
+            try Data(report(model: model, access: access, extensionStatus: extensionStatus).utf8).write(to: url)
             NSWorkspace.shared.activateFileViewerSelecting([url])
         } catch {
             ToastCenter.shared.show(String(localized: "The report couldn’t be saved: \(error.localizedDescription)"),
@@ -31,7 +31,7 @@ enum Diagnostics {
         }
     }
 
-    private static func report(model: AppModel, access: AccessController, extensionIsOn: Bool) -> String {
+    private static func report(model: AppModel, access: AccessController, extensionStatus: ExtensionStatus) -> String {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
@@ -43,7 +43,7 @@ enum Diagnostics {
             "",
             "App: \(version) (\(build))",
             "macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)",
-            "Finder extension: \(extensionIsOn ? "on" : "off")",
+            "Finder extension: \(extensionStatus)",
             "Paused: \(config.isPaused ? "yes" : "no")",
             "Menu appears: \(config.coverage == .everywhere ? "everywhere" : "in \(config.watchedFolders.count) chosen folder(s)")",
             "Exceptions: \(config.excludedFolders.count)",

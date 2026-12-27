@@ -147,6 +147,7 @@ private struct FinderRow {
 
 /// Finder's own items (dimmed) followed by ours, cascading like a real submenu.
 private struct MockMenu: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let rows: [FinderRow?]
     let ours: [MenuNode]
     let style: MenuLayout
@@ -180,7 +181,7 @@ private struct MockMenu: View {
                 .padding(.top, -6)
             }
         }
-        .animation(.snappy(duration: 0.2), value: ours)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: ours)
     }
 }
 

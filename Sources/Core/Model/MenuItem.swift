@@ -73,15 +73,20 @@ public struct MenuItem: Codable, Identifiable, Hashable, Sendable {
         contexts.intersection(kind.supportedContexts)
     }
 
-    /// Lowercased extensions without leading dots or blanks.
-    public var normalizedExtensions: Set<String> {
-        Set(fileExtensions.compactMap { raw in
-            let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-                .trimmingCharacters(in: CharacterSet(charactersIn: "."))
-                .lowercased()
-            return cleaned.isEmpty ? nil : cleaned
-        })
+    /// Everything people type between two file types, on any keyboard. Blanks separate them too.
+    private static let extensionSeparators: Set<Character> = [",", "،", "、", "，", ";", "；", "؛"]
+
+    /// The file types in the order they were typed, in lower case and without dots, stars or doubles.
+    /// One saved entry can hold several: up to 1.1.1 only the ordinary comma separated them.
+    public var extensionList: [String] {
+        var seen: Set<String> = []
+        return fileExtensions
+            .flatMap { $0.split { $0.isWhitespace || Self.extensionSeparators.contains($0) } }
+            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: ".*")).lowercased() }
+            .filter { !$0.isEmpty && seen.insert($0).inserted }
     }
+
+    public var normalizedExtensions: Set<String> { Set(extensionList) }
 }
 
 extension MenuItem.Kind {

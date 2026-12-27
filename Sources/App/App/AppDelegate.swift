@@ -8,6 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let loginItem = LoginItemController()
     private let access = AccessController()
     private lazy var runner = ActionRunner(model: model, access: access)
+    private lazy var serviceMenu = ServiceMenuController(model: model, runner: runner)
     #if DIRECT_DOWNLOAD
     private lazy var commandHelper = CommandHelperController(access: access)
     private lazy var windows = WindowCoordinator(model: model, extensionController: extensionController,
@@ -17,11 +18,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                                  loginItem: loginItem, access: access)
     #endif
     private lazy var mainMenu = MainMenu(windows: windows)
-    private lazy var statusBar = StatusBarController(model: model, extensionController: extensionController, windows: windows)
+    private lazy var statusBar = StatusBarController(model: model, extensionController: extensionController, windows: windows,
+                                                            runner: runner)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Diagnostics.start()
+        keepTypedTextAsTyped()
+        model.refreshApps()
         mainMenu.install()
+        NSApp.servicesProvider = serviceMenu
         #if DIRECT_DOWNLOAD
         runner.commandHelper = commandHelper
         #endif
@@ -49,7 +54,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // A menu click launches the app with a URL event; only a launch by the user shows a window.
         let launchEvent = NSAppleEventManager.shared().currentAppleEvent
         let launchedAtLogin = LoginItemController.isLoginLaunch(appleEvent: launchEvent)
-        let openedByUser = launchEvent?.eventID == AEEventID(kAEOpenApplication) && !launchedAtLogin
+        // Choosing the entry under Services starts the app too. macOS doesn't call that a default launch.
+        let isDefaultLaunch = notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
+        let openedByUser = launchEvent?.eventID == AEEventID(kAEOpenApplication) && !launchedAtLogin && isDefaultLaunch
         Log.app.info("Launched (event \(launchEvent.map { Self.fourCharacterCode($0.eventID) } ?? "none", privacy: .public), login item: \(launchedAtLogin))")
 
         if openedByUser { windows.showMainWindow() }
@@ -91,6 +98,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DIRECT_DOWNLOAD
         commandHelper.refresh()
         #endif
+    }
+
+    /// Templates and scripts break when macOS turns their quotes curly or two dashes into one.
+    /// Set rather than registered, because a choice in System Settings wins over a registered default.
+    private func keepTypedTextAsTyped() {
+        for key in ["NSAutomaticQuoteSubstitutionEnabled", "NSAutomaticDashSubstitutionEnabled",
+                    "NSAutomaticPeriodSubstitutionEnabled", "NSAutomaticCapitalizationEnabled"] {
+            UserDefaults.standard.set(false, forKey: key)
+        }
     }
 
     private static func fourCharacterCode(_ code: FourCharCode) -> String {

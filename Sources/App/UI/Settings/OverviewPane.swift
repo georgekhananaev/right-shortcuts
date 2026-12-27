@@ -33,7 +33,7 @@ struct OverviewPane: View {
                     }
                     if !cloudFolders.isEmpty {
                         SetupRowLabel(title: cloudTitle,
-                                      detail: String(localized: "Finder doesn’t show menus from extensions in cloud-synced folders, so your menu won’t appear there. It works everywhere else."),
+                                      detail: String(localized: "Finder doesn’t show menus from extensions in cloud-synced folders. For a file or folder there, choose Services > Right Shortcuts… in Finder’s own menu."),
                                       symbol: "icloud.fill", color: .cyan)
                     }
                 }
@@ -98,8 +98,7 @@ struct OverviewPane: View {
         LabeledContent {
             if extensionController.isEnabled {
                 HStack(spacing: 10) {
-                    Label("On", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                    ExtensionStatusLabel(status: extensionController.status)
                     Button("Manage…") { extensionController.openSystemSettings() }
                 }
             } else {
@@ -159,7 +158,9 @@ struct OverviewPane: View {
     private var coverageText: String {
         switch model.config.coverage {
         case .everywhere:
-            String(localized: "Every folder and drive on this Mac.")
+            cloudFolders.isEmpty
+                ? String(localized: "Every folder and drive on this Mac.")
+                : String(localized: "Every folder and drive that isn’t cloud-synced.")
         case .selectedFolders:
             String(localized: "\(model.config.watchedFolders.count) folders you chose.")
         }
@@ -168,13 +169,16 @@ struct OverviewPane: View {
     /// One folder is named on its own; several are listed.
     private var cloudTitle: String {
         cloudFolders.count == 1
-            ? String(localized: "\(cloudFolders[0]) is in iCloud Drive")
-            : String(localized: "\(cloudFolders.formatted(.list(type: .and))) are in iCloud Drive")
+            ? String(localized: "\(cloudFolders[0]) is cloud-synced")
+            : String(localized: "\(FinderName.list(cloudFolders)) are cloud-synced")
     }
 
     private var statusText: String {
         if !extensionController.isEnabled {
             return String(localized: "The Finder extension is off. Turn it on below to see your menu in Finder.")
+        }
+        if extensionController.status == .notResponding {
+            return String(localized: "Finder hasn’t started the extension, so your menu doesn’t show. To restart Finder, hold Option, Control-click Finder in the Dock and choose Relaunch.")
         }
         if model.config.isPaused {
             return String(localized: "Paused. Your menu is hidden in Finder until you switch it back on.")
@@ -183,6 +187,8 @@ struct OverviewPane: View {
             return String(localized: "Your menu is showing. Allow file access below so actions like New File and Copy To can do their work.")
         }
         switch model.config.coverage {
+        case .everywhere where !cloudFolders.isEmpty:
+            return String(localized: "Your menu is ready in Finder, except in cloud-synced folders.")
         case .everywhere:
             return String(localized: "Your menu is ready in every Finder window.")
         case .selectedFolders where model.config.watchedFolders.isEmpty:

@@ -245,10 +245,12 @@ private struct AddItemMenu: View {
     }
 
     private var suggestedApps: [OpenWithApp] {
-        let present = Set(model.config.items.compactMap { item -> String? in
-            if case .openWith(let app) = item.kind { app.appPath } else { nil }
-        })
-        return AppCatalog.installed().filter { !present.contains($0.appPath) }
+        let present = model.config.items.compactMap { item -> OpenWithApp? in
+            if case .openWith(let app) = item.kind { app } else { nil }
+        }
+        return AppCatalog.installed().filter { app in
+            !present.contains { $0.appPath == app.appPath || ($0.bundleID != nil && $0.bundleID == app.bundleID) }
+        }
     }
 
     private var missingBuiltins: [BuiltinAction] {

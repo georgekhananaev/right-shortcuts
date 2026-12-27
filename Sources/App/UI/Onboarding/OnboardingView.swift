@@ -1,4 +1,5 @@
 import AppKit
+import RightShortcutsActions
 import RightShortcutsCore
 import SwiftUI
 
@@ -8,6 +9,12 @@ struct OnboardingView: View {
     @Environment(ExtensionController.self) private var extensionController
     @Environment(LoginItemController.self) private var loginItem
     @Environment(AccessController.self) private var access
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Standard folders such as Desktop that a cloud service keeps in sync, by the name Finder shows.
+    @State private var cloudFolders: [String] = []
+    /// Whether the extension was on when the user last left the app, for example for System Settings.
+    @State private var wasEnabledBefore = false
+    @AccessibilityFocusState private var isAtHeadline: Bool
     let onFinish: () -> Void
 
     /// Kept in the model, so the welcome window opens again where it was closed.
@@ -38,8 +45,9 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.horizontal, 48)
             .padding(.top, 36)
-            .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                    removal: .move(edge: .leading).combined(with: .opacity)))
+            .transition(reduceMotion ? .opacity
+                : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                              removal: .move(edge: .leading).combined(with: .opacity)))
             .id(step)
 
             bottomBar
@@ -49,9 +57,31 @@ struct OnboardingView: View {
         .task {
             while !Task.isCancelled {
                 extensionController.refresh()
+                cloudFolders = AccessController.cloudSyncedHomeFolders()
                 try? await Task.sleep(for: .seconds(1.5))
             }
         }
+        .task(id: step) {
+            // Once the new step is in place, VoiceOver starts reading at its headline.
+            isAtHeadline = false
+            try? await Task.sleep(for: .milliseconds(400))
+            isAtHeadline = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            wasEnabledBefore = extensionController.isEnabled
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await announceExtension() }
+        }
+    }
+
+    /// The extension is switched on in System Settings, so VoiceOver tells about it on the way back.
+    private func announceExtension() async {
+        // The extension needs a moment to answer.
+        try? await Task.sleep(for: .seconds(1.5))
+        guard extensionController.isEnabled, !wasEnabledBefore else { return }
+        wasEnabledBefore = true
+        AccessibilityNotification.Announcement("\(String(localized: "Finder extension")): \(String(localized: "On"))").post()
     }
 
     // MARK: - Steps
@@ -62,8 +92,7 @@ struct OnboardingView: View {
                 .resizable()
                 .frame(width: 112, height: 112)
                 .accessibilityHidden(true)
-            Text("Welcome to Right Shortcuts")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+            headline("Welcome to Right Shortcuts", size: 28)
             Text("Put the actions you use most into Finder’s right-click menu, and leave out the rest.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
@@ -81,8 +110,7 @@ struct OnboardingView: View {
     private var extensionStep: some View {
         VStack(spacing: 18) {
             IconTile(symbol: "puzzlepiece.extension.fill", color: .brand, size: 72)
-            Text("Turn on the Finder extension")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+            headline("Turn on the Finder extension")
             Text("Finder only shows Right Shortcuts once its extension is on. The extension runs in a sandbox and only draws the menu. Right Shortcuts does the work when you pick an item.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -113,8 +141,7 @@ struct OnboardingView: View {
     private var accessStep: some View {
         VStack(spacing: 16) {
             IconTile(symbol: "lock.open.fill", color: .orange, size: 72)
-            Text("Allow access to your files")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+            headline("Allow access to your files")
             Text("macOS keeps every app out of your files until you say otherwise. Right Shortcuts only touches files when you pick one of its menu items.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -155,15 +182,13 @@ struct OnboardingView: View {
     }
 
     private var allowedSummary: String {
-        let names = access.folders.map(FinderName.of)
-        return String(localized: "Allowed: \(names.formatted(.list(type: .and)))")
+        String(localized: "Allowed: \(FinderName.list(access.folders.map(FinderName.of)))")
     }
 
     private var coverageStep: some View {
         @Bindable var model = model
         return VStack(spacing: 18) {
-            Text("Where should the menu appear?")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+            headline("Where should the menu appear?")
             Text("You can change this anytime in Folders.")
                 .foregroundStyle(.secondary)
             HStack(spacing: 14) {
@@ -196,12 +221,23 @@ struct OnboardingView: View {
     private var finishStep: some View {
         @Bindable var model = model
         return VStack(spacing: 18) {
-            IconTile(symbol: "checkmark", color: .green, size: 72)
-            Text("You’re all set")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
-            Text("Right-click any file, folder or empty space in Finder to try it.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            if ending == .extensionOff {
+                IconTile(symbol: "puzzlepiece.extension.fill", color: .orange, size: 72)
+                headline("One more step", size: 28)
+                Text("The Finder extension is off, so your menu doesn’t show yet.")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Button("Open System Settings") { extensionController.openSystemSettings() }
+                    .controlSize(.large)
+            } else {
+                IconTile(symbol: "checkmark", color: .green, size: 72)
+                headline("You’re all set", size: 28)
+                Text(whereToTry)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 460)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             VStack(spacing: 12) {
                 switchRow("Open Right Shortcuts at login", isOn: Binding(
                     get: { loginItem.isEnabled },
@@ -222,7 +258,32 @@ struct OnboardingView: View {
         }
     }
 
+    private var ending: WelcomeEnding {
+        WelcomeEnding(extensionIsOn: extensionController.isEnabled, config: model.config,
+                      hasSyncedHomeFolders: !cloudFolders.isEmpty, isSynced: CloudFolders.isSynced)
+    }
+
+    private var whereToTry: String {
+        switch ending {
+        case .inside(let folder):
+            String(localized: "Right-click inside “\(FinderName.of(folder))” to try it.")
+        case .onlySynced:
+            String(localized: "Every folder you chose is cloud-synced, and Finder doesn’t show your menu there. Right-click a file or folder and choose Services > Right Shortcuts… instead.")
+        case .besideSynced:
+            String(localized: "Try it in \(FinderName.of((UserHome.path as NSString).appendingPathComponent("Downloads"))). In cloud-synced folders, which on this Mac includes \(FinderName.list(cloudFolders)), right-click a file or folder and choose Services > Right Shortcuts…")
+        case .anywhere, .extensionOff:
+            String(localized: "Right-click any file, folder or empty space in Finder to try it.")
+        }
+    }
+
     // MARK: - Pieces
+
+    private func headline(_ title: LocalizedStringKey, size: CGFloat = 26) -> some View {
+        Text(title)
+            .font(.system(size: size, weight: .bold, design: .rounded))
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($isAtHeadline)
+    }
 
     private func switchRow(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         HStack {
@@ -280,7 +341,7 @@ struct OnboardingView: View {
 
     private func move(by offset: Int) {
         guard let next = Step(rawValue: step.rawValue + offset) else { return }
-        withAnimation(.snappy(duration: 0.3)) { step = next }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy(duration: 0.3)) { step = next }
     }
 
     private func feature(_ symbol: String, _ color: Color, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {

@@ -44,6 +44,7 @@ final class WindowCoordinator: NSObject, NSWindowDelegate {
 
     func showSettings(pane: SettingsPane? = nil) {
         if let pane { model.selectedPane = pane }
+        model.refreshApps()
         let window = settingsWindow ?? makeSettingsWindow()
         settingsWindow = window
         present(window)

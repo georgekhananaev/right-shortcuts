@@ -43,7 +43,40 @@
 	<false/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 George Khananaev</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Right Shortcuts uses these files when you choose something in its menu.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Right Shortcuts uses these files when you choose something in its menu.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Right Shortcuts uses these files when you choose something in its menu.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Right Shortcuts uses these files when you choose something in its menu.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Right Shortcuts uses these files when you choose something in its menu.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Right Shortcuts…</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>openMenu</string>
+			<key>NSPortName</key>
+			<string>RightShortcuts</string>
+			<key>NSRequiredContext</key>
+			<dict>
+				<key>NSApplicationIdentifier</key>
+				<string>com.apple.finder</string>
+			</dict>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

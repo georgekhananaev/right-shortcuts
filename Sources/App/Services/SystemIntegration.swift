@@ -4,7 +4,7 @@ import Observation
 import RightShortcutsCore
 import ServiceManagement
 
-/// Tracks whether the Finder extension is switched on. Only the user can switch it on,
+/// Tracks whether the Finder extension is switched on and running. Only the user can switch it on,
 /// in System Settings.
 ///
 /// Finder's own answer, `FIFinderSyncController.isExtensionEnabled`, can stay "off" while the
@@ -19,9 +19,14 @@ final class ExtensionController {
     /// and it keeps answering. When the two answers disagree, the app looks again after this.
     private static let lingerTime: Duration = .seconds(30)
 
-    private(set) var isEnabled = FIFinderSyncController.isExtensionEnabled
+    private(set) var status = ExtensionStatus(answered: false, finderSaysOn: FIFinderSyncController.isExtensionEnabled, silence: 0)
     @ObservationIgnored private var answered = false
+    /// Since when the extension hasn't answered.
+    @ObservationIgnored private var silentSince: Date?
     @ObservationIgnored private var pendingCheck: Task<Void, Never>?
+
+    /// Whether it is switched on, running or not.
+    var isEnabled: Bool { status != .off }
 
     init() {
         DarwinNotification.extensionPong.observe { [weak self] in
@@ -49,11 +54,15 @@ final class ExtensionController {
             try? await Task.sleep(for: Self.answerTime)
             guard !Task.isCancelled, let self else { return }
             let finderSaysOn = FIFinderSyncController.isExtensionEnabled
-            isEnabled = answered || finderSaysOn
-            // Either Finder's answer is stale, or the extension was just switched off and hasn't
-            // stopped yet. Once it would have stopped, one more look tells which.
-            guard lookAgain, answered, !finderSaysOn else { return }
-            try? await Task.sleep(for: Self.lingerTime)
+            let start = answered ? nil : silentSince ?? .now
+            silentSince = start
+            status = ExtensionStatus(answered: answered, finderSaysOn: finderSaysOn,
+                                     silence: start.map { Date.now.timeIntervalSince($0) } ?? 0)
+            guard lookAgain, answered != finderSaysOn else { return }
+            // Answered, but Finder says off: either Finder's answer is stale, or the extension was just
+            // switched off and hasn't stopped yet. Silent, but Finder says on: it may still be starting.
+            // One more look, once either would be over, tells which.
+            try? await Task.sleep(for: answered ? Self.lingerTime : .seconds(ExtensionStatus.patience))
             guard !Task.isCancelled else { return }
             check(lookAgain: false)
         }
@@ -62,7 +71,8 @@ final class ExtensionController {
     /// The extension answered a ping, or Finder just started it: it is on.
     private func extensionAnswered() {
         answered = true
-        isEnabled = true
+        silentSince = nil
+        if status != .on { status = .on }
     }
 }
 
@@ -104,13 +114,16 @@ final class LoginItemController {
     }
 }
 
-/// Gives keyboard focus back to Finder after a system window, like the folder picker, closed.
+/// Gives keyboard focus back after a system window, like the folder picker, closed.
 @MainActor
 enum FocusHandoff {
     static func returnToFinder() {
-        guard NSApp.isActive, let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first
-        else { return }
-        NSApp.yieldActivation(to: finder)
-        finder.activate()
+        give(to: NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first)
+    }
+
+    static func give(to app: NSRunningApplication?) {
+        guard NSApp.isActive, let app, app != .current else { return }
+        NSApp.yieldActivation(to: app)
+        app.activate()
     }
 }

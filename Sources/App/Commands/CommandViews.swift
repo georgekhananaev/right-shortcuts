@@ -14,6 +14,7 @@ struct CommandScriptSection: View {
             TextEditor(text: binding(\.script))
                 .font(.system(.body, design: .monospaced))
                 .frame(minHeight: 120)
+                .autocorrectionDisabled()
                 .accessibilityLabel(commandText("Script"))
             Picker(commandText("Run"), selection: binding(\.runMode)) {
                 ForEach(RunMode.allCases) { Text($0.title).tag($0) }

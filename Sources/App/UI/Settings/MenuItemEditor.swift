@@ -4,6 +4,9 @@ import SwiftUI
 /// Edits one menu item. Changes apply when the user clicks Done.
 struct MenuItemEditor: View {
     @State private var draft: MenuItem
+    /// The file types as typed. They are tidied up once the cursor leaves the field.
+    @State private var extensionsText: String
+    @FocusState private var isTypingExtensions: Bool
     let isNew: Bool
     let onSave: (MenuItem) -> Void
     let onRemove: () -> Void
@@ -11,6 +14,7 @@ struct MenuItemEditor: View {
 
     init(item: MenuItem, isNew: Bool, onSave: @escaping (MenuItem) -> Void, onRemove: @escaping () -> Void) {
         _draft = State(initialValue: item)
+        _extensionsText = State(initialValue: Self.shown(item.extensionList))
         self.isNew = isNew
         self.onSave = onSave
         self.onRemove = onRemove
@@ -86,7 +90,11 @@ struct MenuItemEditor: View {
 
     private var fileTypesSection: some View {
         Section {
-            TextField("File types", text: extensionsBinding, prompt: Text("Any file"))
+            TextField("File types", text: $extensionsText, prompt: Text("Any file"))
+                .focused($isTypingExtensions)
+                .onChange(of: extensionsText) { draft.fileExtensions = [extensionsText] }
+                .onChange(of: isTypingExtensions) { if !isTypingExtensions { tidyExtensions() } }
+                .onSubmit(tidyExtensions)
         } header: {
             Text("Only for these file types")
         } footer: {
@@ -141,6 +149,7 @@ struct MenuItemEditor: View {
             Button("Cancel") { dismiss() }
                 .keyboardShortcut(.cancelAction)
             Button(isNew ? "Add Item" : "Done") {
+                draft.fileExtensions = draft.extensionList
                 onSave(draft)
                 dismiss()
             }
@@ -191,13 +200,12 @@ struct MenuItemEditor: View {
         )
     }
 
-    private var extensionsBinding: Binding<String> {
-        Binding(
-            get: { draft.fileExtensions.joined(separator: ", ") },
-            set: { text in
-                draft.fileExtensions = text.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-            }
-        )
+    private func tidyExtensions() {
+        extensionsText = Self.shown(draft.extensionList)
+    }
+
+    private static func shown(_ extensions: [String]) -> String {
+        extensions.joined(separator: ", ")
     }
 }
 
